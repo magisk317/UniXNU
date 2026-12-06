@@ -2199,6 +2199,94 @@
       },
       "review_run": "fuxi-v57ap-launchd-stubs",
       "evidence": "56 B immediately after _pmap_claim_reserved_ppl_page; panic format for unsupported PPL page free."
+    },
+    {
+      "original": "0xfffffe000b12c0bc",
+      "original_size": 16,
+      "original_sha256": "93e2981462c2821d47fbfaff18e8793719c582e5b2f73601bf22ba9476eddf88",
+      "native_symbol": "_mbuf_data",
+      "clients": {
+        "com.apple.driver.AppleUSBDeviceMux": 1
+      },
+      "review_run": "fuxi-v57ap-usb-device",
+      "evidence": "16 B (hint #34; ldrh w8, [x0, #30]; ldr x0, [x0, #16]; ret): returns mbuf->m_data at +0x10; byte-identical sha256 to J820AP 24A446 _mbuf_data."
+    },
+    {
+      "original": "0xfffffe000b12c15c",
+      "original_size": 48,
+      "original_sha256": "5487a428059967eb73ab77fef42a7d891f13c33f388e803d39e313fe761c2ecb",
+      "native_symbol": "_mbuf_datastart",
+      "clients": {
+        "com.apple.driver.AppleUSBDeviceMux": 1
+      },
+      "review_run": "fuxi-v57ap-usb-device",
+      "evidence": "48 B: returns M_EXT buffer start (+0x20) or inline packet data (+0xe0) with -fbounds-safety brk #0x5519; byte-identical sha256 to J820AP 24A446 _mbuf_datastart."
+    },
+    {
+      "original": "0xfffffe000b12c18c",
+      "original_size": 104,
+      "original_sha256": "285c9b9309942b3c4735e49887e8763b8621a032c6359ba78ac586e4dcb03b86",
+      "native_symbol": "_mbuf_setdata",
+      "clients": {
+        "com.apple.driver.AppleUSBDeviceMux": 1
+      },
+      "review_run": "fuxi-v57ap-usb-device",
+      "evidence": "104 B: validates data/len within mbuf bounds (EINVAL=22) and stores m_data (+0x10) and m_len (+0x18) with brk #0x5519; byte-identical sha256 to J820AP 24A446 _mbuf_setdata."
+    },
+    {
+      "original": "0xfffffe000b12cc94",
+      "original_size": 468,
+      "original_sha256": "b56a09ce2b74a68d9df83f2812c5cdc9c81ffa2b232fd9d758f45e98cd445700",
+      "native_symbol": "_mbuf_copydata",
+      "clients": {
+        "com.apple.driver.AppleUSBDeviceMux": 1
+      },
+      "review_run": "fuxi-v57ap-usb-device",
+      "evidence": "468 B: checks off/len <= 0x7ffffffe (EINVAL=22), walks m_next (+0) by m_len (+0x18), copies m_data+off to out with -fbounds-safety brk #0x5519."
+    },
+    {
+      "original": "0xfffffe000abde888",
+      "original_size": 12,
+      "original_sha256": "12c23b33c4362ab75b84ebe736e6e24be587c5759d006fe9431138d28464cc1b",
+      "native_symbol": "_ml_io_read32",
+      "clients": {
+        "com.apple.driver.AppleUSBXDCI": 1
+      },
+      "review_run": "fuxi-v57ap-usb-device",
+      "evidence": "12 B (hint #34; ldr w0, [x0]; ret): 32-bit MMIO read directly preceding _ml_io_read64; native development build adds timing wrapper."
+    },
+    {
+      "original": "0xfffffe000abde894",
+      "original_size": 12,
+      "original_sha256": "b6097f63592b59ee64929c6a3d22c4fec17e20813d81e216b075edf8eb0280d1",
+      "native_symbol": "_ml_io_read64",
+      "clients": {
+        "com.apple.driver.AppleUSBXDCI": 1
+      },
+      "review_run": "fuxi-v57ap-usb-device",
+      "evidence": "12 B (hint #34; ldr x0, [x0]; ret): 64-bit MMIO read directly following _ml_io_read32; native development build adds timing wrapper."
+    },
+    {
+      "original": "0xfffffe000abde9b4",
+      "original_size": 12,
+      "original_sha256": "1eb98ec0e377fb9ca5a0e566cecd65a83b20e3b9fd154b349a5cdbb4bf6d5644",
+      "native_symbol": "_ml_io_write32",
+      "clients": {
+        "com.apple.driver.AppleUSBXDCI": 1
+      },
+      "review_run": "fuxi-v57ap-usb-device",
+      "evidence": "12 B (hint #34; str w1, [x0]; ret): 32-bit MMIO write directly preceding _ml_io_write64; native development build adds timing wrapper."
+    },
+    {
+      "original": "0xfffffe000abde9c0",
+      "original_size": 12,
+      "original_sha256": "098eaedc005e3035dc4889826d8ab47dce01fc29661fd810127429e385054925",
+      "native_symbol": "_ml_io_write64",
+      "clients": {
+        "com.apple.driver.AppleUSBXDCI": 1
+      },
+      "review_run": "fuxi-v57ap-usb-device",
+      "evidence": "12 B (hint #34; str x1, [x0]; ret): 64-bit MMIO write directly following _ml_io_write32; native development build adds timing wrapper."
     }
   ],
   "data": [
