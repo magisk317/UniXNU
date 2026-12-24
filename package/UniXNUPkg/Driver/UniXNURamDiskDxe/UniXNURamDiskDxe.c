@@ -209,6 +209,30 @@ STATIC EFI_BLOCK_IO_PROTOCOL  mBlockIo = {
 };
 
 STATIC
+BOOLEAN
+IsAddressReadable (
+  IN UINT64  Address
+  )
+{
+#if defined (__aarch64__) || defined (_M_ARM64) || defined (MDE_CPU_AARCH64)
+  UINT64  Par;
+
+  __asm__ volatile (
+    "at s1e1r, %1\n\t"
+    "isb\n\t"
+    "mrs %0, par_el1\n"
+    : "=r" (Par)
+    : "r" (Address)
+    : "memory"
+    );
+  return (Par & 1ULL) == 0;
+#else
+  (VOID)Address;
+  return FALSE;
+#endif
+}
+
+STATIC
 VOID
 PublishInitrd (
   IN CONST VOID  *Fdt
@@ -226,9 +250,11 @@ PublishInitrd (
 
   CONST UINT64 *Mailbox = (CONST UINT64 *)(UINTN)0xA70FF000ULL;
 
-  if ((Mailbox[0] == 0x314B44524E584E55ULL) && (Mailbox[1] != 0) &&
+  if (IsAddressReadable ((UINT64)(UINTN)Mailbox) &&
+      (Mailbox[0] == 0x314B44524E584E55ULL) && (Mailbox[1] != 0) &&
       (Mailbox[2] >= PACKED_HEADER_SIZE) && (Mailbox[2] <= 256ULL * 1024 * 1024) &&
       (Mailbox[1] <= MAX_UINT64 - Mailbox[2]) &&
+      IsAddressReadable (Mailbox[1]) &&
       (CompareMem ((CONST VOID *)(UINTN)Mailbox[1], "UNXNFAT1", 8) == 0))
   {
     Start = Mailbox[1];
