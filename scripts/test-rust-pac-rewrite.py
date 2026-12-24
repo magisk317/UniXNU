@@ -170,6 +170,16 @@ assert not mod.is_definitely_non_writing(0xD503233F, 30)  # PACIASP
 assert not mod.is_definitely_non_writing(0xD50323BF, 30)  # AUTIASP
 assert mod.is_definitely_non_writing(0xD503201F, 17)      # NOP
 assert mod.is_definitely_non_writing(0xD503245F, 17)      # BTI c
+assert mod.is_definitely_non_writing(0xA9BF7BFD, 8)       # STP x29, x30, [sp, #-16]! (Rn=sp != 8)
+assert not mod.is_definitely_non_writing(0xA9BF0509, 8)   # STP x9, x1, [x8, #-16]! (Rn=x8 == 8)
+assert mod.is_definitely_non_writing(0xF8008520, 8)       # STR x0, [x9], #8 (Rn=x9 != 8)
+assert not mod.is_definitely_non_writing(0xF8008500, 8)   # STR x0, [x8], #8 (Rn=x8 == 8)
+assert mod.is_definitely_non_writing(0xF8408520, 8)       # LDR x0, [x9], #8 (Rt=0, Rn=9 != 8)
+assert not mod.is_definitely_non_writing(0xF8408500, 8)   # LDR x0, [x8], #8 (Rn=8 == 8)
+assert mod.is_definitely_non_writing(0x58000040, 8)       # LDR x0, literal (Rt=0 != 8)
+assert mod.is_definitely_non_writing(0x93C10C20, 8)       # EXTR x0, x1, x1, #3 (Rd=0 != 8)
+assert mod.is_definitely_non_writing(0x9AC20820, 8)       # UDIV x0, x1, x2 (Rd=0 != 8)
+assert mod.is_definitely_non_writing(0xDAC01020, 8)       # CLZ x0, x1 (Rd=0 != 8)
 
 # 8. adrp+add scheduled BETWEEN adr and ldrh (requires tcur = ld_pc - 4) + bad table entry rejected
 def enc_adrp(rd, pc, target_page):
