@@ -140,6 +140,10 @@ class ReferenceCacheTests(unittest.TestCase):
                         '      _kern_exec in kern_exec.o\n'
                         '  "_native_adreno_connect_granted", referenced from:\n'
                         '      _iokit in iokit.o\n'
+                        '  "_arm64_platform_idle_enter_hook", referenced from:\n'
+                        '      ArmCpu::start(IOService*) in libArmCpu.a(ArmCpu.o)\n'
+                        '  "_arm64_platform_idle_resume_hook", referenced from:\n'
+                        '      ArmCpu::start(IOService*) in libArmCpu.a(ArmCpu.o)\n'
                     )
                     return SimpleNamespace(returncode=2)
                 return SimpleNamespace(returncode=0)
@@ -153,6 +157,8 @@ class ReferenceCacheTests(unittest.TestCase):
             self.assertEqual(len(seen_stubs), 1)
             self.assertIn('long sheng_boot_watchdog_policy;\n', seen_stubs[0])
             self.assertIn('long native_adreno_connect_granted;\n', seen_stubs[0])
+            self.assertIn('long arm64_platform_idle_enter_hook;\n', seen_stubs[0])
+            self.assertIn('long arm64_platform_idle_resume_hook;\n', seen_stubs[0])
 
 
 if __name__ == '__main__':
