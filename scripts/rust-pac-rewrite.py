@@ -189,8 +189,8 @@ def is_definitely_non_writing(w: int, reg: int) -> bool:
             (w & 0x1F800000) == 0x13000000 or  # Bitfield
             (w & 0x7F800000) == 0x13800000 or  # EXTR
             (w & 0x1FE00000) == 0x1A800000 or  # CSEL/CSINC/CSINV/CSNEG
-            (w & 0x5FE00000) == 0x1AC00000 or  # Data-processing 2-source (UDIV/SDIV/LSLV/...)
-            (w & 0x5FE00000) == 0x5AC00000 or  # Data-processing 1-source (RBIT/REV/CLZ/CLS)
+            (w & 0x7FE00000) == 0x1AC00000 or  # Data-processing 2-source (UDIV/SDIV/LSLV/...)
+            (w & 0x7FE00000) == 0x5AC00000 or  # Data-processing 1-source (RBIT/REV/CLZ/CLS)
             (w & 0x1F800000) == 0x12800000 or  # MOVZ/MOVN/MOVK
             (w & 0x1F000000) == 0x10000000 or  # ADR/ADRP
             (w & 0x1FE00000) == 0x1B000000):   # MADD/MSUB/MUL

@@ -209,6 +209,30 @@ STATIC EFI_BLOCK_IO_PROTOCOL  mBlockIo = {
 };
 
 STATIC
+BOOLEAN
+IsAddressReadable (
+  IN UINT64  Address
+  )
+{
+#if defined (__aarch64__) || defined (_M_ARM64) || defined (MDE_CPU_AARCH64)
+  UINT64  Par;
+
+  __asm__ volatile (
+    "at s1e1r, %1\n\t"
+    "isb\n\t"
+    "mrs %0, par_el1\n"
+    : "=r" (Par)
+    : "r" (Address)
+    : "memory"
+    );
+  return (Par & 1ULL) == 0;
+#else
+  (VOID)Address;
+  return FALSE;
+#endif
+}
+
+STATIC
 VOID
 PublishInitrd (
   IN CONST VOID  *Fdt
@@ -224,23 +248,32 @@ PublishInitrd (
   UINT64      End;
   EFI_HANDLE  Handle;
 
-  Chosen = FdtPathOffset (Fdt, "/chosen");
-  if (Chosen < 0) {
-    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no /chosen\n"));
-    return;
-  }
+  CONST UINT64 *Mailbox = (CONST UINT64 *)(UINTN)0xA70FF000ULL;
 
-  StartProp = FdtGetProp (Fdt, Chosen, "linux,initrd-start", &StartLength);
-  EndProp   = FdtGetProp (Fdt, Chosen, "linux,initrd-end", &EndLength);
-  if ((StartProp == NULL) || (EndProp == NULL) ||
-      ((StartLength != 4) && (StartLength != 8)) || ((EndLength != 4) && (EndLength != 8)))
+  if (IsAddressReadable ((UINT64)(UINTN)Mailbox) &&
+      (Mailbox[0] == 0x314B44524E584E55ULL) && (Mailbox[1] != 0) &&
+      (Mailbox[2] >= PACKED_HEADER_SIZE) && (Mailbox[2] <= 256ULL * 1024 * 1024) &&
+      (Mailbox[1] <= MAX_UINT64 - Mailbox[2]) &&
+      IsAddressReadable (Mailbox[1]) &&
+      (CompareMem ((CONST VOID *)(UINTN)Mailbox[1], "UNXNFAT1", 8) == 0))
   {
-    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no initrd in /chosen\n"));
-    return;
+    Start = Mailbox[1];
+    End   = Mailbox[1] + Mailbox[2];
+    DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: using embedded payload mailbox 0x%lx-0x%lx\n", Start, End));
+  } else {
+    Chosen = FdtPathOffset (Fdt, "/chosen");
+    StartProp = (Chosen >= 0) ? FdtGetProp (Fdt, Chosen, "linux,initrd-start", &StartLength) : NULL;
+    EndProp   = (Chosen >= 0) ? FdtGetProp (Fdt, Chosen, "linux,initrd-end", &EndLength) : NULL;
+    if ((StartProp != NULL) && (EndProp != NULL) &&
+        ((StartLength == 4) || (StartLength == 8)) && ((EndLength == 4) || (EndLength == 8)))
+    {
+      Start = ReadCells (StartProp, StartLength / 4);
+      End   = ReadCells (EndProp, EndLength / 4);
+    } else {
+      DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: no initrd in mailbox or /chosen\n"));
+      return;
+    }
   }
-
-  Start = ReadCells (StartProp, StartLength / 4);
-  End   = ReadCells (EndProp, EndLength / 4);
   if (End <= Start) {
     DEBUG ((DEBUG_ERROR, "UNIXNURAMDISK: empty initrd 0x%lx-0x%lx\n", Start, End));
     return;

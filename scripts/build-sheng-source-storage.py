@@ -73,7 +73,8 @@ def main():
     parser.add_argument('--check-inputs', action='store_true', help='Validate policy and source inputs without compiling')
     args = parser.parse_args()
     tree = args.tree.resolve()
-    device = Path(args.device or os.environ.get('UNIXNU_DEVICE') or tree).resolve()
+    env_device = Path(os.environ['UNIXNU_DEVICE']).resolve() if os.environ.get('UNIXNU_DEVICE') else None
+    device = (args.device or tree).resolve()
     storage = (args.storage_source or tree / 'refer/IOStorageFamily').resolve()
     # The OS profile names the root images ([root]); kernel.py passes them in the environment.
     build_id = os.environ.get('UNIXNU_IPSW_BUILD')
@@ -85,23 +86,31 @@ def main():
         # from the device repository); the full block tables stay a local input of the userdata image.
         os_profile_env = os.environ.get('UNIXNU_OS_PROFILE')
         os_profile = Path(os_profile_env).parent.name if os_profile_env else None
-        exact = [p for p in (device / 'scripts/policies' / os_profile, tree / 'scripts/policies' / os_profile)
-                 if (p / 'OS/trusted-key.bin').is_file()] if os_profile else []
-        if exact:
-            policies = exact[0]
+        candidates = []
+        if os_profile:
+            for base in (device, env_device, tree):
+                if base is not None:
+                    cand = base / 'scripts/policies' / os_profile
+                    if cand not in candidates and (cand / 'OS/trusted-key.bin').is_file():
+                        candidates.append(cand)
+        if candidates:
+            policies = candidates[0]
         else:
-            shipped = sorted(p for p in tree.glob(f'scripts/policies/*{build_id}*')
-                             if (p / 'OS/trusted-key.bin').is_file())
+            shipped = sorted(tree.glob(f'scripts/policies/*{build_id}'))
+            if not shipped:
+                shipped = sorted(p for p in tree.glob(f'scripts/policies/*{build_id}*')
+                                 if (p / 'OS/trusted-key.bin').is_file())
             if len(shipped) != 1:
-                parser.error(f'no policy directory for {build_id}: pass --policy-dir or ship scripts/policies/*{build_id}*')
+                parser.error(f'no policy directory for {build_id}: pass --policy-dir or ship scripts/policies/*{build_id}')
             policies = shipped[0]
     policies = policies.resolve()
-    # The resolved build tree links the device package as kits/<kit>, while an explicit
-    # device repository keeps package/ and drivers/ side by side. Resolve the board's own
-    # kit from board.toml instead of assuming kits/sheng.
-    package_dirs = [device / 'package']
+    # The resolved build tree links the device package as kits/<kit> (defaulting to kits/sheng),
+    # while an explicit device repository keeps package/ and drivers/ side by side.
     kit = None
-    for board_file in (device / 'board.toml', tree / 'board.toml'):
+    for board_base in (args.device, env_device, tree):
+        if board_base is None:
+            continue
+        board_file = Path(board_base) / 'board.toml'
         if board_file.is_file():
             try:
                 kit = tomllib.loads(board_file.read_text()).get('board', {}).get('kit')
@@ -110,29 +119,28 @@ def main():
             if kit:
                 break
     kits = ['sheng'] if kit is None else ([kit] if kit == 'sheng' else [kit, 'sheng'])
-    for name in kits:
-        package_dirs.append(tree / 'kits' / name)
-        if device != tree:
-            package_dirs.append(device / 'kits' / name)
-
-    def usable_dir(path):
-        try:
-            return path.is_dir()
-        except OSError:
-            return False
-
-    for parent in (tree / 'kits', device / 'kits'):
-        if usable_dir(parent):
-            try:
-                entries = sorted(parent.iterdir())
-            except OSError:
-                entries = []
-            for entry in entries:
-                if entry not in package_dirs and usable_dir(entry):
-                    package_dirs.append(entry)
+    package_dirs = [device / 'package']
+    if device != tree:
+        for name in kits:
+            package_dirs += [device / 'kits' / name, tree / 'kits' / name]
+    else:
+        for name in kits:
+            package_dirs.append(tree / 'kits' / name)
+        if env_device is not None and env_device != tree:
+            if not (tree / 'kits' / kits[0]).is_dir():
+                package_dirs.insert(1, env_device / 'package')
+            else:
+                package_dirs.append(env_device / 'package')
+            for name in kits:
+                package_dirs.append(env_device / 'kits' / name)
 
     def device_source(relative, *extra):
-        for directory in list(extra) + package_dirs + [device, tree, ROOT]:
+        search_roots = list(extra) + package_dirs + [device, tree]
+        if env_device is not None and env_device not in search_roots:
+            search_roots.append(env_device)
+        if ROOT not in search_roots:
+            search_roots.append(ROOT)
+        for directory in search_roots:
             candidate = directory / relative
             try:
                 if candidate.is_file():
@@ -242,8 +250,12 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
                        '#include <TargetConditionals.h>\n#undef TARGET_OS_OSX\n#define TARGET_OS_OSX 1\n')
         flags += ['-include', str(osx)]
     # The RAM disk carries the Data seed; like NativeUfs its class registers with the source storage classes.
-    ufs_source = device_source('drivers/ShengUfs/NativeUfs.cpp', device, tree)
-    ram_source = device_source('drivers/RamBlock/NativeRamBlock.cpp', tree, ROOT)
+    ufs_source = device / 'drivers/ShengUfs/NativeUfs.cpp'
+    if not ufs_source.is_file():
+        ufs_source = device_source('drivers/ShengUfs/NativeUfs.cpp', device, tree)
+    ram_source = ROOT / 'drivers/RamBlock/NativeRamBlock.cpp'
+    if not ram_source.is_file():
+        ram_source = device_source('drivers/RamBlock/NativeRamBlock.cpp', tree, ROOT)
     sources = [base, ufs_source, ram_source,
                device_source('SourceStorage.cpp'), device_source('SourceRootPolicies.cpp'),
                device_source('SourceRootBinding.cpp'), device_source('BootLog.c'), boot_log_defaults, device_source('BootReset.c'),
