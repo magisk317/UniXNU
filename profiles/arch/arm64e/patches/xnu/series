@@ -75,7 +75,6 @@
 ../../../../../patches/xnu-12377/arm64-memorystatus-idle-warn.patch
 ../../../../../patches/xnu-12377/arm64-ui-critical-tg-ageout.patch
 ../../../../../patches/xnu-12377/arm64-bcm2837-16k-option.patch
-../../../../../patches/xnu-12377/bindfs-stable-fsid-uuid-and-ls-store-persist.patch
 ../../../../../patches/xnu-12377/native-wifi-association-event.patch
 ../../../../../patches/xnu-12377/native-non-cprotect-compat.patch
 ../../../../../patches/xnu-12377/native-ktrace-bg-policy.patch
@@ -97,4 +96,3 @@
 ../../../../../patches/xnu-12377/swapin-io-priority.patch
 ../../../../../patches/xnu-12377/shared-region-size.patch
 ../../../../../patches/xnu-12377/vm-apple-protect-decrypt-err.patch
-../../../../../patches/xnu-12377/csops-entitlements-teamid.patch
