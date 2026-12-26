@@ -88,7 +88,7 @@ def main():
         os_profile = Path(os_profile_env).parent.name if os_profile_env else None
         candidates = []
         if os_profile:
-            for base in (tree, device, env_device):
+            for base in (device, env_device, tree):
                 if base is not None:
                     cand = base / 'scripts/policies' / os_profile
                     if cand not in candidates and (cand / 'OS/trusted-key.bin').is_file():
@@ -126,8 +126,11 @@ def main():
     else:
         for name in kits:
             package_dirs.append(tree / 'kits' / name)
-        if env_device is not None and env_device != tree and not any((tree / 'kits' / name).is_dir() for name in kits):
-            package_dirs.append(env_device / 'package')
+        if env_device is not None and env_device != tree:
+            if not (tree / 'kits' / kits[0]).is_dir():
+                package_dirs.insert(1, env_device / 'package')
+            else:
+                package_dirs.append(env_device / 'package')
             for name in kits:
                 package_dirs.append(env_device / 'kits' / name)
 
@@ -231,8 +234,8 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
     # BSD sources (sys/proc.h, the system calls) take kern_exec's flags.
     bsd = json.loads((obj / 'bsd/DEVELOPMENT/kern_exec.o.json').read_text().strip().rstrip(','))
     bsd_sources = {'BootWatchdogPolicy.c', 'BootDiagExport.c', 'WifiFirmware.c', 'BluetoothFirmware.c'}
-    verified_root_dir = ROOT / 'kits/VerifiedRoot' if (ROOT / 'kits/VerifiedRoot/include').is_dir() else tree / 'kits/VerifiedRoot'
-    virtio_block_dir = ROOT / 'drivers/VirtioMmioBlock' if (ROOT / 'drivers/VirtioMmioBlock').is_dir() else tree / 'drivers/VirtioMmioBlock'
+    verified_root_dir = tree / 'kits/VerifiedRoot' if (tree / 'kits/VerifiedRoot/include').is_dir() else ROOT / 'kits/VerifiedRoot'
+    virtio_block_dir = tree / 'drivers/VirtioMmioBlock' if (tree / 'drivers/VirtioMmioBlock').is_dir() else ROOT / 'drivers/VirtioMmioBlock'
     includes = ['-I', str(out / 'headers/include'), '-I', str(verified_root_dir / 'include'),
                 '-I', str(virtio_block_dir), '-I', str(tree / '.cache/xnu-work/osfmk')]
     flags = ['-DNATIVE_UFS_SOURCE_API=1', '-DNATIVE_VERIFIED_BLOCK=1',
@@ -294,7 +297,7 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
         (out / (source.stem + '.command.json')).write_text(json.dumps(command, indent=2) + '\n')
         (out / (source.stem + '.log')).write_text(result.stdout)
         if result.returncode:
-            raise SystemExit(result.stdout[-6000:])
+            raise SystemExit(' '.join(command) + '\n' + result.stdout)
         target.check_object(output.read_bytes(), source.name)
         if source.name in ('IOBlockStorageDevice.cpp', 'NativeUfs.cpp', 'NativeRamBlock.cpp'):
             late = output.with_suffix('.late.o')

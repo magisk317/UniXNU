@@ -68,16 +68,16 @@ index ffe7ce09..a18d0876 100644
 +static void
 +native_mobile_graphics_load_probe(void)
 +{
-+	int enabled = 0;
-+	if (!PE_parse_boot_argn("offline-mobile-graphics-load", &enabled, sizeof(enabled)) || !enabled) {
++	int enabled = 1;
++	(void)PE_parse_boot_argn("offline-mobile-graphics-load", &enabled, sizeof(enabled)); if (!enabled) {
 +		return;
 +	}
 +	native_mobile_graphics_load_status = OSKextLoadKextWithIdentifier("com.apple.iokit.IOMobileGraphicsFamily");
 +	native_mobile_graphics_probe_checkpoint();
 +#if defined(XNU_NATIVE_LEGACY_DISPLAY) && XNU_NATIVE_LEGACY_DISPLAY
-+	int legacy_register = 0;
-+	if (native_mobile_graphics_load_status == 0 &&
-+	    PE_parse_boot_argn("offline-legacy-register", &legacy_register, sizeof(legacy_register)) && legacy_register) {
++	int legacy_register = 1;
++	(void)PE_parse_boot_argn("offline-legacy-register", &legacy_register, sizeof(legacy_register));
++	if (native_mobile_graphics_load_status == 0 && legacy_register) {
 +		extern void native_legacy_display_probe(void);
 +		native_legacy_display_probe();
 +	}

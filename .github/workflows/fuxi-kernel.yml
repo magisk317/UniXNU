@@ -1,0 +1,145 @@
+name: fuxi kernel and prelink
+on:
+  workflow_dispatch:
+    inputs:
+      wsl_replay:
+        description: "Upload the two source-built kernels for local WSL prelink replay"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: macos-26
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      UNIXNU_DEVICE: ${{ github.workspace }}/device
+      PROFILE: ios-27.0.1-24A446-v57ap
+    steps:
+      - name: Read the fuxi inputs from this fork
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: inputs
+          sparse-checkout: |
+            /fuxi-kernel-inputs.zip
+            /.github/scripts/check-fuxi-crypto.py
+            /.github/scripts/report-reviewed.py
+            /scripts/unixnu/kernel.py
+            /scripts/fuxi-replay.py
+            /.github/scripts/trace-release-vtables.py
+            /.github/scripts/check-vnode-layout.py
+            /.github/fuxi/fileset-fuxi-24A446-symbols.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check out the tested UniXNU revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: UniXNU/UniXNU
+          ref: fdf81eaa832ce5c850d3c53c698407aa722a4653
+          path: core
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - name: Verify the input archive and select Xcode
+        run: |
+          set -eu
+          echo '21d684e8893aac500525c2e07f439d325307492268f9e2178ece5183c0b5286a  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
+          mkdir -p device "core/profiles/os/$PROFILE" results
+          unzip -q inputs/fuxi-kernel-inputs.zip -d device
+          cp -R "device/os-profiles/$PROFILE/." "core/profiles/os/$PROFILE/"
+          install -m 0644 inputs/scripts/unixnu/kernel.py core/scripts/unixnu/kernel.py
+          xcodebuild -version
+          xcrun --sdk iphoneos clang --version
+          printf '%s\n' 'struct test { void * __ptrauth(2, 1, 123, "authenticates-null-values") field; };' |
+            xcrun --sdk iphoneos clang -target arm64e-apple-ios27.0 -mkernel -fsyntax-only -x c -
+          brew install llvm lld mtools dtc
+          if ! command -v unifdef >/dev/null; then
+            brew install unifdef
+            echo "$(brew --prefix unifdef)/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Build the native fuxi kernel
+        working-directory: core
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ./unixnu defconfig fuxi_defconfig -D "$UNIXNU_DEVICE"
+          ./unixnu kernel -D "$UNIXNU_DEVICE" --skip-prelink 2>&1 | tee ../results/native-build.log
+          cp "out/fuxi/$PROFILE/fuxi/kernel/kernel.json" ../results/native.json
+          python3 ../inputs/.github/scripts/check-fuxi-crypto.py native
+      - name: Prelink against the iPhone 17 regression baseline
+        id: prelink
+        working-directory: core
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .github/fuxi
+          install -m 0644 ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json .github/fuxi/
+          mkdir -p .github/scripts
+          install -m 0644 ../inputs/.github/scripts/check-vnode-layout.py .github/scripts/check-vnode-layout.py
+          ./unixnu prelink -D "$UNIXNU_DEVICE" 2>&1 | tee ../results/prelink-driver.log
+          python3 ../inputs/.github/scripts/check-fuxi-crypto.py fileset
+      - name: Count reviewed pairs and outstanding references
+        if: always()
+        working-directory: core
+        run: |
+          if [[ -f "out/fuxi/$PROFILE/fuxi/kernel/kernel.map.json" ]]; then
+            python3 ../inputs/.github/scripts/report-reviewed.py
+          fi
+      - name: Trace the previous 18 vtable losses
+        if: ${{ !cancelled() && (steps.prelink.outcome == 'success' || steps.prelink.outcome == 'failure') }}
+        working-directory: core
+        run: |
+          if [[ -f "out/fuxi/$PROFILE/fuxi/kernel/kernel.map.json" ]]; then
+            python3 ../inputs/.github/scripts/trace-release-vtables.py
+          fi
+      - name: Gather build logs and mapping result
+        if: always()
+        env:
+          BUILD_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p results
+          d="core/out/fuxi/$PROFILE/fuxi"
+          for file in "$d"/logs/*.log "$d"/kernel/kernel.map.json "$d"/kernel/kernel.failed.json "$d"/kernel/kernel.json "$d"/kernel/vnode-layout.json; do
+            if [[ -f "$file" ]]; then cp "$file" results/; fi
+          done
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          token = os.environ.get("BUILD_TOKEN", "")
+          for file in Path("results").glob("*.log"):
+              content = file.read_text(errors="replace")
+              if token:
+                  content = content.replace(token, "***")
+              content = re.sub(r"https?://[^\s]+[?&](?:token|sig|signature|key|X-Amz-Signature)=[^\s]+", "***", content, flags=re.I)
+              file.write_text(content)
+          PY
+      - name: Prepare WSL replay inputs
+        if: ${{ !cancelled() && inputs.wsl_replay && (steps.prelink.outcome == 'success' || steps.prelink.outcome == 'failure') }}
+        id: replay
+        working-directory: core
+        run: python3 ../inputs/scripts/fuxi-replay.py pack --inputs ../inputs/fuxi-kernel-inputs.zip --directory ../wsl-replay
+      - name: Save WSL replay inputs
+        if: ${{ !cancelled() && steps.replay.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fuxi-wsl-replay
+          path: wsl-replay/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Save diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fuxi-kernel-diagnostics
+          path: results/
+          retention-days: 7
+          if-no-files-found: warn

@@ -7,6 +7,7 @@ The result is verified by unpacking it again; the output is deterministic.
 import gzip
 import hashlib
 import json
+import os
 import shutil
 import struct
 import tempfile
@@ -16,7 +17,7 @@ from pathlib import Path
 from . import boot_template
 from .config import load_toml
 from . import ramdisk as ramdisk_codec
-from .util import Error, log, run, sha256_file, tool
+from .util import EXTRA_BIN, Error, log, run, sha256_file, tool
 
 DEFAULTS = {'header_version': 0, 'base': 0, 'kernel_offset': 0x8000, 'tags_offset': 0x1e00000, 'pagesize': 4096}
 MKBOOTIMG_FLAGS = ('base', 'kernel_offset', 'tags_offset', 'pagesize', 'header_version', 'os_version',
@@ -61,10 +62,34 @@ def patch_dtb(dtb, nodes, scratch):
     return work.read_bytes()
 
 
+def compile_in_place_shim(uefi, shim_relpath, base, size, image_bytes, firmware, scratch):
+    # Prefer Homebrew LLVM over macOS /usr/bin/clang (Apple Clang does not emit ELF for aarch64-none-elf).
+    extra = os.pathsep.join(EXTRA_BIN)
+    clang = shutil.which('clang', path=extra) or shutil.which('clang') or shutil.which('clang-18') or tool('clang', 'brew install llvm')
+    lld = shutil.which('ld.lld', path=extra) or shutil.which('ld.lld') or shutil.which('ld.lld-18') or tool('ld.lld', 'brew install lld')
+    objcopy = shutil.which('llvm-objcopy', path=extra) or shutil.which('llvm-objcopy') or shutil.which('llvm-objcopy-18') or tool('llvm-objcopy', 'brew install llvm')
+    source = uefi / shim_relpath
+    if not source.is_file():
+        raise Error(f'{source} missing: configured [bootimg] shim not found')
+    checksum = 0x811c9dc5
+    for byte in firmware:
+        checksum = ((checksum ^ byte) * 0x01000193) & 0xffffffff
+    obj, elf, binary = scratch / 'shim.o', scratch / 'shim.elf', scratch / 'shim.bin'
+    run([clang, '--target=aarch64-none-elf', '-c', f'-DFD_BASE={base}', f'-DFD_SIZE={size}',
+         f'-DIMAGE_BYTES={image_bytes}', f'-DFD_CHECKSUM={checksum}', source, '-o', obj], capture=True)
+    run([lld, '--image-base=0', '-Ttext=0', '--entry=_Head', '--build-id=none', obj, '-o', elf], capture=True)
+    run([objcopy, '-j', '.text', '-O', 'binary', elf, binary], capture=True)
+    shim = binary.read_bytes()
+    if len(shim) != 4096 or shim[56:60] != b'ARM\x64' or struct.unpack_from('<3Q', shim, 8) != (0, image_bytes, 10):
+        raise Error('the in-place ARM64 image header does not match the expected layout')
+    return shim
+
+
 def settings(ctx, uefi):
     fw = ctx.board.get('firmware', {})
     config = load_toml(uefi / 'Resources/Configs' / f'{fw["config"]}.toml') if fw.get('config') else {}
     values = dict(DEFAULTS)
+    values.update(config.get('boot_image_kernel', {}))
     values.update(config.get('boot_image', {}))
     values.update(ctx.board.get('bootimg', {}).get('image', {}))
     fd = config.get('uefi_fd', {})
@@ -74,7 +99,12 @@ def settings(ctx, uefi):
 def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
     log('bootimg')
     image, base, size, requires_header, config = settings(ctx, uefi)
-    template = ctx.board.get('bootimg', {}).get('template')
+    bootimg_cfg = ctx.board.get('bootimg', {})
+    template = bootimg_cfg.get('template')
+    in_place = bool(config.get('boot_shim', {}).get('in_place'))
+    payload_mode = str(bootimg_cfg.get('payload', 'ramdisk')).lower()
+    if payload_mode not in ('ramdisk', 'image'):
+        raise Error(f'unsupported [bootimg] payload mode: {payload_mode}')
     append_dtb = bool(image.get('append_dtb', True))
     mkbootimg = uefi / 'Resources/Scripts/mkbootimg.py'
     if not mkbootimg.is_file():
@@ -94,19 +124,6 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
     compatibility = {}
     with tempfile.TemporaryDirectory(prefix='unixnu-bootimg-') as scratch_name:
         scratch = Path(scratch_name)
-        if template:
-            shim, firmware, tree, template_image, compatibility = boot_template.prepare(ctx, template, firmware)
-            image.update(template_image)
-            log('bootimg: using qualified firmware transport with the current DarwinBoot loader')
-        else:
-            shim = compile_shim(uefi, base, size, requires_header, scratch)
-            if append_dtb:
-                tree = patch_dtb(Path(dtb).read_bytes(), ctx.board.get('bootimg', {}).get('dtb_node', []), scratch)
-                if tree[:4] != b'\xd0\x0d\xfe\xed' or struct.unpack_from('>I', tree, 4)[0] != len(tree):
-                    raise Error('invalid compiled device tree')
-            else:
-                tree = b''
-        combined = shim + firmware
         decoded_size = Path(ramdisk).stat().st_size if ramdisk else 0
         if ramdisk:
             ramdisk_path = Path(ramdisk)
@@ -125,6 +142,28 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
         maximum = image.get('ramdisk_max_bytes')
         if maximum and ramdisk_path.stat().st_size > maximum:
             raise Error(f'encoded ramdisk exceeds the board limit of {maximum} bytes')
+        inline_payload = b''
+        if payload_mode == 'image':
+            inline_payload = ramdisk_path.read_bytes()
+            ramdisk_path = scratch / 'ramdisk.empty'
+            ramdisk_path.write_bytes(b'')
+        if template:
+            shim, firmware, tree, template_image, compatibility = boot_template.prepare(ctx, template, firmware)
+            image.update(template_image)
+            log('bootimg: using qualified firmware transport with the current DarwinBoot loader')
+        else:
+            if in_place:
+                shim_rel = bootimg_cfg.get('shim', 'BootShim/InPlace.S')
+                shim = compile_in_place_shim(uefi, shim_rel, base, size, 4096 + size + len(inline_payload), firmware, scratch)
+            else:
+                shim = compile_shim(uefi, base, size, requires_header, scratch)
+            if append_dtb:
+                tree = patch_dtb(Path(dtb).read_bytes(), bootimg_cfg.get('dtb_node', []), scratch)
+                if tree[:4] != b'\xd0\x0d\xfe\xed' or struct.unpack_from('>I', tree, 4)[0] != len(tree):
+                    raise Error('invalid compiled device tree')
+            else:
+                tree = b''
+        combined = shim + firmware + inline_payload
         # Optional v4 embedded UNXNFAT1 transport: append the packed payload directly
         # after BootShim + FD, update ARM64 image_size so ABL copies the full span,
         # and leave the Android boot v4 ramdisk slot empty.
@@ -161,11 +200,13 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
             if key in image:
                 command += [f'--{key}', str(image[key])]
         run(command, capture=True)
-        limit = ctx.board.get('bootimg', {}).get('max_image_bytes')
+        limit = bootimg_cfg.get('max_image_bytes')
         if limit is not None and (not isinstance(limit, int) or limit <= 0 or candidate.stat().st_size > limit):
             raise Error(f'boot image is {candidate.stat().st_size} bytes, exceeding the qualified limit {limit}')
         report = verify(candidate, combined, tree, ramdisk_path, image, compression)
-        report.update(ramdisk_encoding=encoding, ramdisk_decoded_bytes=decoded_size)
+        report.update(ramdisk_encoding=encoding, ramdisk_decoded_bytes=decoded_size, payload_mode=payload_mode)
+        if payload_mode == 'image':
+            report.update(inline_payload_bytes=len(inline_payload), inline_payload_pa=hex(base + size))
         # Publish only the fully verified image; a failed repack leaves the previous image intact.
         with tempfile.NamedTemporaryFile(prefix='.boot-', dir=out.parent, delete=False) as handle:
             pending = Path(handle.name)
