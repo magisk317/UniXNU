@@ -13,7 +13,8 @@ from kc_image import Image
 def main():
     location = Path("out/fuxi") / os.environ["PROFILE"] / "fuxi/kernel"
     results = Path("../results")
-    rules = json.loads((Path(".github/fuxi") / "fileset-fuxi-24A446-symbols.json").read_text())
+    build = os.environ["PROFILE"].split("-")[2]
+    rules = json.loads((Path(".github/fuxi") / f"fileset-fuxi-{build}-symbols.json").read_text())
     native = json.loads((results / "native.json").read_text())
     data = Path(native["native"]).read_bytes()
     image = Image(data)

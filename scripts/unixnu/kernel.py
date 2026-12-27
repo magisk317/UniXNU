@@ -437,6 +437,14 @@ def prelink(ctx, adreno_abi=None):
             shutil.copyfile(saved_map, candidate_map)
         fixture = spec.get('reviewed_fixture')
         if fixture:
+            # A fixture silently disarms when its pinned donor differs from the pairing
+            # donor: the matcher activates no reviewed anchors. Fail loudly instead.
+            fixture_rules = json.loads((ctx.root / fixture).read_text())
+            fixture_donor = fixture_rules.get('inputs', {}).get('kernelcache_sha256')
+            if fixture_donor != sha256_file(cache):
+                raise Error(f'reviewed fixture {fixture} is pinned to kernelcache {fixture_donor} '
+                            f'but the pairing donor is {sha256_file(cache)}; '
+                            f'loading it would contribute no reviewed anchors')
             # Keep the source kit pristine and isolate simultaneous builds with different rules.
             source_tool = ctx.tree / spec['tool']
             private_kit = Path(directory) / 'XnuPrelink'

@@ -10,8 +10,8 @@ import tempfile
 import tomllib
 import zipfile
 
-PROFILE = "ios-27.0.1-24A446-v57ap"
-RULES = "fileset-fuxi-24A446-symbols.json"
+PROFILE = "ios-27.3.1-24C101-v57ap"
+RULES = "fileset-fuxi-24C101-symbols.json"
 ARCHIVE = "fuxi-kernel-inputs.zip"
 PROFILE_FILE = f"os-profiles/{PROFILE}/profile.toml"
 POLICY = f"scripts/policies/{PROFILE}/prelink-regression.json"

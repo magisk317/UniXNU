@@ -20,7 +20,7 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       HOMEBREW_NO_AUTO_UPDATE: 1
       UNIXNU_DEVICE: ${{ github.workspace }}/device
-      PROFILE: ios-27.0.1-24A446-v57ap
+      PROFILE: ios-27.3.1-24C101-v57ap
     steps:
       - name: Read the fuxi inputs from this fork
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -34,7 +34,7 @@ jobs:
             /scripts/fuxi-replay.py
             /.github/scripts/trace-release-vtables.py
             /.github/scripts/check-vnode-layout.py
-            /.github/fuxi/fileset-fuxi-24A446-symbols.json
+            /.github/fuxi/fileset-fuxi-24C101-symbols.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Check out the tested UniXNU revision
@@ -82,7 +82,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .github/fuxi
-          install -m 0644 ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json .github/fuxi/
+          install -m 0644 ../inputs/.github/fuxi/fileset-fuxi-24C101-symbols.json .github/fuxi/
           mkdir -p .github/scripts
           install -m 0644 ../inputs/.github/scripts/check-vnode-layout.py .github/scripts/check-vnode-layout.py
           ./unixnu prelink -D "$UNIXNU_DEVICE" 2>&1 | tee ../results/prelink-driver.log

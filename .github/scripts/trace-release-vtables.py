@@ -27,7 +27,7 @@ def main():
             or pairing["reference_sha256"] != digest(reference) or strict["reference_sha256"] != digest(reference)):
         raise ValueError("Strict report, map and replay inputs disagree")
     kit = build / "tree/kits/XnuPrelink"
-    name = "fileset-fuxi-24A446-symbols.json"
+    name = f"fileset-fuxi-{os.environ['PROFILE'].split('-')[2]}-symbols.json"
     rules = json.loads((Path(".github/fuxi") / name).read_text())
     batch = [r for r in rules["functions"] if r.get("review_run") == "46219415249"]
     # Keep the historical control stable if subsequent reviews add other rules.
@@ -37,7 +37,7 @@ def main():
     if digest(control) != "ff6d17248ab73ed5166e6a1c19abf00082da66fca1613c850504224e160fb3eb":
         if rules.get("_reanchor"):
             # The fixture declares itself re-anchored (see its _reanchor block).
-            # This batch replay is bound to the 24A446 donor coordinates that the
+            # This batch replay is bound to the donor coordinates that the
             # pinned projection digest encodes; the control was superseded by
             # design, not corrupted. Report and skip instead of failing the build.
             print("SKIP: historical control projection superseded by the fixture "

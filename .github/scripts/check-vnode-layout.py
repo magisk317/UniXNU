@@ -42,7 +42,7 @@ def object_matches(image, fixups, definitions, address, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native", type=Path)
-    parser.add_argument("--fixture", type=Path, default=Path(".github/fuxi/fileset-fuxi-24A446-symbols.json"))
+    parser.add_argument("--fixture", type=Path, default=Path(".github/fuxi/fileset-fuxi-24C101-symbols.json"))
     parser.add_argument("--report", type=Path, default=Path("../results/vnode-layout.json"))
     args = parser.parse_args()
     if args.native is None:
