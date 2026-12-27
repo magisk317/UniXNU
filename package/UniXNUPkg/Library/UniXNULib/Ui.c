@@ -192,6 +192,10 @@ TypeTag (
   IN UNIXNU_ENTRY  *Entry
   )
 {
+  if (Entry->Tag != NULL) {
+    return Entry->Tag;
+  }
+
   switch (Entry->Type) {
     case UniXNUEntryLinux:
       return L"linux";

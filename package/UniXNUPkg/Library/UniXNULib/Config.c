@@ -1164,6 +1164,7 @@ AddEntry (
 
   Entry->Path   = MakePath (UNIXNU_CONFIG_DIR, Path);
   Entry->Args   = UniXNUAsciiToUnicode (TomlGetString (Table, "args", NULL));
+  Entry->Tag    = UniXNUAsciiToUnicode (TomlGetString (Table, "tag", NULL));
   Entry->Confirm = UniXNUAsciiToUnicode (TomlGetString (Table, "confirm", NULL));
   {
     TOML_NODE  *Titles = TomlGet (Table, "confirm_titles");
