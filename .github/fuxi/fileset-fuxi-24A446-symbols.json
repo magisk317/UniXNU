@@ -103,11 +103,11 @@
       "reference_original": "0xfffffe000ad74b24"
     },
     {
-      "original": "0xfffffe000ac4d0fc",
+      "original": "0xfffffe000ad47728",
       "original_size": 60,
-      "original_sha256": "1bcadf418af31736d9a63e1d245a72368dfa16f9b48cbaceb0692015355df19f",
+      "original_sha256": "89acc1ea0751ec503b5e20a7373a555a48f314a5f3aa3f16418a57b7e58f6fcc",
       "native_symbol": "_mach_to_bsd_errno",
-      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified. 24C101 re-review 2026-12-27: client slot-recipe vote 1/1 (apfs) -> 0xfffffe000ad47728; B-head extent 60 pinned; corroboration: single surviving apfs fixup slot; 60 B leaf, no strings/edges; plain twin 0 (body changed = errno-table relocation). AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md.",
       "clients": {
         "com.apple.filesystems.apfs": 1
       },
@@ -181,11 +181,11 @@
       "reference_original": "0xfffffe000ae82cd4"
     },
     {
-      "original": "0xfffffe000ad4c9b4",
+      "original": "0xfffffe000ae4c074",
       "original_size": 704,
-      "original_sha256": "f82c35639928428ff749ea7341eca3f3ca6bed8d45716e5e27376962aa73c0ec",
+      "original_sha256": "9f6da5e48a8bd0ce8229815e4cc04a310f5fae69d6ce0d193dbd4c7ed06aac73",
       "native_symbol": "_copyinstr",
-      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified. 24C101 re-review 2026-12-27: client slot-recipe vote 2/3 (single bracket candidate) -> 0xfffffe000ae4c074; B-head extent 704 pinned; corroboration: strings byte-equal (copyio.c, task.c, task_has_sec_never_check); callers 36/36; callees 5/5. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md.",
       "clients": {
         "com.apple.filesystems.apfs": 1,
         "com.apple.security.AppleImage4": 1,
@@ -865,21 +865,21 @@
       }
     },
     {
-      "original": "0xfffffe000b3028e4",
+      "original": "0xfffffe000b40c400",
       "original_size": 196,
-      "original_sha256": "7df3bd54849a4002547c2aefb63203fbb42c6a1c9b5606f9f96438314747ab40",
+      "original_sha256": "2d41445d87949f8d960e802cc1bb94323203e8f752071448779947146626b710",
       "native_symbol": "__ZN9IOService15publishResourceEPK8OSSymbolP8OSObject",
       "reference_original": "0xfffffe000b47008c",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
       },
       "independent_client_uuids": 4,
-      "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. The only additional differences are a store through ADRP-based x8 and a reload through ADRP-based x19 (instructions 28 and 29)."
+      "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. The only additional differences are a store through ADRP-based x8 and a reload through ADRP-based x19 (instructions 28 and 29). 24C101 re-review 2026-12-27: client slot-recipe vote 4/4 -> 0xfffffe000b40c400; B-head extent 196 pinned; corroboration: bracket-single; caller twin 1/1. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
-      "original": "0xfffffe000b3eeea8",
+      "original": "0xfffffe000b4f92dc",
       "original_size": 400,
-      "original_sha256": "e2283e9245fbe8602b4ef52ab6071a5da9b3fc576cee98d6b98b712119b394f4",
+      "original_sha256": "5cff684998bf810156afc9c50c1ad367f4e8e244171ce0a82a1b2cf82708d049",
       "native_symbol": "_kprintf",
       "reference_original": "0xfffffe000b55c3e8",
       "clients": {
@@ -895,7 +895,7 @@
         "com.apple.kec.corecrypto": 1
       },
       "independent_client_uuids": 51,
-      "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. The only additional instruction differences are the offsets of a store through ADRP-based x9 (instruction 49)."
+      "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. The only additional instruction differences are the offsets of a store through ADRP-based x9 (instruction 49). 24C101 re-review 2026-12-27: client slot-recipe vote 54/57 (surviving slots unanimous) -> 0xfffffe000b4f92dc; B-head extent 400 pinned; corroboration: strings byte-equal; graph 1/1+6/6. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
       "original": "0xfffffe000acd60c8",
@@ -986,9 +986,9 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000b2c3438",
-      "original_size": 284,
-      "original_sha256": "fea1c6309bcb9799300764800b8b7b750b9ca224d8ee233ddc3b3ac5f720a97a",
+      "original": "0xfffffe000b3ccfbc",
+      "original_size": 288,
+      "original_sha256": "646446d2d43715d993ba68967d36da919d6f19bf63d72e11554b48d555b3889a",
       "native_symbol": "__ZN9IOService11Stop_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_E",
       "reference_original": "0xfffffe000b430bd4",
       "clients": {
@@ -996,12 +996,12 @@
         "com.apple.iokit.IOStorageFamily": 1
       },
       "independent_client_uuids": 5,
-      "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
+      "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree. 24C101 re-review 2026-12-27: client slot-recipe vote 4/5 -> 0xfffffe000b3ccfbc; B-head extent 288 pinned; corroboration: pair order+contiguity kept; body grew one instruction 284->288. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
-      "original": "0xfffffe000b2c331c",
-      "original_size": 284,
-      "original_sha256": "d7305ec4f7e2156244f7bc5f43377eec969fabfff0f568ec1651a2913899ded0",
+      "original": "0xfffffe000b3cce9c",
+      "original_size": 288,
+      "original_sha256": "a1752c291e83c8296571ec1d8f8629f4736df1ff2dfa072f5bb7bee95e792918",
       "native_symbol": "__ZN9IOService12Start_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_E",
       "reference_original": "0xfffffe000b430ab8",
       "clients": {
@@ -1009,7 +1009,7 @@
         "com.apple.iokit.IOStorageFamily": 1
       },
       "independent_client_uuids": 6,
-      "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
+      "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree. 24C101 re-review 2026-12-27: client slot-recipe vote 5/6 -> 0xfffffe000b3cce9c; B-head extent 288 pinned; corroboration: pair order+contiguity kept (Stop follows Start, gap 288 = new extent); body grew one instruction 284->288; metaclass dispatch (no strings/edges expected); probe1 284 B head 0xb3c0d98 explicitly NOT pinned. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
       "original": "0xfffffe000acd74e4",
@@ -1679,16 +1679,16 @@
       "evidence": "Both kernel Firehose call sites pass the immediately preceding current_act result and consume the return as the trace thread ID. The two corresponding libdispatch source paths call thread_tid(current_thread()). The donor implementation is a null-checked 64-bit field read as in osfmk/kern/thread.c. Thirteen UUID-identical clients agree on the cross-donor slot."
     },
     {
-      "original": "0xfffffe000ac944cc",
+      "original": "0xfffffe000ad8fc68",
       "native_symbol": "_vm_map_copy_discard",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1
       },
       "review_run": "46222653270",
       "reference_original": "0xfffffe000ae043a4",
-      "original_sha256": "398711ab7dfe09b1e25da0d715e440c210e4f0a143845963090e21e7eeba4f4a",
+      "original_sha256": "ccdd294cac35b76d5cf8ec2dc7cf5587ad6f442191f5e77d0e53b472f4dd30f7",
       "original_size": 680,
-      "evidence": "The two 170-instruction bodies use the same vm_map.c error string for invalid vm_map_copy objects and the copy-store removal and deallocation calls. Only one scaled LDR displacement differs. Private.exports names the source implementation."
+      "evidence": "The two 170-instruction bodies use the same vm_map.c error string for invalid vm_map_copy objects and the copy-store removal and deallocation calls. Only one scaled LDR displacement differs. Private.exports names the source implementation. 24C101 re-review 2026-12-27: client slot-recipe vote 2/3 -> 0xfffffe000ad8fc68; B-head extent 680 pinned; corroboration: strings byte-equal (vm_map.c 'Invalid vm_map_copy_t'); graph 7/7+7/7; bracket rival 0xad8e2f8 rejected on paper (vm_map_delete_preflight_submap). AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
       "original": "0xfffffe000aeec330",
@@ -1703,28 +1703,28 @@
       "evidence": "Two independent references from this exact body select the identified vnop_strategy_desc; matches the BSDKernel.exports implementation in bsd/vfs/kpi_vfs.c. The other equal instruction shape does not identify the descriptor."
     },
     {
-      "original": "0xfffffe000adf25e0",
+      "original": "0xfffffe000aef2214",
       "native_symbol": "_cp_os_version",
       "clients": {
         "com.apple.filesystems.apfs": 1
       },
       "review_run": "46222653270",
       "reference_original": "0xfffffe000af61f28",
-      "original_sha256": "490e3c85202eed3bce3f6c9bb508150503424d53cbead386601e0c845b99aef4",
+      "original_sha256": "8a4a3a2d5eacc0d88322ccd29a94720217c92e8363f2ddc4f861b9355b6ef71b",
       "original_size": 192,
-      "evidence": "Both 48-instruction bodies cache an osversion parser, parse decimal digits, combine the version fields and use 1 on failure. The two changed instructions only move the cache-store displacement. The source in vfs_cprotect.c and Private.exports agree."
+      "evidence": "Both 48-instruction bodies cache an osversion parser, parse decimal digits, combine the version fields and use 1 on failure. The two changed instructions only move the cache-store displacement. The source in vfs_cprotect.c and Private.exports agree. 24C101 re-review 2026-12-27: client slot-recipe vote 1/1 -> 0xfffffe000aef2214; B-head extent 192 pinned; corroboration: bracket rival 0xaef2464 rejected on paper (.bak/.tmp/atmp copyfile strings); pure parser, no strings expected. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
-      "original": "0xfffffe000b0a7794",
+      "original": "0xfffffe000b1aec44",
       "native_symbol": "_ktriage_record",
       "clients": {
         "com.apple.filesystems.apfs": 1
       },
       "review_run": "46222653270",
       "reference_original": "0xfffffe000b2164d8",
-      "original_sha256": "9c85791434ae520d189cdc7915db652d287cfa2e110912dca7bf073f3e6b63ee",
+      "original_sha256": "c9d3a4f5e981bba7e51df370f2e0c2ac3eb48d9eba9e20f362bc346849e9f0c6",
       "original_size": 420,
-      "evidence": "Paired iPad implementation has 105 instructions and the same ordered control flow as iPhone; only a 64-bit LDR displacement differs. Both have five call sites. The Private.exports entry and the triage recording implementation in bsd/kern/kdebug_triage.c agree."
+      "evidence": "Paired iPad implementation has 105 instructions and the same ordered control flow as iPhone; only a 64-bit LDR displacement differs. Both have five call sites. The Private.exports entry and the triage recording implementation in bsd/kern/kdebug_triage.c agree. 24C101 re-review 2026-12-27: client slot-recipe vote 1/1 -> 0xfffffe000b1aec44; B-head extent 420 pinned; corroboration: graph 11/11+3/3; bracket-single. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
       "original": "0xfffffe000b2025dc",
@@ -1751,16 +1751,16 @@
       "evidence": "The iPad reviewed 25-instruction shape and AppleARMPlatform import slot agree. The phone and native bodies allocate a 32-byte record, save fn and arg at +8 and +24, clear +16 and insert it into the callout list. Both source-built binaries access _kdp_callout_list."
     },
     {
-      "original": "0xfffffe000ad4daf8",
+      "original": "0xfffffe000ae4d1b8",
       "native_symbol": "_ml_arm_sleep",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
       },
       "review_run": "wsl-b20add1b",
       "reference_original": "0xfffffe000aebcc3c",
-      "original_sha256": "fea6360aae027a466f8c0d4e735e8e51537ef3aa64c065a4690e86e3d01fab84",
+      "original_sha256": "3d9a9caa14fbd5bd7f8dd9af793129f9c161f85f8c2b10731fe2211b2530edfd",
       "original_size": 352,
-      "evidence": "The only RELEASE function between cpu_cluster_id and cpu_machine_idle_init has the same sleep token 0x50535553, per-CPU timebase comparison loop and clock-sum store as the phone. The store feeds the independently checked wake-time getter; the DEVELOPMENT body references _wake_abstime and calls _arm64_prepare_for_sleep."
+      "evidence": "The only RELEASE function between cpu_cluster_id and cpu_machine_idle_init has the same sleep token 0x50535553, per-CPU timebase comparison loop and clock-sum store as the phone. The store feeds the independently checked wake-time getter; the DEVELOPMENT body references _wake_abstime and calls _arm64_prepare_for_sleep. 24C101 re-review 2026-12-27: client slot-recipe vote 1/1 -> 0xfffffe000ae4d1b8; B-head extent 352 pinned; corroboration: graph 1/1+2/2; bracket-single; A-side gap 0x1144 to _copyinstr preserved to the byte. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
       "original": "0xfffffe000ae4e468",
@@ -1800,16 +1800,16 @@
       "evidence": "The ApplePMGR routine takes the update-powered-cores path under the scheduler lock and then flushes the pulled-thread queue. RELEASE calls both sched_update_powered_cores_drops_lock and pulled_thread_queue_flush in that order; DEVELOPMENT has the same named calls. This distinguishes enable from its adjacent disable routine."
     },
     {
-      "original": "0xfffffe000abfe260",
+      "original": "0xfffffe000acf87c4",
       "native_symbol": "_sched_disable_acc_rail",
       "clients": {
         "com.apple.driver.ApplePMGR": 1
       },
       "review_run": "wsl-b20add1b",
       "reference_original": "0xfffffe000ad6e204",
-      "original_sha256": "2af7900ed54613b2e85c1c723fd69d37e6bd621b57deaa4f6c9e8468802083f5",
+      "original_sha256": "a9d05040f64a3c9d94a3143d5e318a5c84be270297b3ae8891e77ddb03cda346",
       "original_size": 860,
-      "evidence": "The partner ApplePMGR routine contains the thread_wakeup_thread assertion and lock/wakeup path instead of the enable path that flushes pulled threads. RELEASE carries the same specific THREAD_NULL assertion and references sched_update_powered_cores_thread; DEVELOPMENT references that thread and calls waitq_wakeup64_thread. Both donors have reciprocal client slots."
+      "evidence": "The partner ApplePMGR routine contains the thread_wakeup_thread assertion and lock/wakeup path instead of the enable path that flushes pulled threads. RELEASE carries the same specific THREAD_NULL assertion and references sched_update_powered_cores_thread; DEVELOPMENT references that thread and calls waitq_wakeup64_thread. Both donors have reciprocal client slots. 24C101 re-review 2026-12-27: client slot-recipe vote 1/2 -> 0xfffffe000acf87c4; B-head extent 860 pinned; corroboration: strings byte-equal (sched_prim.c, thread_wakeup_thread, THREAD_NULL assert); callees 8/8; migrated partner _sched_enable_acc_rail at the exact A-gap 0x2ec below (adjacency: projected == voted). AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
       "original": "0xfffffe000ad1f4bc",
@@ -1896,16 +1896,16 @@
       "evidence": "AppleARMPlatform calls IOCPUInterruptController::operator new(184) followed by this constructor on the returned complete object and retains the resulting pointer. This selects C1 over the equal-shaped C2 base constructor. The phone body installs the named class vtable and uses its metaclass; both source builds register this class with the same size of 184 bytes."
     },
     {
-      "original": "0xfffffe000abe3ffc",
+      "original": "0xfffffe000acde560",
       "native_symbol": "_processor_info",
       "clients": {
         "com.apple.driver.AppleARMWatchdogTimer": 1
       },
       "review_run": "wsl-24A446-review40",
       "reference_original": "0xfffffe000ad53f60",
-      "original_sha256": "8a374e60dca1da44b52145d188fe7ad54c6a6f0cb78709cb8fa6f6b156f21fda",
+      "original_sha256": "2a9251602a4115e881943d1cadac90b21e3a95224914b421a0bfec30ab6f2eed",
       "original_size": 832,
-      "evidence": "AppleARMWatchdogTimer selects PROCESSOR_BASIC_INFO (1) with host, output and count pointers in x2-x4. The phone and both named source implementations handle the five-word basic record with CPU type and subtype at offsets 0 and 4. The donor handles an additional flavor; only flavor 1 was observed from the selected watchdog client."
+      "evidence": "AppleARMWatchdogTimer selects PROCESSOR_BASIC_INFO (1) with host, output and count pointers in x2-x4. The phone and both named source implementations handle the five-word basic record with CPU type and subtype at offsets 0 and 4. The donor handles an additional flavor; only flavor 1 was observed from the selected watchdog client. 24C101 re-review 2026-12-27: client slot-recipe vote 1/1 -> 0xfffffe000acde560; B-head extent 832 pinned; corroboration: strings byte-equal (com.apple.private.kernel.cpu-counters-info); graph 1/1+4/4. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
       "original": "0xfffffe000b1c07e8",
@@ -2179,26 +2179,26 @@
       "evidence": "152 B between _csblob_get_der_entitlements and _ubc_info_init_internal; matches J820AP _csblob_register_profile."
     },
     {
-      "original": "0xfffffe000b4344e4",
+      "original": "0xfffffe000b53f020",
       "original_size": 56,
-      "original_sha256": "bc3d8a3426c3a6a61ce80bc2a0d701d1c5b09edc70fb667a5795f9b4313a2efc",
+      "original_sha256": "32dadb13acc47aca1578de9940fd30d71c9b59a3f53475797b48c3432b1c63ca",
       "native_symbol": "_pmap_claim_reserved_ppl_page",
       "clients": {
         "com.apple.kec.corecrypto": 1
       },
       "review_run": "fuxi-v57ap-launchd-stubs",
-      "evidence": "56 B after _pmap_ce_free_acceleration_buffer; panic format for unsupported PPL page claim."
+      "evidence": "56 B after _pmap_ce_free_acceleration_buffer; panic format for unsupported PPL page claim. 24C101 re-review 2026-12-27: client slot-recipe vote 1/1 -> 0xfffffe000b53f020; B-head extent 56 pinned; corroboration: head's literal strings carry its own __func__ name 'pmap_claim_reserved_ppl_page' + pmap.c; +0x38 adjacency to partner preserved; not among the 11 unrelated 56 B stubs in band; vestigial-but-live corecrypto import \u2014 CONFIRM not DROP. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
-      "original": "0xfffffe000b43451c",
+      "original": "0xfffffe000b53f058",
       "original_size": 56,
-      "original_sha256": "19a88cc718db62b00ce930e38a7960a79b99fd0b5ec5888110ebf1e2c1bfac69",
+      "original_sha256": "540d4c1b6baf418bc2c1b68f97ab0f40fa7e3d71e72d06f1aa28ff12d213348d",
       "native_symbol": "_pmap_free_reserved_ppl_page",
       "clients": {
         "com.apple.kec.corecrypto": 1
       },
       "review_run": "fuxi-v57ap-launchd-stubs",
-      "evidence": "56 B immediately after _pmap_claim_reserved_ppl_page; panic format for unsupported PPL page free."
+      "evidence": "56 B immediately after _pmap_claim_reserved_ppl_page; panic format for unsupported PPL page free. 24C101 re-review 2026-12-27: client slot-recipe vote 1/1 -> 0xfffffe000b53f058; B-head extent 56 pinned; corroboration: head's literal strings carry its own __func__ name 'pmap_free_reserved_ppl_page' + pmap.c; +0x38 adjacency preserved. AN-HELD-REVIEW bulk sign-off 2026-12-27, vote+corroboration recorded in tmp/ios2731/AN-HELD-REVIEW.md."
     },
     {
       "original": "0xfffffe000b2339d8",
@@ -4110,95 +4110,408 @@
           "native_symbol": "_mach_to_bsd_errno",
           "original": "0xfffffe000ac4d0fc",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000ad47728",
+            "b_extent": 60,
+            "b_sha256": "89acc1ea0751ec503b5e20a7373a555a48f314a5f3aa3f16418a57b7e58f6fcc",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D1)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_copyinstr",
           "original": "0xfffffe000ad4c9b4",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000ae4c074",
+            "b_extent": 704,
+            "b_sha256": "9f6da5e48a8bd0ce8229815e4cc04a310f5fae69d6ce0d193dbd4c7ed06aac73",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D2)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "__ZN9IOService15publishResourceEPK8OSSymbolP8OSObject",
           "original": "0xfffffe000b3028e4",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000b40c400",
+            "b_extent": 196,
+            "b_sha256": "2d41445d87949f8d960e802cc1bb94323203e8f752071448779947146626b710",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D3)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_kprintf",
           "original": "0xfffffe000b3eeea8",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000b4f92dc",
+            "b_extent": 400,
+            "b_sha256": "5cff684998bf810156afc9c50c1ad367f4e8e244171ce0a82a1b2cf82708d049",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D4)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "__ZN9IOService11Stop_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_E",
           "original": "0xfffffe000b2c3438",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000b3ccfbc",
+            "b_extent": 288,
+            "b_sha256": "646446d2d43715d993ba68967d36da919d6f19bf63d72e11554b48d555b3889a",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D5b)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "__ZN9IOService12Start_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_E",
           "original": "0xfffffe000b2c331c",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000b3cce9c",
+            "b_extent": 288,
+            "b_sha256": "a1752c291e83c8296571ec1d8f8629f4736df1ff2dfa072f5bb7bee95e792918",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D5a)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_vm_map_copy_discard",
           "original": "0xfffffe000ac944cc",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000ad8fc68",
+            "b_extent": 680,
+            "b_sha256": "ccdd294cac35b76d5cf8ec2dc7cf5587ad6f442191f5e77d0e53b472f4dd30f7",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D6)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_cp_os_version",
           "original": "0xfffffe000adf25e0",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000aef2214",
+            "b_extent": 192,
+            "b_sha256": "8a4a3a2d5eacc0d88322ccd29a94720217c92e8363f2ddc4f861b9355b6ef71b",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D7)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_ktriage_record",
           "original": "0xfffffe000b0a7794",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000b1aec44",
+            "b_extent": 420,
+            "b_sha256": "c9d3a4f5e981bba7e51df370f2e0c2ac3eb48d9eba9e20f362bc346849e9f0c6",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D8)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_ml_arm_sleep",
           "original": "0xfffffe000ad4daf8",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000ae4d1b8",
+            "b_extent": 352,
+            "b_sha256": "3d9a9caa14fbd5bd7f8dd9af793129f9c161f85f8c2b10731fe2211b2530edfd",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D9)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_sched_disable_acc_rail",
           "original": "0xfffffe000abfe260",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000acf87c4",
+            "b_extent": 860,
+            "b_sha256": "a9d05040f64a3c9d94a3143d5e318a5c84be270297b3ae8891e77ddb03cda346",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D10)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_processor_info",
           "original": "0xfffffe000abe3ffc",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000acde560",
+            "b_extent": 832,
+            "b_sha256": "2a9251602a4115e881943d1cadac90b21e3a95224914b421a0bfec30ab6f2eed",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D11)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_code_signing_configuration",
           "original": "0xfffffe000b1314cc",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "HELD-DEVICE-GATE",
+            "applied": false,
+            "proposed_b_original": "0xfffffe000b238df4",
+            "proposed_b_extent": 240,
+            "proposed_b_sha256": "2a315357da35f5c9074d1f1224b70b987991aee9270b0e56bff6eee52c8c05a6",
+            "reason": "safety-relevant CSM/monitor-abi read; A binding was only QEMU-harness-checked ('Full boot and enforcement have not been tested with this binding')",
+            "gate": "flip only after QEMU-ABI harness re-run against the 24C101 donor plus a boot-enforcement leg",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D12)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b keeps this anchor HELD; pin NOT applied"
+          }
         },
         {
           "native_symbol": "_pmap_claim_reserved_ppl_page",
           "original": "0xfffffe000b4344e4",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000b53f020",
+            "b_extent": 56,
+            "b_sha256": "32dadb13acc47aca1578de9940fd30d71c9b59a3f53475797b48c3432b1c63ca",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D13a)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         },
         {
           "native_symbol": "_pmap_free_reserved_ppl_page",
           "original": "0xfffffe000b43451c",
           "reason": "no-shape-twin",
-          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+          "policy": "kept-old; anchor_reviewed hard-fails the B build",
+          "resolved": {
+            "status": "CONFIRM-FLIP",
+            "b_original": "0xfffffe000b53f058",
+            "b_extent": 56,
+            "b_sha256": "540d4c1b6baf418bc2c1b68f97ab0f40fa7e3d71e72d06f1aa28ff12d213348d",
+            "source": "tmp/ios2731/AN-HELD-REVIEW.md (D13b)",
+            "date": "2026-12-27",
+            "signoff": "owner bulk sign-off order b, seat AO execution"
+          }
         }
       ],
       "data": [],
       "sites": []
+    },
+    "held_review": {
+      "date": "2026-12-27",
+      "sheet": "tmp/ios2731/AN-HELD-REVIEW.md",
+      "signoff": "owner bulk sign-off order b (2026-12-27); seat AN desk review, seat AO execution",
+      "scope": "12 decisions = 14 anchors flipped to 24C101 pins; 1 decision (_code_signing_configuration) HELD-DEVICE-GATE, pin NOT applied",
+      "flips": [
+        {
+          "decision": "D1",
+          "native_symbol": "_mach_to_bsd_errno",
+          "a_original": "0xfffffe000ac4d0fc",
+          "b_original": "0xfffffe000ad47728",
+          "b_extent": 60,
+          "b_sha256": "89acc1ea0751ec503b5e20a7373a555a48f314a5f3aa3f16418a57b7e58f6fcc",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 1/1 (apfs); single surviving apfs fixup slot"
+        },
+        {
+          "decision": "D2",
+          "native_symbol": "_copyinstr",
+          "a_original": "0xfffffe000ad4c9b4",
+          "b_original": "0xfffffe000ae4c074",
+          "b_extent": 704,
+          "b_sha256": "9f6da5e48a8bd0ce8229815e4cc04a310f5fae69d6ce0d193dbd4c7ed06aac73",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 2/3 (single bracket candidate); strings byte-equal (copyio.c, task.c, task_has_sec_never_check)"
+        },
+        {
+          "decision": "D3",
+          "native_symbol": "__ZN9IOService15publishResourceEPK8OSSymbolP8OSObject",
+          "a_original": "0xfffffe000b3028e4",
+          "b_original": "0xfffffe000b40c400",
+          "b_extent": 196,
+          "b_sha256": "2d41445d87949f8d960e802cc1bb94323203e8f752071448779947146626b710",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 4/4; bracket-single"
+        },
+        {
+          "decision": "D4",
+          "native_symbol": "_kprintf",
+          "a_original": "0xfffffe000b3eeea8",
+          "b_original": "0xfffffe000b4f92dc",
+          "b_extent": 400,
+          "b_sha256": "5cff684998bf810156afc9c50c1ad367f4e8e244171ce0a82a1b2cf82708d049",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 54/57 (surviving slots unanimous); strings byte-equal"
+        },
+        {
+          "decision": "D5a",
+          "native_symbol": "__ZN9IOService12Start_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_E",
+          "a_original": "0xfffffe000b2c331c",
+          "b_original": "0xfffffe000b3cce9c",
+          "b_extent": 288,
+          "b_sha256": "a1752c291e83c8296571ec1d8f8629f4736df1ff2dfa072f5bb7bee95e792918",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 5/6; pair order+contiguity kept (Stop follows Start, gap 288 = new extent)"
+        },
+        {
+          "decision": "D5b",
+          "native_symbol": "__ZN9IOService11Stop_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_E",
+          "a_original": "0xfffffe000b2c3438",
+          "b_original": "0xfffffe000b3ccfbc",
+          "b_extent": 288,
+          "b_sha256": "646446d2d43715d993ba68967d36da919d6f19bf63d72e11554b48d555b3889a",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 4/5; pair order+contiguity kept"
+        },
+        {
+          "decision": "D6",
+          "native_symbol": "_vm_map_copy_discard",
+          "a_original": "0xfffffe000ac944cc",
+          "b_original": "0xfffffe000ad8fc68",
+          "b_extent": 680,
+          "b_sha256": "ccdd294cac35b76d5cf8ec2dc7cf5587ad6f442191f5e77d0e53b472f4dd30f7",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 2/3; strings byte-equal (vm_map.c 'Invalid vm_map_copy_t')"
+        },
+        {
+          "decision": "D7",
+          "native_symbol": "_cp_os_version",
+          "a_original": "0xfffffe000adf25e0",
+          "b_original": "0xfffffe000aef2214",
+          "b_extent": 192,
+          "b_sha256": "8a4a3a2d5eacc0d88322ccd29a94720217c92e8363f2ddc4f861b9355b6ef71b",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 1/1; bracket rival 0xaef2464 rejected on paper (.bak/.tmp/atmp copyfile strings)"
+        },
+        {
+          "decision": "D8",
+          "native_symbol": "_ktriage_record",
+          "a_original": "0xfffffe000b0a7794",
+          "b_original": "0xfffffe000b1aec44",
+          "b_extent": 420,
+          "b_sha256": "c9d3a4f5e981bba7e51df370f2e0c2ac3eb48d9eba9e20f362bc346849e9f0c6",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 1/1; graph 11/11+3/3"
+        },
+        {
+          "decision": "D9",
+          "native_symbol": "_ml_arm_sleep",
+          "a_original": "0xfffffe000ad4daf8",
+          "b_original": "0xfffffe000ae4d1b8",
+          "b_extent": 352,
+          "b_sha256": "3d9a9caa14fbd5bd7f8dd9af793129f9c161f85f8c2b10731fe2211b2530edfd",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 1/1; graph 1/1+2/2"
+        },
+        {
+          "decision": "D10",
+          "native_symbol": "_sched_disable_acc_rail",
+          "a_original": "0xfffffe000abfe260",
+          "b_original": "0xfffffe000acf87c4",
+          "b_extent": 860,
+          "b_sha256": "a9d05040f64a3c9d94a3143d5e318a5c84be270297b3ae8891e77ddb03cda346",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 1/2; strings byte-equal (sched_prim.c, thread_wakeup_thread, THREAD_NULL assert)"
+        },
+        {
+          "decision": "D11",
+          "native_symbol": "_processor_info",
+          "a_original": "0xfffffe000abe3ffc",
+          "b_original": "0xfffffe000acde560",
+          "b_extent": 832,
+          "b_sha256": "2a9251602a4115e881943d1cadac90b21e3a95224914b421a0bfec30ab6f2eed",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 1/1; strings byte-equal (com.apple.private.kernel.cpu-counters-info)"
+        },
+        {
+          "decision": "D13a",
+          "native_symbol": "_pmap_claim_reserved_ppl_page",
+          "a_original": "0xfffffe000b4344e4",
+          "b_original": "0xfffffe000b53f020",
+          "b_extent": 56,
+          "b_sha256": "32dadb13acc47aca1578de9940fd30d71c9b59a3f53475797b48c3432b1c63ca",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 1/1; head's literal strings carry its own __func__ name 'pmap_claim_reserved_ppl_page' + pmap.c"
+        },
+        {
+          "decision": "D13b",
+          "native_symbol": "_pmap_free_reserved_ppl_page",
+          "a_original": "0xfffffe000b43451c",
+          "b_original": "0xfffffe000b53f058",
+          "b_extent": 56,
+          "b_sha256": "540d4c1b6baf418bc2c1b68f97ab0f40fa7e3d71e72d06f1aa28ff12d213348d",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md",
+          "date": "2026-12-27",
+          "evidence_tag": "vote 1/1; head's literal strings carry its own __func__ name 'pmap_free_reserved_ppl_page' + pmap.c"
+        }
+      ],
+      "device_gate": [
+        {
+          "decision": "D12",
+          "native_symbol": "_code_signing_configuration",
+          "status": "HELD-DEVICE-GATE: pin NOT applied (A coordinate kept on purpose)",
+          "gate": "QEMU-ABI harness re-run against 24C101 donor + boot-enforcement leg",
+          "proposed_b_original": "0xfffffe000b238df4",
+          "proposed_b_extent": 240,
+          "proposed_b_sha256": "2a315357da35f5c9074d1f1224b70b987991aee9270b0e56bff6eee52c8c05a6",
+          "source": "tmp/ios2731/AN-HELD-REVIEW.md (D12)"
+        }
+      ],
+      "independent_verification": "all 14 B-extent sha256 recomputed from the 24C101 donor (8a79fc2ab61b6e2fee5203feac7ece0fc0e8a6d853e025ac2d533fa47dade4aa) via an independent Mach-O/function-starts parser AND the kit Image/Side path; 14/14 MATCH sheet pins; native d655b15d270d2efd989e91324cbba9bb02f814d07ab322177fcf0ff3f99a51ea carries 15/15 symbols uniquely. Evidence: tmp/ios2731/ao/recalc.out, tmp/ios2731/AO-FLIP-EXECUTION.md"
     }
   }
 }
