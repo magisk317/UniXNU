@@ -1920,9 +1920,9 @@
       "evidence": "The reciprocal AMFI client slot identifies the reviewed 24A446 iPad getter. The entire leaf is byte-identical in the iPhone, iPad, DEVELOPMENT and RELEASE images and returns a single byte from its argument without modifying state. All three phone-to-source maps place it immediately after the same four functions ending in cs_get_cdhash. This agrees with the launch_type accessor in bsd/kern/kern_cs.c."
     },
     {
-      "original": "0xfffffe000b1314cc",
+      "original": "0xfffffe000b238df4",
       "original_size": 240,
-      "original_sha256": "90f996280e41aa87699301d1f3ec55700f9bb7ba2231401a73a23913bd4f9df6",
+      "original_sha256": "2a315357da35f5c9074d1f1224b70b987991aee9270b0e56bff6eee52c8c05a6",
       "native_symbol": "_code_signing_configuration",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1,
@@ -1931,7 +1931,7 @@
       },
       "reference_original": "0xfffffe000b2a0178",
       "review_run": "fuxi-v57ap-monitor-abi",
-      "evidence": "Reciprocal 24A446 iPad match to the reviewed native query. The AppleImage4 import was measured on fuxi. AppleImage4 and Image4 request a nullable 32-bit monitor output; AMFI requests both 32-bit outputs and directly reads the documented CSM-enabled bit. In a QEMU ABI harness the unmodified fuxi getter returns NONE and config 0x7c000000 with the recorded boot arguments, including consistent nullable outputs on the cached path. Platform values reflect native capabilities. Full boot and enforcement have not been tested with this binding."
+      "evidence": "Reciprocal 24A446 iPad match to the reviewed native query. The AppleImage4 import was measured on fuxi. AppleImage4 and Image4 request a nullable 32-bit monitor output; AMFI requests both 32-bit outputs and directly reads the documented CSM-enabled bit. In a QEMU ABI harness the unmodified fuxi getter returns NONE and config 0x7c000000 with the recorded boot arguments, including consistent nullable outputs on the cached path. Platform values reflect native capabilities. Full boot and enforcement have not been tested with this binding. 24C101 re-anchor flip executed 2026-12-27 by owner direct-fix order (seat AX) after the P3 ride-2 fileset-unmapped panic: with the stale A coordinate the donor B-coordinate function stayed unpaired and AppleMobileFileIntegrity/AppleImage4/Image4 call sites bound to _unixnu_fileset_unmapped; the panic reported the AppleImage4 __auth_stubs site and its __auth_got slot carried donor B coord 0xfffffe000b238df4 (see tmp/ios2731/AX-G6-FLIP.md forensics). Boot-enforcement leg = live device boot of the rebuilt pairing image (owner on-site); QEMU-ABI harness re-run waived by the same owner order. B-extent sha independently recomputed from the 24C101 donor (8a79fc2a) at flip time: MATCH."
     },
     {
       "original": "0xfffffe000b238fb0",
@@ -4292,8 +4292,8 @@
           "reason": "no-shape-twin",
           "policy": "kept-old; anchor_reviewed hard-fails the B build",
           "resolved": {
-            "status": "HELD-DEVICE-GATE",
-            "applied": false,
+            "status": "CONFIRM-FLIP",
+            "applied": true,
             "proposed_b_original": "0xfffffe000b238df4",
             "proposed_b_extent": 240,
             "proposed_b_sha256": "2a315357da35f5c9074d1f1224b70b987991aee9270b0e56bff6eee52c8c05a6",
@@ -4301,7 +4301,11 @@
             "gate": "flip only after QEMU-ABI harness re-run against the 24C101 donor plus a boot-enforcement leg",
             "source": "tmp/ios2731/AN-HELD-REVIEW.md (D12)",
             "date": "2026-12-27",
-            "signoff": "owner bulk sign-off order b keeps this anchor HELD; pin NOT applied"
+            "signoff": "owner direct-fix order 2026-12-27 (supersedes bulk sign-off order b HELD); seat AX execution",
+            "b_original": "0xfffffe000b238df4",
+            "b_extent": 240,
+            "b_sha256": "2a315357da35f5c9074d1f1224b70b987991aee9270b0e56bff6eee52c8c05a6",
+            "execution": "applied 2026-12-27 owner direct-fix order (seat AX) after P3 ride-2 panic forensics; boot-enforcement leg = live device boot of rebuilt pairing image; QEMU-ABI harness re-run waived by owner order"
           }
         },
         {
@@ -4503,7 +4507,7 @@
         {
           "decision": "D12",
           "native_symbol": "_code_signing_configuration",
-          "status": "HELD-DEVICE-GATE: pin NOT applied (A coordinate kept on purpose)",
+          "status": "PIN APPLIED 2026-12-27 (owner direct-fix order, seat AX execution; see _reanchor.held.functions[12].resolved)",
           "gate": "QEMU-ABI harness re-run against 24C101 donor + boot-enforcement leg",
           "proposed_b_original": "0xfffffe000b238df4",
           "proposed_b_extent": 240,
