@@ -1,7 +1,7 @@
 diff --git a/osfmk/kern/debug.c b/osfmk/kern/debug.c
 --- a/osfmk/kern/debug.c
 +++ b/osfmk/kern/debug.c
-@@ -1387,9 +1387,32 @@
+@@ -1387,9 +1387,42 @@
  	DebuggerUnlock();
  }
  
@@ -14,6 +14,16 @@ diff --git a/osfmk/kern/debug.c b/osfmk/kern/debug.c
 + * untouched classic tail.
 + */
 +int (*fuxi_panic_fastboot_hook)(void) = NULL;
++
++/*
++ * fuxi panic uart mirror: installed by a board's chained PE_panic_hook
++ * when a panic begins (panic_with_options, before any report line is
++ * printed); every debug_putc character -- banner, frames, pages/free,
++ * debug regions, exactly what the panel renders -- is then mirrored to
++ * board serial hardware. NULL until the first panic, so ordinary boots
++ * pay one NULL check inside debug_putc.
++ */
++void (*fuxi_panic_putc_hook)(char) = NULL;
 +
  static void
  kdp_machine_reboot_type(unsigned int type, uint64_t debugger_flags)
@@ -34,3 +44,15 @@ diff --git a/osfmk/kern/debug.c b/osfmk/kern/debug.c
  	if ((type == kPEPanicRestartCPU) && (debugger_flags & DEBUGGER_OPTION_SKIP_PANICEND_CALLOUTS)) {
  		PEHaltRestart(kPEPanicRestartCPUNoCallouts);
  	} else {
+@@ -1921,8 +1954,11 @@
+ }
+ 
+ void
+ debug_putc(char c)
+ {
++	if (fuxi_panic_putc_hook != NULL) {
++		fuxi_panic_putc_hook(c);
++	}
+ 	if ((debug_buf_size != 0) &&
+ 	    ((debug_buf_ptr - debug_buf_base) < (int)debug_buf_size) &&
+ 	    (!is_debug_ptr_in_ext_paniclog())) {
