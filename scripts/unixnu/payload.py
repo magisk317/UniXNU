@@ -267,7 +267,9 @@ def build(ctx, kernel=None):
     initrd = 'initrd = "Payloads/scratch-data.img"\n' if data else ''
     loader = '' if spec.get('loader', 'firmware') == 'firmware' else '[[driver]]\npath = "Payloads/DarwinBoot.efi"\n'
     tag = f'tag = {json.dumps(spec.get("tag", "iOS"))}\n' if spec.get('tag') else ''
-    config = (f'version = 1\n[boot]\ntimeout = {spec.get("timeout", 3)}\ndefault = "xnu"\n{ui_block}[kits]\nautoload = false\n{loader}'
+    action = spec.get('timeout_action')
+    action_line = f'timeout_action = {json.dumps(str(action))}\n' if action else ''
+    config = (f'version = 1\n[boot]\ntimeout = {spec.get("timeout", 3)}\ndefault = "xnu"\n{action_line}{ui_block}[kits]\nautoload = false\n{loader}'
               f'[[entry]]\nid = "xnu"\ntitle = "{spec.get("title", "UniXNU")}"\ntype = "xnu"\npath = "Payloads/kernel.macho"\n{tag}{initrd}'
               f'args = "{line}"\n')
     install = spec.get('install')
