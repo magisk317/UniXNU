@@ -1,0 +1,36 @@
+diff --git a/osfmk/kern/debug.c b/osfmk/kern/debug.c
+--- a/osfmk/kern/debug.c
++++ b/osfmk/kern/debug.c
+@@ -1387,9 +1387,32 @@
+ 	DebuggerUnlock();
+ }
+ 
++/*
++ * fuxi PFL (panic -> fastboot): optional board-glue hook point. The kernel
++ * stays self-contained: this stays NULL unless a board's package code
++ * installs it (package/BootProcessProbe.c installs it only under the boot
++ * argument fuxi-panic-fastboot=1), the same callback pattern fuxi(67) uses
++ * for PE_arm_debug_panic_hook, so every board and every boot arg keeps the
++ * untouched classic tail.
++ */
++int (*fuxi_panic_fastboot_hook)(void) = NULL;
++
+ static void
+ kdp_machine_reboot_type(unsigned int type, uint64_t debugger_flags)
+ {
++	/*
++	 * fuxi PFL: reached only after the panic log and the console flushes
++	 * (the caller already fired kPEPanicDiagnosticsDone and PE_panic_hook
++	 * forwarded the panic string). An installed glue writes the PMIC SDAM
++	 * reboot-reason cell through already-mapped SPMI windows and issues a
++	 * PSCI SYSTEM_RESET, so the next ABL lands in fastboot; the reset means
++	 * it never returns. NULL = leg absent or disabled: the decision below
++	 * runs byte-identically.
++	 */
++	if (fuxi_panic_fastboot_hook != NULL) {
++		fuxi_panic_fastboot_hook();
++	}
++
+ 	if ((type == kPEPanicRestartCPU) && (debugger_flags & DEBUGGER_OPTION_SKIP_PANICEND_CALLOUTS)) {
+ 		PEHaltRestart(kPEPanicRestartCPUNoCallouts);
+ 	} else {
