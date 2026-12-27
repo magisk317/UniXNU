@@ -1,0 +1,13 @@
+{
+  "kernelcache_sha256": "8a79fc2ab61b6e2fee5203feac7ece0fc0e8a6d853e025ac2d533fa47dade4aa",
+  "collection_slide": "0x1f000000000",
+  "metaclass": "0xfffffe000ba83958",
+  "instance_bytes": 136,
+  "virtual_entries": 168,
+  "operational_overrides": [],
+  "metadata_overrides": [0, 1, 7],
+  "protected_compatible_constructor_aliases": ["0xfffffe000a14144c", "0xfffffe000a141484"],
+  "nondeleting_destructor": "0xfffffe000a1414bc",
+  "get_meta_class": "0xfffffe000a14152c",
+  "evidence": "iOS 27.3.1 24C101 (V57AP) IOAcceleratorES base, mirrored from the audited board table scripts/data/ioaccelerator-base-abi-24C101-v57ap.json after the IOGPUFamily manual audit (tmp/ios2731/AR-IOGPU-ABI-REVIEW.md, owner bulk sign-off 2026-12-27, seat AT execution). metaclass name-resolved via ipsw kernel cpp (IOAcceleratorES meta=); the two protected constructors are the exactly-two of 92 kext pattern hits storing the name-resolved ES vtable (spacing 0x38, same C2 import stub); nondeleting destructor is the vtable slot0-8 twin whose import target has byte-identical cross-gen body sha 36c61415...f64fef (IOService::D2Ev chain link); getMetaClass is the unique bti;adrp x0;add x0;ret getter and decoded vtable slot 7; 168 IOService entries, only slots 0, 1 and 7 differ from IOService. CI-surface seed only: build-adreno740-accelerator.py pins BUILD=24A446 for non-macosx targets, so no local fuxi build reads this file (the board's staged build-fuxi-adreno740-accelerator.py consumes the board table); it exists so a fresh core tree seeds build/gpu-analysis/ioaccelerator-base-abi-24C101.json instead of re-running audit-target-accelerator-base.py once CI BUILD wiring moves to 24C101 (G8)."
+}
