@@ -26,7 +26,7 @@ diff --git a/osfmk/kern/debug.c b/osfmk/kern/debug.c
 +	 * screen-console tap; with this flag set the tap mirrors every one of
 +	 * them out the board SBU leg (panic uart mirror v2).
 +	 */
-+	fuxi_panic_mirroring = 1;
++	fuxi_panic_mirroring = 1; printf("[fuxi-panic-str] %s (caller=0x%lx)\n", panic_format_str, panic_caller);
 +
  #if defined (__x86_64__)
  	plctrace_disable();
@@ -47,11 +47,11 @@ diff --git a/osfmk/kern/debug.c b/osfmk/kern/debug.c
 +
 +/*
 + * fuxi panic uart mirror v2: the screen console tap in printf.c consults
-+ * the fuxi_panic_mirroring flag (set in panic_trap_to_debugger below) and
-+ * calls this hook for every console character the panel renders while a
-+ * panic is under way -- banner, frames, pages/free, exactly what the
-+ * photo used to be the only witness of. Boards install it at boot
-+ * (package/BootProcessProbe.c); NULL = mirror off.
++ * the fuxi_panic_mirroring flag (set above in panic_trap_to_debugger) and
++ * calls it for every bsd-console character emitted during a panic. Measured
++ * on ax7: the debugger banner/frames ride db_printf, which this tap does not
++ * see; it mirrors bsd console traffic only, and the [fuxi-panic-str] gate
++ * print rides that proven path. BootProcessProbe.c installs it at boot.
 + */
 +void (*fuxi_panic_putc_hook)(char) = NULL;
 +
