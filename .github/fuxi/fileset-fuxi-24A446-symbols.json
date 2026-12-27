@@ -1,15 +1,15 @@
 {
   "inputs": {
-    "kernelcache_sha256": "349c4692a6a85df0d396681f28d2d48dc04b95c6d60df0f94d84501e3d0c57e3",
+    "kernelcache_sha256": "8a79fc2ab61b6e2fee5203feac7ece0fc0e8a6d853e025ac2d533fa47dade4aa",
     "entry": "com.apple.kernel"
   },
-  "kernel_uuid": "a5a62616-fa9c-337e-9c97-41bb2d427c63",
+  "kernel_uuid": "afc4cd28-0368-31bd-9627-1ca3b7e28876",
   "reference_kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
   "functions": [
     {
-      "original": "0xfffffe000abd321c",
+      "original": "0xfffffe000accd6e0",
       "original_size": 88,
-      "original_sha256": "8cd700ec6617a84ffa6a1e312aa36735a642a88a50a983e1de900daa9a0dc8d0",
+      "original_sha256": "4556b51ecf3702f0974064c0f602da3337e9625ca34d311f99847227bf190567",
       "native_symbol": "_lck_mtx_init",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -20,9 +20,9 @@
       "reference_original": "0xfffffe000ad431a4"
     },
     {
-      "original": "0xfffffe000abd4944",
+      "original": "0xfffffe000accee08",
       "original_size": 140,
-      "original_sha256": "a9ea9b2da2b2201df57168062b611984ff5a0028cb2329e790b466ae7c7d40a9",
+      "original_sha256": "6bf8afb4639598a50c790f3c7679d7edc84ee84d00e07bb30529ccb574b10a19",
       "native_symbol": "_lck_rw_init",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -33,9 +33,9 @@
       "reference_original": "0xfffffe000ad448bc"
     },
     {
-      "original": "0xfffffe000abd6130",
+      "original": "0xfffffe000acd05f4",
       "original_size": 84,
-      "original_sha256": "a31c2de49cb5be125d20e3846fceecdc14e5db5d2b7f4cbf8d7059c67f11524c",
+      "original_sha256": "ec1fbbfb4195213697512e7363be0128a3b7be7bc9610e63b3d8d0fdc3de3c88",
       "native_symbol": "_lck_rw_unlock_shared",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -46,9 +46,9 @@
       "reference_original": "0xfffffe000ad46088"
     },
     {
-      "original": "0xfffffe000abd6184",
+      "original": "0xfffffe000acd0648",
       "original_size": 84,
-      "original_sha256": "cc6444b40ad3100f0ea412d03782effae0f437abfb8fec2c094ecdbe9d88cd09",
+      "original_sha256": "51dd39136ff008337fd639f6c868868a003e68d9ae7d8508d95bf1b1d8a2110a",
       "native_symbol": "_lck_rw_unlock_exclusive",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -59,7 +59,7 @@
       "reference_original": "0xfffffe000ad460dc"
     },
     {
-      "original": "0xfffffe000abe1a40",
+      "original": "0xfffffe000acdbfa4",
       "original_size": 56,
       "original_sha256": "fc40ae160d329d2103fe9e9278509ed29d360daa7f457b36a61ddb3db9e4b7d4",
       "native_symbol": "_printf",
@@ -80,7 +80,7 @@
       "reference_original": "0xfffffe000ad51994"
     },
     {
-      "original": "0xfffffe000abe1bc0",
+      "original": "0xfffffe000acdc124",
       "original_size": 36,
       "original_sha256": "7a7c5dafbe7f84f5eda81981230c2cb2c4a3432432ec2a1be3192f236a9eb51f",
       "native_symbol": "_vprintf",
@@ -92,9 +92,9 @@
       "reference_original": "0xfffffe000ad51b14"
     },
     {
-      "original": "0xfffffe000ac04b74",
+      "original": "0xfffffe000acff0d8",
       "original_size": 80,
-      "original_sha256": "65ae181f5010879d65e445e658e53042197154e3b5ff16f70cf6a4dd6e8c5c24",
+      "original_sha256": "f05745126be9f9e754da652d9931ea5f623de48b8bdbac9958807d82f1bf090d",
       "native_symbol": "_smr_leave",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -114,7 +114,7 @@
       "reference_original": "0xfffffe000adbcfe0"
     },
     {
-      "original": "0xfffffe000ac9afdc",
+      "original": "0xfffffe000ad967a0",
       "original_size": 36,
       "original_sha256": "2f6fec562b8d4b942dbabb093a78571b830b4bdf3e9034964852bb7ddac7fbe5",
       "native_symbol": "_vm_map_page_mask",
@@ -126,7 +126,7 @@
       "reference_original": "0xfffffe000ae0aeb4"
     },
     {
-      "original": "0xfffffe000aca0374",
+      "original": "0xfffffe000ad9bc38",
       "original_size": 20,
       "original_sha256": "adc5f6f6f0d2c6c32ce51521ca45e1ea67067c8a8f4598e59f7da541fef87a9a",
       "native_symbol": "_vm_map_copyin",
@@ -137,7 +137,7 @@
       "reference_original": "0xfffffe000ae1024c"
     },
     {
-      "original": "0xfffffe000acceff8",
+      "original": "0xfffffe000add3780",
       "original_size": 60,
       "original_sha256": "0c1008028891282d605d4c849d5df26b495a581d2026d819f28ccdf546388839",
       "native_symbol": "_upl_valid_page",
@@ -148,7 +148,7 @@
       "reference_original": "0xfffffe000ae3ee30"
     },
     {
-      "original": "0xfffffe000acd6498",
+      "original": "0xfffffe000adcbf64",
       "original_size": 44,
       "original_sha256": "bc74c5dddea0fba3483910e52839bb71601ab89dbf3f4b14b63eb85d28acc4c8",
       "native_symbol": "_upl_page_present",
@@ -159,7 +159,7 @@
       "reference_original": "0xfffffe000ae462d0"
     },
     {
-      "original": "0xfffffe000acd64c4",
+      "original": "0xfffffe000add3748",
       "original_size": 56,
       "original_sha256": "f1af82d101a3cacbfbc14ce825902314c70e6f3d1ad52658a000d193bb6e36d3",
       "native_symbol": "_upl_dirty_page",
@@ -170,9 +170,9 @@
       "reference_original": "0xfffffe000ae462fc"
     },
     {
-      "original": "0xfffffe000ad1338c",
+      "original": "0xfffffe000ae11be0",
       "original_size": 68,
-      "original_sha256": "6a35e76a0170b2122f6161e4e6a0b6d651d4ba1b5105a710e4b7c3e468ce68d4",
+      "original_sha256": "6bf76552bb4ccf0f216adb3f4bc7500d626edc3c7137f2f55a11f90934bf906f",
       "native_symbol": "___memcpy_chk",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -194,9 +194,9 @@
       "reference_original": "0xfffffe000aebbb08"
     },
     {
-      "original": "0xfffffe000ad4ed54",
+      "original": "0xfffffe000ae4e414",
       "original_size": 84,
-      "original_sha256": "9bd1ff2b22664f56f8df0893587bb2ca6bdf904408d46e789e0249bc3b1343d5",
+      "original_sha256": "a55033fcf65a5686fd2ef755a58b8087d42d2304b210c273c4b0eaf73b6d2686",
       "native_symbol": "_cpu_to_processor",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -205,7 +205,7 @@
       "reference_original": "0xfffffe000aebde90"
     },
     {
-      "original": "0xfffffe000ad57598",
+      "original": "0xfffffe000ae56c90",
       "original_size": 60,
       "original_sha256": "b2abba24172aa23b5c8b4a6573d9aa3f23a7a0a65a3328d891d0ff84d882bac8",
       "native_symbol": "_ml_cpu_signal",
@@ -216,9 +216,9 @@
       "reference_original": "0xfffffe000aec669c"
     },
     {
-      "original": "0xfffffe000ad58d54",
+      "original": "0xfffffe000ae5844c",
       "original_size": 92,
-      "original_sha256": "6c29ebb64a26d102a035a16b2207f247e73ba7267ecef18741629facfc2464ec",
+      "original_sha256": "184aac2d97cce98c066eb22bfb048176e30bc33531077ea0cb8f7cd3a7ce5668",
       "native_symbol": "_ml_get_cpu_number",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -228,9 +228,9 @@
       "reference_original": "0xfffffe000aec7e58"
     },
     {
-      "original": "0xfffffe000ad58db0",
+      "original": "0xfffffe000ae584a8",
       "original_size": 124,
-      "original_sha256": "ed2a4cc35f82d891bf9c3459789bacb974d74cb30c4d132cff6cd03118b28937",
+      "original_sha256": "231092c12aa55a273c185f26c610c51fb0e317cdf88bbbdbb95323d1f68cfe99",
       "native_symbol": "_ml_get_cluster_number",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -239,9 +239,9 @@
       "reference_original": "0xfffffe000aec7eb4"
     },
     {
-      "original": "0xfffffe000ad58e2c",
+      "original": "0xfffffe000ae58524",
       "original_size": 92,
-      "original_sha256": "6bdebe889167143cb4c5dadc7f4c5401259669ebc5bf47695887e65c4027cd11",
+      "original_sha256": "becccef90cc8f42c25069d999d77feea2aa756356f7ef9396ccbd3f8b3d37908",
       "native_symbol": "_ml_get_cpu_number_local",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -250,9 +250,9 @@
       "reference_original": "0xfffffe000aec7f30"
     },
     {
-      "original": "0xfffffe000ad58e88",
+      "original": "0xfffffe000ae58580",
       "original_size": 128,
-      "original_sha256": "ad2deb623b82a48f8b1c485e20d6646f61575c19c1f646d93f16b44e1e27b5f4",
+      "original_sha256": "387e55f1112966c39753ee2add86c2f738e29442d969d4d028950f786b18b781",
       "native_symbol": "_ml_get_cluster_number_local",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -261,9 +261,9 @@
       "reference_original": "0xfffffe000aec7f8c"
     },
     {
-      "original": "0xfffffe000ad84a74",
+      "original": "0xfffffe000ae84144",
       "original_size": 56,
-      "original_sha256": "3bdd1e632b792db1f759035be3c711e74da9e77825cbe31d6174c3fe2a011ad7",
+      "original_sha256": "58e9cc5a5737c731fd85c43a43d61f18e794a505cfa19026c3b554a3c8cef18e",
       "native_symbol": "_crc32",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -273,9 +273,9 @@
       "reference_original": "0xfffffe000aef43d4"
     },
     {
-      "original": "0xfffffe000ad92878",
+      "original": "0xfffffe000ae91f48",
       "original_size": 148,
-      "original_sha256": "52e1478f5e66cfc5fc4b775e40041bc632a6dfe909272b26305f5071d25a7df2",
+      "original_sha256": "40f1541f2216a761731dc11681434dfa863b510a91473e8cf7beb45dd26b66d2",
       "native_symbol": "_buf_bawrite",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -284,7 +284,7 @@
       "reference_original": "0xfffffe000af021c0"
     },
     {
-      "original": "0xfffffe000ad9a8d4",
+      "original": "0xfffffe000ae99fa4",
       "original_size": 100,
       "original_sha256": "eae23cfa8d529697d68067a7d5433ddf40900e905e94339a25435f067d35ecd4",
       "native_symbol": "_cluster_max_io_size",
@@ -295,9 +295,9 @@
       "reference_original": "0xfffffe000af0a218"
     },
     {
-      "original": "0xfffffe000ada2c28",
+      "original": "0xfffffe000aea22e0",
       "original_size": 372,
-      "original_sha256": "118587b5470952e2ba2c8a656c7961787047f99b1185c80bd7260608c44923d1",
+      "original_sha256": "7c68a9691eef815b72b0b709ad671322c475a6390cf938445b4a447af1e65d2a",
       "native_symbol": "_cluster_update_range",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -306,9 +306,9 @@
       "reference_original": "0xfffffe000af1256c"
     },
     {
-      "original": "0xfffffe000ade745c",
+      "original": "0xfffffe000aee7080",
       "original_size": 72,
-      "original_sha256": "9cf221553c88dc6f7f4791354ddf55d590e5060a2d6fdf60f73f1f4a396e5b6e",
+      "original_sha256": "ead7720e423d100f5b396a69fecd186d8165d73ebe4a5ee66b96bf2d647598bb",
       "native_symbol": "_vfs_context_proc",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -320,9 +320,9 @@
       "reference_original": "0xfffffe000af56da4"
     },
     {
-      "original": "0xfffffe000ade89dc",
+      "original": "0xfffffe000aee8658",
       "original_size": 196,
-      "original_sha256": "e09d897797b3dd241c733cf9380484f702487ce1065fe1137eeae3a86eee4320",
+      "original_sha256": "fd8886e8321fc053f02539bea312e2530ff91d52c27b77fa390f0d1eed4f01f2",
       "native_symbol": "_vnode_setmountedon",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -331,9 +331,9 @@
       "reference_original": "0xfffffe000af58324"
     },
     {
-      "original": "0xfffffe000ade8aa0",
+      "original": "0xfffffe000aee871c",
       "original_size": 196,
-      "original_sha256": "60cf87f8931c5db1064434457c61ceba3ce1c9fe0b96702c97733b3fd6d176d4",
+      "original_sha256": "958aa1c075f13fa13c46a95fba9d9c3e9066d818948d888b2583ca0505f29ab7",
       "native_symbol": "_vnode_clearmountedon",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -342,9 +342,9 @@
       "reference_original": "0xfffffe000af583e8"
     },
     {
-      "original": "0xfffffe000adea9d0",
+      "original": "0xfffffe000aeea650",
       "original_size": 104,
-      "original_sha256": "e4eb273384ce03152c45b2b4f4b76a1da47e774bf61b67e5e81d1d479c984371",
+      "original_sha256": "b99bd1c6c7fb797496d25b938bf7404d292dc938124fb0cb3cbbe696deb5b983",
       "native_symbol": "_VNOP_FSYNC",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -353,9 +353,9 @@
       "reference_original": "0xfffffe000af5a318"
     },
     {
-      "original": "0xfffffe000adec5a8",
+      "original": "0xfffffe000aeec228",
       "original_size": 108,
-      "original_sha256": "a4f6a375bbc054751fdcb087f38a02101807c67c62de9891ec16584e57cdf915",
+      "original_sha256": "bf44b4a7b741a6848ec6875c21d941db0dcf86382fc7ab922a4ffcb52857ccb9",
       "native_symbol": "_VNOP_GETXATTR",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -364,9 +364,9 @@
       "reference_original": "0xfffffe000af5bef0"
     },
     {
-      "original": "0xfffffe000adecbb0",
+      "original": "0xfffffe000aeec830",
       "original_size": 76,
-      "original_sha256": "3f74b7977968530d6f521bd094739c3389f66c856b6a64538e6cf1677c05cab1",
+      "original_sha256": "12c669a6ed4c2fd51a389e9c1d26dc7553b235b9906910e5d145c7cd403fe609",
       "native_symbol": "_need_fsevent",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -375,7 +375,7 @@
       "reference_original": "0xfffffe000af5c4f8"
     },
     {
-      "original": "0xfffffe000adfe368",
+      "original": "0xfffffe000aefdfe0",
       "original_size": 20,
       "original_sha256": "6a28371ea3ec3c228feeb1c557116812b1d542111e6695b1e4dc3885f5bc5b73",
       "native_symbol": "_throttle_lowpri_window",
@@ -386,7 +386,7 @@
       "reference_original": "0xfffffe000af6dc88"
     },
     {
-      "original": "0xfffffe000b0b23ec",
+      "original": "0xfffffe000b1b989c",
       "original_size": 16,
       "original_sha256": "63f7baef323892990578a57f6f1fa48d54de1f990c7b9d95c9036bbd3fa539c5",
       "native_symbol": "_get_aiotask",
@@ -397,9 +397,9 @@
       "reference_original": "0xfffffe000b221130"
     },
     {
-      "original": "0xfffffe000b0f4370",
+      "original": "0xfffffe000b1fb988",
       "original_size": 368,
-      "original_sha256": "af1f810c5ff231410a83da95c621483c50541ddae7d2b8586bc1d14021d6bbc7",
+      "original_sha256": "711e5b617d9438163db369e501b175d074a353ddaba2e583dd4fd98630b52747",
       "native_symbol": "_proc_parent",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -408,9 +408,9 @@
       "reference_original": "0xfffffe000b263060"
     },
     {
-      "original": "0xfffffe000b0f44e0",
+      "original": "0xfffffe000b1fbaf8",
       "original_size": 124,
-      "original_sha256": "0639fda98a827dc15ed1b89fba9f521fee27ace3b486a804553ed11e383c7a9b",
+      "original_sha256": "0087ba03cad30d77d7e4aa26755a256b3c4e66b94964bb33e455e4ea8c95adfc",
       "native_symbol": "_proc_name",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -425,7 +425,7 @@
       "reference_original": "0xfffffe000b2631d0"
     },
     {
-      "original": "0xfffffe000b0f4a70",
+      "original": "0xfffffe000b1fc088",
       "original_size": 24,
       "original_sha256": "aea2b55f8d66abe630c162c148a2eace9021fda1be01b90575a43db9d1b38486",
       "native_symbol": "_proc_task",
@@ -439,9 +439,9 @@
       "reference_original": "0xfffffe000b263760"
     },
     {
-      "original": "0xfffffe000b0f546c",
+      "original": "0xfffffe000b1fcaac",
       "original_size": 288,
-      "original_sha256": "fd19479130925557c8d6dd98f1a13c1e2b688973fb77f3f2718105b526b40045",
+      "original_sha256": "b42faf35911a5490b47370b563cee3cc199107fb2ccb9c1add2bde9fa16de327",
       "native_symbol": "_proc_getexecutablevnode",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -450,9 +450,9 @@
       "reference_original": "0xfffffe000b26415c"
     },
     {
-      "original": "0xfffffe000b0f558c",
+      "original": "0xfffffe000b1fcbcc",
       "original_size": 240,
-      "original_sha256": "0cfde93c83df3e0d0fd27ff31ac9c9fe3ea741573bad2fc7fb0c95a1fb434125",
+      "original_sha256": "da7877db1f01894544ae8041941e9a85c7cd124702b586b7ec8313372ff90b92",
       "native_symbol": "_proc_getexecutablevnode_noblock",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -461,7 +461,7 @@
       "reference_original": "0xfffffe000b26427c"
     },
     {
-      "original": "0xfffffe000b11326c",
+      "original": "0xfffffe000b21aadc",
       "original_size": 128,
       "original_sha256": "6a60420abb167cd0490c14ac86d48fd70d4112284df11dde1489d7b4921c0078",
       "native_symbol": "_sysctl_handle_opaque",
@@ -472,9 +472,9 @@
       "reference_original": "0xfffffe000b281f18"
     },
     {
-      "original": "0xfffffe000b191b6c",
+      "original": "0xfffffe000b299c70",
       "original_size": 300,
-      "original_sha256": "39f7da063acc4048d7b0510d8210b4aa7ddc492ebf1ba53bd2e10349f288223f",
+      "original_sha256": "e2ffbdda1fae139cba34b68dbe2b9b85292c4333ddbcd5c6b80a4e1faedebdd8",
       "native_symbol": "_sock_getsockname",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -483,7 +483,7 @@
       "reference_original": "0xfffffe000b3006b8"
     },
     {
-      "original": "0xfffffe000b266a30",
+      "original": "0xfffffe000b36f8bc",
       "original_size": 32,
       "original_sha256": "e70e74087d15950f6d653a8c12e0f94d6e1f52df3029a5c79731e3d28426d67d",
       "native_symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
@@ -518,9 +518,9 @@
       "reference_original": "0xfffffe000b3d41ec"
     },
     {
-      "original": "0xfffffe000b268bbc",
+      "original": "0xfffffe000b371a48",
       "original_size": 100,
-      "original_sha256": "bb36eb7fb6e6812ab79c3ad823f524aec0b63c70615ecfe84948ae1a3e5db96f",
+      "original_sha256": "7e26aaca00aa265c88af67c0d9d5cb63a115983df0105d59bc7806bc4a4dcb99",
       "native_symbol": "_OSObject_typed_operator_new",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -553,9 +553,9 @@
       "reference_original": "0xfffffe000b3d6378"
     },
     {
-      "original": "0xfffffe000b268c20",
+      "original": "0xfffffe000b371aac",
       "original_size": 100,
-      "original_sha256": "b7d2eec41d87b57fa7f17e5f4fafbb6f9a09f245ee27da509850a805c065e36c",
+      "original_sha256": "dbd5f2a3d7f85bd43c74422989c82343ebb7e969264bb9e344d12d85c00be884",
       "native_symbol": "_OSObject_typed_operator_delete",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -588,7 +588,7 @@
       "reference_original": "0xfffffe000b3d63dc"
     },
     {
-      "original": "0xfffffe000b2721c8",
+      "original": "0xfffffe000b37afc0",
       "original_size": 212,
       "original_sha256": "c1bd9b345dd7ec9dcbb569ea808c1f018a7cc550f47fe2dd2a2176114a25f442",
       "native_symbol": "__ZN12OSDictionary14iterateObjectsEU13block_pointerFbPK8OSSymbolP8OSObjectE",
@@ -602,9 +602,9 @@
       "reference_original": "0xfffffe000b3df984"
     },
     {
-      "original": "0xfffffe000b2a9d9c",
+      "original": "0xfffffe000b3b2b44",
       "original_size": 156,
-      "original_sha256": "e62f444c1df93e801906f99feeff1ae2e00c4491804c39336d3d1be97cff761f",
+      "original_sha256": "df7d2003fc301655e455b0f40e39ebf1660420895854de072eadd0402c3385a7",
       "native_symbol": "__ZN11OSSerialize10setIndexedEb",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -613,9 +613,9 @@
       "reference_original": "0xfffffe000b417540"
     },
     {
-      "original": "0xfffffe000b2d3da0",
+      "original": "0xfffffe000b3dd8d8",
       "original_size": 28,
-      "original_sha256": "bf9ef62072e14b96f601f489e3a630d88be0aa50507994467e8223f8c3e6463b",
+      "original_sha256": "6b9adfc4f340ec7868ba8634c215b5d7be76067ad4b2ed374a00f9281b439522",
       "native_symbol": "_IOMallocTypeImpl",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -640,9 +640,9 @@
       "reference_original": "0xfffffe000b44153c"
     },
     {
-      "original": "0xfffffe000b2d4458",
+      "original": "0xfffffe000b3ddf90",
       "original_size": 24,
-      "original_sha256": "075fedd486c9451ba8a97697c0e271e4d10466c66d3864de18610e2967207603",
+      "original_sha256": "62019f42e031c6138ce60fba40d7a4091974293e8c2ad8c830857e9cb9ecfbca",
       "native_symbol": "_IOMallocTypeVarImpl",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -666,9 +666,9 @@
       "reference_original": "0xfffffe000b441bf4"
     },
     {
-      "original": "0xfffffe000b2d4d38",
+      "original": "0xfffffe000b3de870",
       "original_size": 60,
-      "original_sha256": "cf0a1bea17cbc9608095f9e6031c32a6236b92ef30b797b8fcbb973df3fde6fe",
+      "original_sha256": "84bdc57d28bf82c2ea9817778368ce3751bf752a42bee3f9ac3d5ac6f2150f6f",
       "native_symbol": "_IOLockFree",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -689,9 +689,9 @@
       "reference_original": "0xfffffe000b4424d4"
     },
     {
-      "original": "0xfffffe000b30518c",
+      "original": "0xfffffe000b40eca8",
       "original_size": 320,
-      "original_sha256": "f66baeda2fb159f05158bac24e65d9a5f2c8a3a05c7f23af4b3fa02d100b6132",
+      "original_sha256": "a4e6fed027173cd6d79142b47332790a35a5f445352071838b022b071f12b72c",
       "native_symbol": "__ZN9IOService15serviceMatchingEPKcP12OSDictionary",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -714,7 +714,7 @@
       "reference_original": "0xfffffe000b472934"
     },
     {
-      "original": "0xfffffe000b339b18",
+      "original": "0xfffffe000b443634",
       "original_size": 40,
       "original_sha256": "9128c527e2274be1c86889c9e538f6a2b1041517fd46c2d71a00945e22450866",
       "native_symbol": "__ZN12IODMACommand12OutputHost32EPS_NS_9Segment64EPvj",
@@ -727,7 +727,7 @@
       "reference_original": "0xfffffe000b4a715c"
     },
     {
-      "original": "0xfffffe000b33cc64",
+      "original": "0xfffffe000b446780",
       "original_size": 40,
       "original_sha256": "7b4649bc8eb8ed3ae87fb5efc6a734390f930bb9ee32b58efc1482d1265ef750",
       "native_symbol": "__ZN12IODMACommand12OutputHost64EPS_NS_9Segment64EPvj",
@@ -738,9 +738,9 @@
       "reference_original": "0xfffffe000b4aa2a8"
     },
     {
-      "original": "0xfffffe000b34e64c",
+      "original": "0xfffffe000b4581dc",
       "original_size": 20,
-      "original_sha256": "10b95cbdfc052306b24210bc033823da2bfa0aacd171b6d5de4cda5e35f5d1bd",
+      "original_sha256": "9b8503cb7ff507094d0f4b3c4c786c5abfd77a5a2119f62c780af183df72d972",
       "native_symbol": "__ZN18IOMemoryDescriptor10setContextEP8OSObject",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -749,9 +749,9 @@
       "reference_original": "0xfffffe000b4bbc84"
     },
     {
-      "original": "0xfffffe000b34e660",
+      "original": "0xfffffe000b4581f0",
       "original_size": 56,
-      "original_sha256": "2968da96271dcc4566b15bc1dc43f703bd6249d2ff0df56c38de631d6f948a7f",
+      "original_sha256": "fb2adf23d8dbe0e7b4ae7541dc086d85b692956691afe90932d450019ff05777",
       "native_symbol": "__ZN18IOMemoryDescriptor15getDescriptorIDEv",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -761,9 +761,9 @@
       "reference_original": "0xfffffe000b4bbc98"
     },
     {
-      "original": "0xfffffe000b3873b4",
+      "original": "0xfffffe000b490f3c",
       "original_size": 400,
-      "original_sha256": "c74728cb3ab83353e01a441e5b44b862dc20ed8039c4135a607b7971a1b6581c",
+      "original_sha256": "d69e0f8fb452b39ab26370b58a2b4321c491b8787c62bd75dc50c662ebe4746c",
       "native_symbol": "_IOCircularDataQueueEnqueue",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -772,9 +772,9 @@
       "reference_original": "0xfffffe000b4f49a0"
     },
     {
-      "original": "0xfffffe000b38b148",
+      "original": "0xfffffe000b494cd0",
       "original_size": 660,
-      "original_sha256": "8e884f625c3f56f560c272b718f8a9108ed4530e85af4b587322dce37581b444",
+      "original_sha256": "b71d204c6ee8d3380668ae6af6f48fd56d6dc3a808dc85b62835e71f39e27e46",
       "native_symbol": "__ZN10IOReporter16updateAllReportsEP5OSSetP19IOReportChannelListjPvS4_",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -789,9 +789,9 @@
       "reference_original": "0xfffffe000b4f8734"
     },
     {
-      "original": "0xfffffe000b38b3dc",
+      "original": "0xfffffe000b494f64",
       "original_size": 304,
-      "original_sha256": "6db25a63e6e1533bbf4c4a1f9e7b24141df02bea751b26c9b53f37c81a837f60",
+      "original_sha256": "83a0400d555a57de0d8d3855a3235f25de9a6b74535144ad6c889b84998de512",
       "native_symbol": "__ZN10IOReporter12updateReportEP19IOReportChannelListjPvS2_",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -800,9 +800,9 @@
       "reference_original": "0xfffffe000b4f89c8"
     },
     {
-      "original": "0xfffffe000b3ec5a8",
+      "original": "0xfffffe000b4f69dc",
       "original_size": 36,
-      "original_sha256": "2b2b59d4a3ff226ee9b70cf97489a3d66b4d97a9147c8a121f7faabb480ee347",
+      "original_sha256": "cd1d406da2005bfbebd4714567fe30ff244a276d74bb1bda2801a7b1a101a738",
       "native_symbol": "_PE_parse_boot_argn",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -832,9 +832,9 @@
       "reference_original": "0xfffffe000b559ae8"
     },
     {
-      "original": "0xfffffe000b3ecca4",
+      "original": "0xfffffe000b4f70d8",
       "original_size": 36,
-      "original_sha256": "55de1139dcc7f837a3c53a93abeb20235f3d439f6e0aada8bce3c8919a7fc580",
+      "original_sha256": "8bef7d0205daa83ce5fbece0d01d2079430de61b17401d24d12bf10f0db13023",
       "native_symbol": "_PE_parse_boot_arg_str",
       "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
       "clients": {
@@ -843,9 +843,9 @@
       "reference_original": "0xfffffe000b55a1e4"
     },
     {
-      "original": "0xfffffe000ac2aab4",
+      "original": "0xfffffe000ad250e0",
       "original_size": 92,
-      "original_sha256": "fa5a922d0d2d9730b86eb825c4d916db989b8e14b008e555f78bf9e3140a23ea",
+      "original_sha256": "ce30a39b285c9d18e1e8aa812b65983097f4179ff662ded0cf4a591b45acd61e",
       "native_symbol": "_thread_call_enter_delayed",
       "evidence": "The null-call diagnostic passes this exact __FUNCTION__ and thread_call.c. The normal path forwards the deadline and the optional parameter in the source ABI to the same internal function. Checked against osfmk/kern/thread_call.c.",
       "clients": {
@@ -854,9 +854,9 @@
       }
     },
     {
-      "original": "0xfffffe000ac2ab10",
+      "original": "0xfffffe000ad2513c",
       "original_size": 92,
-      "original_sha256": "3c0144c2e177b2807702cd0da1ad56e7b371ad3a85f995d658175d525d118653",
+      "original_sha256": "63e110a54d7a07cdcceb4c094113164e039a79d881af12e02b9d30cb86a2308e",
       "native_symbol": "_thread_call_enter1_delayed",
       "evidence": "The null-call diagnostic passes this exact __FUNCTION__ and thread_call.c. The normal path forwards the deadline and the optional parameter in the source ABI to the same internal function. Checked against osfmk/kern/thread_call.c.",
       "clients": {
@@ -898,9 +898,9 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. The only additional instruction differences are the offsets of a store through ADRP-based x9 (instruction 49)."
     },
     {
-      "original": "0xfffffe000abdbc04",
+      "original": "0xfffffe000acd60c8",
       "original_size": 284,
-      "original_sha256": "ce4cc6230d93630d9fe652a78880f84f65f6fb5fd43605017d9cf10a3e115028",
+      "original_sha256": "f6435a062b264c5127ddce46ac338705d1ccc1be5ec8fded212916d397e120cc",
       "native_symbol": "_lck_rw_gate_close",
       "reference_original": "0xfffffe000ad4bb58",
       "clients": {
@@ -910,9 +910,9 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000abdb83c",
+      "original": "0xfffffe000acd5d00",
       "original_size": 312,
-      "original_sha256": "fe95b7bb5593ba6024e9db31bb46e67fb8c346ade8618d8073b455960abdf5b3",
+      "original_sha256": "5c76573d3981e01b7452270d2942ab16174bc93fcc550d612399f468da9d8d87",
       "native_symbol": "_lck_rw_gate_destroy",
       "reference_original": "0xfffffe000ad4b790",
       "clients": {
@@ -922,9 +922,9 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000ade69bc",
+      "original": "0xfffffe000aee65e0",
       "original_size": 88,
-      "original_sha256": "ea285e437e6afe8154548a66ea67d88f88055f5ee839d0117a417ec05ba17380",
+      "original_sha256": "45c9fce6f73b7cc5d3c665aea525c6ea3b8d5588e10397e3f8ea0fcfd986842e",
       "native_symbol": "_vfs_vnodecovered",
       "reference_original": "0xfffffe000af56304",
       "clients": {
@@ -934,7 +934,7 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000adc4e50",
+      "original": "0xfffffe000aec4838",
       "original_size": 16,
       "original_sha256": "280c5f2b99aa5f74e694b4c5f97dfb142bca00b1c244b56bc9701163d56a2c58",
       "native_symbol": "_vnode_getfromfd",
@@ -947,7 +947,7 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000adb5834",
+      "original": "0xfffffe000aeb4f54",
       "original_size": 12,
       "original_sha256": "29a3d38acb8a600e9719f081fad28d27a3bb22e4b4d88cbbf6894ca8e48a25eb",
       "native_symbol": "_vnode_lookup",
@@ -960,7 +960,7 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000ad577ec",
+      "original": "0xfffffe000ae56ee4",
       "original_size": 12,
       "original_sha256": "aff4a75f0d212d486d017c8d97110d534bb110f461d01315abddea98305ba5e1",
       "native_symbol": "_OSSynchronizeIO",
@@ -974,7 +974,7 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000b387778",
+      "original": "0xfffffe000b491300",
       "original_size": 68,
       "original_sha256": "733c3d1deeb6a84f14f002c6bc55029f14eadbd3c09935b3cf0bde76e4a06179",
       "native_symbol": "_IOCircularDataQueueCopyLatest",
@@ -1012,9 +1012,9 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000abdd020",
+      "original": "0xfffffe000acd74e4",
       "original_size": 284,
-      "original_sha256": "3056b577a497ffc5cb6020af683e8b41c3525404149df133cf86af3f1ce1cad6",
+      "original_sha256": "e4be65d56674935d2a038ce57ce96d0f8f2050c81aa45608528e6df77f23d7c1",
       "native_symbol": "_lck_mtx_gate_close",
       "reference_original": "0xfffffe000ad4cf74",
       "clients": {
@@ -1024,9 +1024,9 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000abdceec",
+      "original": "0xfffffe000acd73b0",
       "original_size": 308,
-      "original_sha256": "e4914b3de3c6dbe0c978cd6a3c0a2aa64ec00f21a72ecc03d51fdbce99f0e2b1",
+      "original_sha256": "3566b8989b76ebb3ea436cd38c8b3525651304081c4b3bdae4ca6a239e710289",
       "native_symbol": "_lck_mtx_gate_try_close",
       "reference_original": "0xfffffe000ad4ce40",
       "clients": {
@@ -1036,9 +1036,9 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000ade6a14",
+      "original": "0xfffffe000aee6638",
       "original_size": 88,
-      "original_sha256": "20f1decdc584e0597153bce22c8f428f6b74ac6aa99d84e20828dd6f9cef9877",
+      "original_sha256": "cbf1e0e3de5e38e95fdc35306d1b82736afa4bb97b8ec548d6dd5cdd40449269",
       "native_symbol": "_vfs_vnodecovered_noblock",
       "reference_original": "0xfffffe000af5635c",
       "clients": {
@@ -1048,7 +1048,7 @@
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
     },
     {
-      "original": "0xfffffe000ab84518",
+      "original": "0xfffffe000ac7c60c",
       "native_symbol": "_mach_continuous_time",
       "original_sha256": "d81a6809f44fa6dc4b5926986d74ff6c7aeec7cd278ab31bae93d2b5b4d2a2da",
       "original_size": 12,
@@ -1069,9 +1069,9 @@
       ]
     },
     {
-      "original": "0xfffffe000ac1f668",
+      "original": "0xfffffe000ad19c28",
       "native_symbol": "_task_reference_external",
-      "original_sha256": "60c66b3bc6b437ab789c78350faa2444d65885dd1e17951a0ff32425d26368b5",
+      "original_sha256": "2b56ac4099f7c65800ba45ca2e8e1318d915b557b8b57626d0d4f1260023ab2a",
       "original_size": 144,
       "reference_original": "0xfffffe000ad8f628",
       "clients": {
@@ -1088,9 +1088,9 @@
       ]
     },
     {
-      "original": "0xfffffe000adbd294",
+      "original": "0xfffffe000aebcc50",
       "native_symbol": "_vnode_authorize",
-      "original_sha256": "da33098f668bcc33fdd33354ac8ba38e81186ed911abea3318a08699b64fd504",
+      "original_sha256": "b39de92e7af48e98977a19f5a14abf698adbcabcfeeb0f147f5a8d3156fcf535",
       "original_size": 112,
       "reference_original": "0xfffffe000af2cbd8",
       "clients": {
@@ -1104,9 +1104,9 @@
       ]
     },
     {
-      "original": "0xfffffe000b0b7ed0",
+      "original": "0xfffffe000b1bf380",
       "native_symbol": "_csproc_get_blob",
-      "original_sha256": "bc1b64120da9878a935f1415d853efa5f4b75b3eb0f07d9f9e75ad9cf4fe96a4",
+      "original_sha256": "4ee0233c566a0a21881f8243a4963370b254b19a1e67823b78e325b6bade7911",
       "original_size": 148,
       "reference_original": "0xfffffe000b226c14",
       "clients": {
@@ -1120,9 +1120,9 @@
       ]
     },
     {
-      "original": "0xfffffe000b0b8544",
+      "original": "0xfffffe000b1bf9f4",
       "native_symbol": "_csproc_get_platform_binary",
-      "original_sha256": "4306eb92eb0b6b340d78b83a81c93a7cd516bd6e62337f54ad1fb22455f95f58",
+      "original_sha256": "cc256b1ef4cefad5b62e22cb120741ee3db7113528581c0e36e176cc97816f1d",
       "original_size": 164,
       "reference_original": "0xfffffe000b227288",
       "clients": {
@@ -1136,9 +1136,9 @@
       ]
     },
     {
-      "original": "0xfffffe000b3522c4",
+      "original": "0xfffffe000b45be54",
       "native_symbol": "__ZN21IOSubMemoryDescriptor8redirectEP4taskb",
-      "original_sha256": "b31d41aec7a3b67f9e5d7d6ce0b847a747f6fd3db710090592cfd894197cd387",
+      "original_sha256": "925f3bad7cb8541ae999deecfd719f5bcf4bd3d351ff669d9fde8b2d8e2dc240",
       "original_size": 104,
       "reference_original": "0xfffffe000b4bf8fc",
       "clients": {
@@ -1157,9 +1157,9 @@
       }
     },
     {
-      "original": "0xfffffe000b35238c",
+      "original": "0xfffffe000b45bf1c",
       "native_symbol": "__ZN21IOSubMemoryDescriptor16getPreparationIDEv",
-      "original_sha256": "5d9d98bc6f4807c36a3927888361a5e405b808e9a973f92bb7f5d228e9937388",
+      "original_sha256": "927416ca70ba14846cf185542e41452f744e648020aefe50b37e091441e06ca1",
       "original_size": 128,
       "reference_original": "0xfffffe000b4bf9c4",
       "clients": {
@@ -1178,9 +1178,9 @@
       }
     },
     {
-      "original": "0xfffffe000b386340",
+      "original": "0xfffffe000b48fec8",
       "native_symbol": "__ZN17IOSharedDataQueue16initWithCapacityEj",
-      "original_sha256": "c29a8875e6ee6ab540f949cd561ebf568845f0708f61e8f8a50cc6f36a814ca9",
+      "original_sha256": "a3f8f9e1c3c989d48f40a04aafc4585de0aa69e3f8f77abaf6821eb79187b2d8",
       "original_size": 368,
       "reference_original": "0xfffffe000b4f392c",
       "clients": {
@@ -1198,7 +1198,7 @@
       }
     },
     {
-      "original": "0xfffffe000ac10874",
+      "original": "0xfffffe000ad0ae00",
       "native_symbol": "_task_is_privileged",
       "original_sha256": "3432f29aac3e853b6e0d7137fc4847657d9090733766ec83091d1194104842e8",
       "original_size": 12,
@@ -1213,7 +1213,7 @@
       ]
     },
     {
-      "original": "0xfffffe000ac1277c",
+      "original": "0xfffffe000ad0cd08",
       "native_symbol": "_task_set_cs_auxiliary_info",
       "original_sha256": "9a93d02a35e12565a488fa7ef3b04a2dfb1649e744cc6763fdbfc8cd4841b30c",
       "original_size": 32,
@@ -1228,7 +1228,7 @@
       ]
     },
     {
-      "original": "0xfffffe000ac4bd40",
+      "original": "0xfffffe000ad4636c",
       "native_symbol": "_get_task_pidsuspended",
       "original_sha256": "8d9d5229bb16beb4bde6c314115f5f8b3200d9140c9c9eb729fa5f5159dbd1e9",
       "original_size": 16,
@@ -1243,7 +1243,7 @@
       ]
     },
     {
-      "original": "0xfffffe000b0b810c",
+      "original": "0xfffffe000b1bf5bc",
       "native_symbol": "_csblob_get_auxiliary_info",
       "original_sha256": "b1dd9ff5da120675b30fe49ec40f25bc388cdcc25b41e78970f2afa692ec8278",
       "original_size": 12,
@@ -1258,7 +1258,7 @@
       ]
     },
     {
-      "original": "0xfffffe000b0b81bc",
+      "original": "0xfffffe000b1bf66c",
       "native_symbol": "_csblob_os_entitlements_set",
       "original_sha256": "05ac7b80fe3885232a35b7ca81208b3a2c32902854d78134e208573a97af6090",
       "original_size": 108,
@@ -1273,7 +1273,7 @@
       ]
     },
     {
-      "original": "0xfffffe000b0b8228",
+      "original": "0xfffffe000b1bf6d8",
       "native_symbol": "_csblob_os_entitlements_copy",
       "original_sha256": "6065c9bb1851703369b5919a351e53c39394d2c3e0518baa77eb6c4ef00331d8",
       "original_size": 120,
@@ -1288,7 +1288,7 @@
       ]
     },
     {
-      "original": "0xfffffe000b0b82a0",
+      "original": "0xfffffe000b1bf750",
       "native_symbol": "_csblob_os_entitlements_get",
       "original_sha256": "1ecc214dee130bb7a58957a3be0129b27e0fab4b059ea7e9d6086dce595bb06b",
       "original_size": 40,
@@ -1303,9 +1303,9 @@
       ]
     },
     {
-      "original": "0xfffffe000b0b8bb4",
+      "original": "0xfffffe000b1bffc0",
       "native_symbol": "_csfg_get_teamid",
-      "original_sha256": "114561705c473e70a9134a2bafa99568433a1dd174026a0ab2ec9ea0bf14b94e",
+      "original_sha256": "267101b7325a711208ea74b05653463d071554c02694d33dfba80f0805d70aa1",
       "original_size": 272,
       "reference_original": "0xfffffe000b2278f8",
       "clients": {
@@ -1318,9 +1318,9 @@
       ]
     },
     {
-      "original": "0xfffffe000b0b8fac",
+      "original": "0xfffffe000b1c03b8",
       "native_symbol": "_csproc_get_platform_identifier",
-      "original_sha256": "cb6155dff41c46bceb27dec0da829d6e53d619e10afdc92e4530719e2011ded5",
+      "original_sha256": "c1ddec33d8d3aca5fbfbd5389acb4ac9929fde1090609fa5dd42aa0dc59cb951",
       "original_size": 120,
       "reference_original": "0xfffffe000b227cf0",
       "clients": {
@@ -1333,9 +1333,9 @@
       ]
     },
     {
-      "original": "0xfffffe000b0f4da0",
+      "original": "0xfffffe000b1fc3e0",
       "native_symbol": "_proc_getcdhash_with_length",
-      "original_sha256": "54dbe64d2ba8469c17fc3a39354593c98dc6b3277ebcdad8d58489a41e947dfc",
+      "original_sha256": "2f01398feb84ba6ed4e9f9249c4e30e5f78d0f0a52e486a2db7cd9767e611ac2",
       "original_size": 248,
       "reference_original": "0xfffffe000b263a90",
       "clients": {
@@ -1348,9 +1348,9 @@
       ]
     },
     {
-      "original": "0xfffffe000b0fb468",
+      "original": "0xfffffe000b202b90",
       "native_symbol": "_proc_get_syscall_filter_mask",
-      "original_sha256": "05e8dc3f757f57f5bad48f2f37c9a56c12dfbfbf4c531feb1274d7d721ead578",
+      "original_sha256": "089d45b68c731f28b08880b97fef7383cd5c5296faa40cb901aa8fe75bb0c72c",
       "original_size": 236,
       "reference_original": "0xfffffe000b26a158",
       "clients": {
@@ -1363,9 +1363,9 @@
       ]
     },
     {
-      "original": "0xfffffe000b268fe0",
+      "original": "0xfffffe000b371e6c",
       "native_symbol": "__ZN7OSArray12removeObjectEj",
-      "original_sha256": "18c46fd2591ba6f4fb3c4b6b5ed6780dded22e3ca7e0f63a7b40ae9e0b864ac8",
+      "original_sha256": "638fac7a321e8a25c0d39cf35bebd19f334f0e206cc845ab94bc0238d3359a27",
       "original_size": 404,
       "reference_original": "0xfffffe000b3d679c",
       "clients": {
@@ -1383,9 +1383,9 @@
       }
     },
     {
-      "original": "0xfffffe000b26a064",
+      "original": "0xfffffe000b372ef0",
       "native_symbol": "__ZNK7OSArray9isEqualToEPK15OSMetaClassBase",
-      "original_sha256": "6062aeb1228d6b8878d15ed2dde28cb3b33e7e001c57cd2f9af7efcdf795e6fd",
+      "original_sha256": "e5117064fabc0fff47857a855b299e8e6febf8f268aae90c92130738be5e309e",
       "original_size": 168,
       "reference_original": "0xfffffe000b3d7820",
       "clients": {
@@ -1403,9 +1403,9 @@
       }
     },
     {
-      "original": "0xfffffe000b2a0d9c",
+      "original": "0xfffffe000b3a9b44",
       "native_symbol": "__ZN5OSSet15flushCollectionEv",
-      "original_sha256": "428ca9a41bfb94c4b82f6e209b82dbd8e10f3963aa51a5441545dfe85efe2281",
+      "original_sha256": "e39a9f0e9b7f0497ccaa38b5f541f4afe87f8f0b1e7eb7203fd72a2f9fb9d2a1",
       "original_size": 80,
       "reference_original": "0xfffffe000b40e540",
       "clients": {
@@ -1423,9 +1423,9 @@
       }
     },
     {
-      "original": "0xfffffe000b2a0f98",
+      "original": "0xfffffe000b3a9d40",
       "native_symbol": "__ZNK5OSSet9isEqualToEPK15OSMetaClassBase",
-      "original_sha256": "76aa1fb88721d5a5161318c22ac9527ae2b88df9e99096c1c0d4adc00efe5587",
+      "original_sha256": "8cdebafa723003098f5a42610e7f59a425276953f751ccfb7074c9d25075f3cf",
       "original_size": 168,
       "reference_original": "0xfffffe000b40e73c",
       "clients": {
@@ -1443,9 +1443,9 @@
       }
     },
     {
-      "original": "0xfffffe000b2a1050",
+      "original": "0xfffffe000b3a9df8",
       "native_symbol": "__ZNK5OSSet9serializeEP11OSSerialize",
-      "original_sha256": "b094b78e88e9e0c49b5be94fb8283342d84969122e906888354c8eb7d001036c",
+      "original_sha256": "6c98cb42084a3eac05dc8457acce7a8626bb7e8f7a8baa0ed986449318ce8604",
       "original_size": 344,
       "reference_original": "0xfffffe000b40e7f4",
       "clients": {
@@ -1463,7 +1463,7 @@
       }
     },
     {
-      "original": "0xfffffe000b331bb0",
+      "original": "0xfffffe000b43b6cc",
       "native_symbol": "__ZN13IOCommandGate6enableEv",
       "original_sha256": "d878336857264b23ebaf3df0c03e539a8cf3e960a07994d9e0d2cfebb8d18022",
       "original_size": 204,
@@ -1483,7 +1483,7 @@
       }
     },
     {
-      "original": "0xfffffe000b331e60",
+      "original": "0xfffffe000b43b97c",
       "native_symbol": "__ZN13IOCommandGate4freeEv",
       "original_sha256": "478722a855256439c3d61eb1b5784635607021f121b0cba5f4a5ff958e3a25fb",
       "original_size": 84,
@@ -1503,7 +1503,7 @@
       }
     },
     {
-      "original": "0xfffffe000b336310",
+      "original": "0xfffffe000b43fe2c",
       "native_symbol": "__ZN18IOTimerEventSource10setTimeoutEjyy",
       "original_sha256": "452624f62e4a6de1da4d896d9f06bac69867c00bec9930f94cec16525df33e14",
       "original_size": 116,
@@ -1523,7 +1523,7 @@
       }
     },
     {
-      "original": "0xfffffe000b336d38",
+      "original": "0xfffffe000b440854",
       "native_symbol": "__ZN18IOTimerEventSource11setWorkLoopEP10IOWorkLoop",
       "original_sha256": "b5bd5cc51dc45c4b6f6df0b6184674a88a225eacfd9e33591b640e9b80b22f3c",
       "original_size": 160,
@@ -1543,7 +1543,7 @@
       }
     },
     {
-      "original": "0xfffffe000b336dd8",
+      "original": "0xfffffe000b4408f4",
       "native_symbol": "__ZN18IOTimerEventSource12checkForWorkEv",
       "original_sha256": "cf4502445c963b91d2ed55403f1fad9594fb67d4bf7c34ed84371970bc38cc52",
       "original_size": 88,
@@ -1563,9 +1563,9 @@
       }
     },
     {
-      "original": "0xfffffe000b3524dc",
+      "original": "0xfffffe000b45c06c",
       "native_symbol": "__ZN21IOSubMemoryDescriptor4freeEv",
-      "original_sha256": "af76d5e77df7a29ec91c6b16e7d8a2d02698203cba18dec8b6b226b175e42b21",
+      "original_sha256": "3213b5addd458c73b7f9ee7098b9d0879dfc685fa8d49219ce43d6f85e6840e5",
       "original_size": 84,
       "reference_original": "0xfffffe000b4bfb14",
       "clients": {
@@ -1583,7 +1583,7 @@
       }
     },
     {
-      "original": "0xfffffe000b35b218",
+      "original": "0xfffffe000b464da8",
       "native_symbol": "__ZNK5IOCPU19serializePropertiesEP11OSSerialize",
       "original_sha256": "49d1e76b881dd6b4adb868582b7836f8d691c36aff50461032833a3169db2e2c",
       "original_size": 188,
@@ -1603,9 +1603,9 @@
       }
     },
     {
-      "original": "0xfffffe000b35b2d4",
+      "original": "0xfffffe000b464e64",
       "native_symbol": "__ZNK5IOCPU11getPropertyEPK8OSSymbol",
-      "original_sha256": "0f4d332442f6e22a9155ef06ce9d916474709fc489c0cf7e496bb001aa939a20",
+      "original_sha256": "98b38aedc87f9b86e57717a1da79d0ff689d805e9947e5ba0da1e4a0a4631ce2",
       "original_size": 20,
       "reference_original": "0xfffffe000b4c8900",
       "clients": {
@@ -1623,9 +1623,9 @@
       }
     },
     {
-      "original": "0xfffffe000b35b2e8",
+      "original": "0xfffffe000b464e78",
       "native_symbol": "__ZN5IOCPU11setPropertyEPK8OSSymbolP8OSObject",
-      "original_sha256": "f4c1ff32d13c2f73696563065ae10083994210f9eabadfc1469f3345b323a9da",
+      "original_sha256": "063535d55894246aca03d86c0d2ff2e02ffcf27acd1dc33d01636ad3b9915877",
       "original_size": 20,
       "reference_original": "0xfffffe000b4c8914",
       "clients": {
@@ -1643,9 +1643,9 @@
       }
     },
     {
-      "original": "0xfffffe000b36e0f8",
+      "original": "0xfffffe000b477cb4",
       "native_symbol": "__ZN21IOInterruptController15enableInterruptEP9IOServicei",
-      "original_sha256": "ac864c76aa5d948d7ff18e0fa381c85640cab245582b1297ee6fc6db4b850846",
+      "original_sha256": "5a7ad0d227780db8199d84d1184cdd36ae1c949a5644191a115639de346b1a0a",
       "original_size": 280,
       "reference_original": "0xfffffe000b4db6e0",
       "clients": {
@@ -1663,7 +1663,7 @@
       }
     },
     {
-      "original": "0xfffffe000ac24168",
+      "original": "0xfffffe000ad1e730",
       "native_symbol": "_thread_tid",
       "clients": {
         "com.apple.driver.AppleM2ScalerCSCDriver": 1,
@@ -1691,14 +1691,14 @@
       "evidence": "The two 170-instruction bodies use the same vm_map.c error string for invalid vm_map_copy objects and the copy-store removal and deallocation calls. Only one scaled LDR displacement differs. Private.exports names the source implementation."
     },
     {
-      "original": "0xfffffe000adec6b0",
+      "original": "0xfffffe000aeec330",
       "native_symbol": "_VNOP_STRATEGY",
       "clients": {
         "com.apple.filesystems.apfs": 1
       },
       "review_run": "46222653270",
       "reference_original": "0xfffffe000af5bff8",
-      "original_sha256": "733d2b2d55bcb24b492e54ca89a05108d40e69ebe107a0266fb9d10dce2af435",
+      "original_sha256": "c47456cf59e08560461a66dfef68dd951849fcc31e7e12ea31a2779ce104d4a0",
       "original_size": 96,
       "evidence": "Two independent references from this exact body select the identified vnop_strategy_desc; matches the BSDKernel.exports implementation in bsd/vfs/kpi_vfs.c. The other equal instruction shape does not identify the descriptor."
     },
@@ -1727,7 +1727,7 @@
       "evidence": "Paired iPad implementation has 105 instructions and the same ordered control flow as iPhone; only a 64-bit LDR displacement differs. Both have five call sites. The Private.exports entry and the triage recording implementation in bsd/kern/kdebug_triage.c agree."
     },
     {
-      "original": "0xfffffe000b0faeb4",
+      "original": "0xfffffe000b2025dc",
       "native_symbol": "_proc_pgrpid",
       "clients": {
         "com.apple.security.sandbox": 1
@@ -1739,14 +1739,14 @@
       "evidence": "Both donors have the reviewed three-instruction 32-bit proc field read at +0x24. They resolve the same client slot. The following paired proc_sessionid and the source order and return type in kern_proc.c distinguish the getter from the other equal shapes."
     },
     {
-      "original": "0xfffffe000ab8c41c",
+      "original": "0xfffffe000ac84538",
       "native_symbol": "_kdp_register_callout",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
       },
       "review_run": "wsl-b20add1b",
       "reference_original": "0xfffffe000acfc3a4",
-      "original_sha256": "2896b78e66f45b5630a47fc10764ed02e4b041fd2d9c96ad7b25dcd7e924e483",
+      "original_sha256": "df657a90d9f531555b16913eef8443ff297a3086220eeae685d4a5ef0c6835f6",
       "original_size": 100,
       "evidence": "The iPad reviewed 25-instruction shape and AppleARMPlatform import slot agree. The phone and native bodies allocate a 32-byte record, save fn and arg at +8 and +24, clear +16 and insert it into the callout list. Both source-built binaries access _kdp_callout_list."
     },
@@ -1763,7 +1763,7 @@
       "evidence": "The only RELEASE function between cpu_cluster_id and cpu_machine_idle_init has the same sleep token 0x50535553, per-CPU timebase comparison loop and clock-sum store as the phone. The store feeds the independently checked wake-time getter; the DEVELOPMENT body references _wake_abstime and calls _arm64_prepare_for_sleep."
     },
     {
-      "original": "0xfffffe000ad4eda8",
+      "original": "0xfffffe000ae4e468",
       "native_symbol": "_cpu_number",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1,
@@ -1776,26 +1776,26 @@
       "evidence": "The only such complete body in the phone reads TPIDR_EL1 and returns the 16-bit per-thread CPU number. RELEASE has the same four instructions with its own thread field displacement and DEVELOPMENT reads a halfword from current_thread(). AppleARMPlatform and AppleARMWatchdogTimer both import this entry, between cpu_to_processor and the verified wake-time getter."
     },
     {
-      "original": "0xfffffe000ad4edb8",
+      "original": "0xfffffe000ae4e478",
       "native_symbol": "_ml_get_wake_timebase",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
       },
       "review_run": "wsl-b20add1b",
       "reference_original": "0xfffffe000aebdef4",
-      "original_sha256": "9c97f377a40b89c1e3d3ae10bb4f912c9957d14ce7a1b8a30dcf0d8796308b0d",
+      "original_sha256": "5b223b2402a994cfe0517c70e048c0179b927758ec39ca2773df782c6ad311dc",
       "original_size": 16,
       "evidence": "This leaf returns the 64-bit global written by the clock-sum path in ml_arm_sleep and referenced by the separately mapped cpu_timebase_init. The RELEASE and DEVELOPMENT getters both read _wake_abstime; linked client slots agree across the donors."
     },
     {
-      "original": "0xfffffe000abfdf74",
+      "original": "0xfffffe000acf84d8",
       "native_symbol": "_sched_enable_acc_rail",
       "clients": {
         "com.apple.driver.ApplePMGR": 1
       },
       "review_run": "wsl-b20add1b",
       "reference_original": "0xfffffe000ad6df18",
-      "original_sha256": "a5cbf6776f6d9fb965cf4375d3b6d5c4c6c99ea6968754b5201d419201663cbf",
+      "original_sha256": "13f4c8803822d059b97e89c6ee8a5618d9356316b3f0998d0b7d896967d859be",
       "original_size": 748,
       "evidence": "The ApplePMGR routine takes the update-powered-cores path under the scheduler lock and then flushes the pulled-thread queue. RELEASE calls both sched_update_powered_cores_drops_lock and pulled_thread_queue_flush in that order; DEVELOPMENT has the same named calls. This distinguishes enable from its adjacent disable routine."
     },
@@ -1812,7 +1812,7 @@
       "evidence": "The partner ApplePMGR routine contains the thread_wakeup_thread assertion and lock/wakeup path instead of the enable path that flushes pulled threads. RELEASE carries the same specific THREAD_NULL assertion and references sched_update_powered_cores_thread; DEVELOPMENT references that thread and calls waitq_wakeup64_thread. Both donors have reciprocal client slots."
     },
     {
-      "original": "0xfffffe000ac24ef4",
+      "original": "0xfffffe000ad1f4bc",
       "native_symbol": "_thread_set_allocation_name",
       "clients": {
         "com.apple.iokit.IOGPUFamily": 1
@@ -1824,7 +1824,7 @@
       "evidence": "All three bodies read the old pointer at +192 in the per-thread object and return it. The input replaces the old value only when either value is null. RELEASE and phone share the same two authenticated object reads; DEVELOPMENT obtains the current thread by call and implements the same update and return."
     },
     {
-      "original": "0xfffffe000aca4eb0",
+      "original": "0xfffffe000ada07b8",
       "native_symbol": "_vm_map_page_size",
       "clients": {
         "com.apple.iokit.IOGPUFamily": 1
@@ -1836,43 +1836,43 @@
       "evidence": "All three return one shifted left by the map page-shift field; a null map selects the build default. The donor uses 14 as that default; both source builds read PAGE_SHIFT_CONST. This matches the page-size API at the RELEASE location between vm_map_exec and vm_map_region_recurse_64."
     },
     {
-      "original": "0xfffffe000b3490e8",
+      "original": "0xfffffe000b452c60",
       "native_symbol": "__ZN18IOMemoryDescriptor26ktraceEmitPhysicalSegmentsEv",
       "clients": {
         "com.apple.iokit.IOSurface": 1
       },
       "review_run": "wsl-b20add1b",
       "reference_original": "0xfffffe000b4b6724",
-      "original_sha256": "02beac2ec510582b9f6ad4d7c6047340aed2a4e980218eff4230206a0873fd18",
+      "original_sha256": "593a9c16016781b6e13f32b1a36f8d235b8aa911f79357ee7258b87ec78165ea",
       "original_size": 308,
       "evidence": "The IOSurface target and RELEASE both check kdebug_debugid_enabled with trace ID 0x05410004, use constant 0xe00002c2, and perform the descriptor virtual call at byte slot 160 with the same threshold of two. DEVELOPMENT has the named method and emits kernel_debug records."
     },
     {
-      "original": "0xfffffe000b35cc34",
+      "original": "0xfffffe000b4667c4",
       "native_symbol": "_IOCPURunPlatformQuiesceActions",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
       },
       "review_run": "wsl-24A446-review40",
       "reference_original": "0xfffffe000b4ca260",
-      "original_sha256": "7ce51979cf7b6bfb386cb7bd64fec2135b407fa3991f1d799dfef7707f203ed9",
+      "original_sha256": "0086faae224ac241a1f5c75513aae04d740da4182445e3c9ef852841da00ccd8",
       "original_size": 136,
       "evidence": "IOPlatformActionsInitialize identifies the six queue heads by initializing them at 16-byte intervals and installing the six action names. This phone routine walks queue base + 32, slot 2 (kQueueQuiesce in IOPlatformActions.cpp). The RELEASE named routine selects the same offset within gActionQueues; the phone sleep path also selects this queue before ml_arm_sleep."
     },
     {
-      "original": "0xfffffe000b35ccbc",
+      "original": "0xfffffe000b46684c",
       "native_symbol": "_IOCPURunPlatformActiveActions",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
       },
       "review_run": "wsl-24A446-review40",
       "reference_original": "0xfffffe000b4ca2e8",
-      "original_sha256": "954abd7b6a49c4f516a4bd42a4b664d80ac08533e68a5ae117c00c828b15771b",
+      "original_sha256": "83bca05ece60786ee8f4b5a40e183e27525a5bcf2e34c3d23e0eb4a8c7ef51b8",
       "original_size": 136,
       "evidence": "The six-queue initialization and the named action keys anchor the phone array independently of function order. This routine walks queue base + 48, slot 3 (kQueueActive); the named RELEASE routine walks gActionQueues + 48. Distinct from slot 2 used by the similar quiesce loop."
     },
     {
-      "original": "0xfffffe000ad56edc",
+      "original": "0xfffffe000ae565d4",
       "native_symbol": "_ml_stack_remaining",
       "clients": {
         "com.apple.iokit.IOCryptoAcceleratorFamily": 1
@@ -1884,14 +1884,14 @@
       "evidence": "In the phone and named source builds this function compares the local stack address with the current CPU interrupt-stack bounds, selects the corresponding stack base and returns the byte distance to the local. The IOCryptoAcceleratorFamily call subtracts the result from a local stack address. The phone also handles a thread-stack layout case not present in the fuxi build."
     },
     {
-      "original": "0xfffffe000b35cba4",
+      "original": "0xfffffe000b466734",
       "native_symbol": "__ZN24IOCPUInterruptControllerC1Ev",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
       },
       "review_run": "wsl-24A446-review40",
       "reference_original": "0xfffffe000b4ca1d0",
-      "original_sha256": "95e9257d78441a07eff881e5b92b07de00dea78245bf31a6bb57a0707ba95330",
+      "original_sha256": "68dee962e27b240976a057ee378be2661d293d2616458d25af04819f9c7ec39e",
       "original_size": 72,
       "evidence": "AppleARMPlatform calls IOCPUInterruptController::operator new(184) followed by this constructor on the returned complete object and retains the resulting pointer. This selects C1 over the equal-shaped C2 base constructor. The phone body installs the named class vtable and uses its metaclass; both source builds register this class with the same size of 184 bytes."
     },
@@ -1908,7 +1908,7 @@
       "evidence": "AppleARMWatchdogTimer selects PROCESSOR_BASIC_INFO (1) with host, output and count pointers in x2-x4. The phone and both named source implementations handle the five-word basic record with CPU type and subtype at offsets 0 and 4. The donor handles an additional flavor; only flavor 1 was observed from the selected watchdog client."
     },
     {
-      "original": "0xfffffe000b0b9460",
+      "original": "0xfffffe000b1c07e8",
       "native_symbol": "_launch_constraint_data_get_launch_type",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1
@@ -1934,7 +1934,7 @@
       "evidence": "Reciprocal 24A446 iPad match to the reviewed native query. The AppleImage4 import was measured on fuxi. AppleImage4 and Image4 request a nullable 32-bit monitor output; AMFI requests both 32-bit outputs and directly reads the documented CSM-enabled bit. In a QEMU ABI harness the unmodified fuxi getter returns NONE and config 0x7c000000 with the recorded boot arguments, including consistent nullable outputs on the cached path. Platform values reflect native capabilities. Full boot and enforcement have not been tested with this binding."
     },
     {
-      "original": "0xfffffe000b131688",
+      "original": "0xfffffe000b238fb0",
       "original_size": 80,
       "original_sha256": "a3f530d39af28ef4ea1cd11e4dc94ecf28d2737e5dc9c7125214308264b30e93",
       "native_symbol": "_enable_developer_mode",
@@ -1945,7 +1945,7 @@
       "evidence": "Adjacent in com.apple.kernel between _disable_code_signing_feature (0xfffffe000b1315bc) and _developer_mode_state (0xfffffe000b131728), imported by AppleMobileFileIntegrity at __auth_got+0x460 (called at +0x8794 in the developer-mode enable path). The original function submits TXM op 0x1f with state=1; native _enable_developer_mode calls _xnu_toggle_developer_mode(1) to update *_developer_mode_enabled. Verified on Xiaomi 13 (fuxi) hardware: AMFI completes developer-mode initialization and boot advances to IOKitBSDInit.cpp:1001 root device mount."
     },
     {
-      "original": "0xfffffe000b1316d8",
+      "original": "0xfffffe000b239000",
       "original_size": 80,
       "original_sha256": "4e99366350e62ef486e85d8d17359dfdec7df6c65f63c7743d649d4f75780a08",
       "native_symbol": "_disable_developer_mode",
@@ -1956,9 +1956,9 @@
       "evidence": "Adjacent in com.apple.kernel between _enable_developer_mode (0xfffffe000b131688) and _developer_mode_state (0xfffffe000b131728), imported by AppleMobileFileIntegrity at __auth_got+0x458 (called in the developer-mode disable paths). The original function submits TXM op 0x1f with state=0; native _disable_developer_mode calls _xnu_toggle_developer_mode(0) to clear *_developer_mode_enabled."
     },
     {
-      "original": "0xfffffe000ac914d8",
+      "original": "0xfffffe000ad8cc48",
       "original_size": 144,
-      "original_sha256": "1cf4a49bb7f326e8fe5674cc91cee8be5ca748776959478cdf981c611b6af1c3",
+      "original_sha256": "eb9e2da4aa278d6f0b14a3f4986425ffd9a7c05c0b7450683a0144155bdafb8e",
       "native_symbol": "_vm_kernel_addrhide",
       "clients": {
         "com.apple.iokit.IOGPUFamily": 1,
@@ -1968,9 +1968,9 @@
       "evidence": "Between _vm_kernel_addrhash and _vm_kernel_addrperm_external; strips PAC bits and applies slid/permuted address hiding."
     },
     {
-      "original": "0xfffffe000ade775c",
+      "original": "0xfffffe000aee7380",
       "original_size": 80,
-      "original_sha256": "68dfedd112dd6a6adc310f308af5b8b11fa0ec6913391442550351ee3e5bf761",
+      "original_sha256": "852198e1b4c451d3b91325452354a05bc99f48923d8c38661bdfae335bd10d3d",
       "native_symbol": "_vfs_context_iopolicy_unassigned_0x8000",
       "clients": {
         "com.apple.filesystems.apfs": 1
@@ -1979,7 +1979,7 @@
       "evidence": "Between _vfs_context_ignores_content_protection and _vfs_context_get_special_port; Darwin 26 KPI testing p_vfs_iopolicy bit 0x8000."
     },
     {
-      "original": "0xfffffe000b0b8118",
+      "original": "0xfffffe000b1bf5c8",
       "original_size": 44,
       "original_sha256": "27af5a91eea6ca97fe28e565647e8bdd6554df4be3de7ddd7c9b87b64897b1cc",
       "native_symbol": "_csblob_get_trust_level",
@@ -1990,9 +1990,9 @@
       "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _csblob_get_trust_level between _csblob_get_auxiliary_info and _csblob_get_code_directory."
     },
     {
-      "original": "0xfffffe000b130598",
+      "original": "0xfffffe000b237ecc",
       "original_size": 128,
-      "original_sha256": "b8cff8e7ab9b98cdef4fdfcd04c0001ec93046a2e9f6205a9320c6dc44a80df4",
+      "original_sha256": "75704db2ca74bdcf1ea29dd3d56d7540df028da61eb723c356176c604ebc4c93",
       "native_symbol": "_check_trust_cache_runtime_for_uuid",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1
@@ -2001,9 +2001,9 @@
       "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _check_trust_cache_runtime_for_uuid between _trust_cache_runtime_init and _unload_trust_cache."
     },
     {
-      "original": "0xfffffe000b130ca4",
+      "original": "0xfffffe000b2385d8",
       "original_size": 184,
-      "original_sha256": "709b3f0539a61459b8e7d8674b4fce043852d85b9524aa56dac0a9156700e68d",
+      "original_sha256": "fdd546832e766735a67d44f9503f08505f7b5918f86c67ce04b5ecd1ec001172",
       "native_symbol": "_query_trust_cache_with_length",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1
@@ -2012,9 +2012,9 @@
       "evidence": "First of 4 query_trust_cache functions between _load_legacy_trust_cache and _load_static_trust_cache; 184 B, moves x3 (4th arg token) to x19; hit by AMFI at 0xfffffff009229668 during launchd exec."
     },
     {
-      "original": "0xfffffe000b130e18",
+      "original": "0xfffffe000b23874c",
       "original_size": 128,
-      "original_sha256": "dd57c18cb54f461d4c8a69314d9c46ad0df91e0598b8d89ca913ed1488a8d188",
+      "original_sha256": "3e055374d4262be8cead043a3283853d766fda2b70980050148b69e4f339ac00",
       "native_symbol": "_query_trust_cache_for_rem_with_length",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1
@@ -2023,9 +2023,9 @@
       "evidence": "Third of 4 query_trust_cache functions between _load_legacy_trust_cache and _load_static_trust_cache; 128 B, moves x2 (3rd arg rem_perms) to x19, TXM op 0xf."
     },
     {
-      "original": "0xfffffe000b131744",
+      "original": "0xfffffe000b23906c",
       "original_size": 68,
-      "original_sha256": "8c9688ecf4f8932e7cfc64086e8a1827096bd3f62c57e3651c14e0511d17ae28",
+      "original_sha256": "3b0bf11df27ec131b2ddbe3145523a0b65c45f59744f3d2889c400e46a050e22",
       "native_symbol": "_research_mode_state",
       "clients": {
         "com.apple.security.sandbox": 1
@@ -2034,9 +2034,9 @@
       "evidence": "Immediately after _developer_mode_state; 68 B, reads research-mode boot state and byte +1552."
     },
     {
-      "original": "0xfffffe000b131788",
+      "original": "0xfffffe000b2390b0",
       "original_size": 68,
-      "original_sha256": "9fc04c87c5dd82ce33a5ac3e7b9a6f6621ca069d51604355a33e7528f904d41a",
+      "original_sha256": "004a2aff608e1b726349a207ae28a0e202f7fa7306c815e61ae82f1e10bc6ba4",
       "native_symbol": "_extended_research_mode_state",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1,
@@ -2046,7 +2046,7 @@
       "evidence": "Immediately after _research_mode_state and before _restricted_execution_mode_enable; 68 B, reads research-mode boot state and byte +1553."
     },
     {
-      "original": "0xfffffe000b1317cc",
+      "original": "0xfffffe000b2390f4",
       "original_size": 64,
       "original_sha256": "d86db2ac2413609aad06eb2a7d0c6a21a2a2d87cd4f48fd87962a9af23c25d7d",
       "native_symbol": "_restricted_execution_mode_enable",
@@ -2057,9 +2057,9 @@
       "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _restricted_execution_mode_enable."
     },
     {
-      "original": "0xfffffe000b13180c",
+      "original": "0xfffffe000b239134",
       "original_size": 44,
-      "original_sha256": "c13feca8d497f6791a7e342aab7e9a22e48052cd15fcf53c7877794a08106317",
+      "original_sha256": "3d518f567e8c17abd05b55cc1f28158ab1d5bab4f84e99b5b96c1ac11f0ace24",
       "native_symbol": "_restricted_execution_mode_state",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1,
@@ -2069,7 +2069,7 @@
       "evidence": "Immediately between _restricted_execution_mode_enable and _update_csm_device_state; 44 B, returns 0x2e/0x35/0."
     },
     {
-      "original": "0xfffffe000b131838",
+      "original": "0xfffffe000b239160",
       "original_size": 72,
       "original_sha256": "19ceae774bd7f6bb43dadcd6df5a6c442ddaca07affafea6ae5ef412a89bb076",
       "native_symbol": "_update_csm_device_state",
@@ -2080,9 +2080,9 @@
       "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _update_csm_device_state."
     },
     {
-      "original": "0xfffffe000b131880",
+      "original": "0xfffffe000b2391a8",
       "original_size": 100,
-      "original_sha256": "22156c2d69617308043e06a9303c8ea53c974bc64c090291fbe0069bc973f988",
+      "original_sha256": "be3c3ebe0ca3fd40e17465544d88604ae2c1570296e0427919785fc4ca458b41",
       "native_symbol": "_complete_security_boot_mode",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1
@@ -2091,7 +2091,7 @@
       "evidence": "Immediately between _update_csm_device_state and _garbage_collect_provisioning_profiles; 100 B, TXM op 0x9."
     },
     {
-      "original": "0xfffffe000b1318e4",
+      "original": "0xfffffe000b23920c",
       "original_size": 8,
       "original_sha256": "224d4df0836ae187285a713f6eab38d506f106d5205135a58ab1548d5684fce9",
       "native_symbol": "_garbage_collect_provisioning_profiles",
@@ -2102,7 +2102,7 @@
       "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _garbage_collect_provisioning_profiles."
     },
     {
-      "original": "0xfffffe000b13200c",
+      "original": "0xfffffe000b239934",
       "original_size": 12,
       "original_sha256": "a200afd7dc7bedd1e4e1b16a1755ea0fa72de19c43c7015d99e4b3003cdbebcf",
       "native_symbol": "_set_compilation_service_cdhash_ext",
@@ -2113,7 +2113,7 @@
       "evidence": "12 B Darwin 26 KPI thunk loading cdhash length from [x0, #64] before branching to _xnu_set_compilation_service_cdhash."
     },
     {
-      "original": "0xfffffe000b13208c",
+      "original": "0xfffffe000b2399b4",
       "original_size": 12,
       "original_sha256": "844932f3bbca321042451da73a2ee7c5826734a61812da23d8da9dd1019fc799",
       "native_symbol": "_match_compilation_service_cdhash_ext",
@@ -2124,7 +2124,7 @@
       "evidence": "12 B Darwin 26 KPI thunk loading cdhash length from [x0, #64] before branching to _xnu_match_compilation_service_cdhash."
     },
     {
-      "original": "0xfffffe000b132098",
+      "original": "0xfffffe000b2399c0",
       "original_size": 76,
       "original_sha256": "7dd7839a24880ee45caf3e53ae3ee80bce90031855cb5423c8f2abb61d826731",
       "native_symbol": "_set_local_signing_public_key",
@@ -2135,7 +2135,7 @@
       "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _set_local_signing_public_key."
     },
     {
-      "original": "0xfffffe000b1320e4",
+      "original": "0xfffffe000b239a0c",
       "original_size": 84,
       "original_sha256": "5edc804c650bbfb8af4c580f3ffe9afb983c7c87dd3282718902fe949e687b5e",
       "native_symbol": "_get_local_signing_public_key",
@@ -2146,7 +2146,7 @@
       "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _get_local_signing_public_key."
     },
     {
-      "original": "0xfffffe000b132138",
+      "original": "0xfffffe000b239a60",
       "original_size": 80,
       "original_sha256": "092cfe1bc3066d4a919d9eb3f96f09ae6a7e449850f55652d82d40dd5c0a87f6",
       "native_symbol": "_unrestrict_local_signing_cdhash_ext",
@@ -2157,9 +2157,9 @@
       "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _unrestrict_local_signing_cdhash_ext."
     },
     {
-      "original": "0xfffffe000b132220",
+      "original": "0xfffffe000b239b48",
       "original_size": 240,
-      "original_sha256": "72b0cf90b21a5c41f986a70188729ab9ef9ddaa49ca252fa460b4fd03620902c",
+      "original_sha256": "fceebd43c00eafad041db2b4dfaa2f83e40fde2d5ff35b2341b033f138be8297",
       "native_symbol": "_csm_resolve_os_entitlements_from_proc",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1
@@ -2168,9 +2168,9 @@
       "evidence": "240 B in kern_codesigning.c source order after _unrestrict_local_signing_cdhash_ext; matches J820AP _csm_resolve_os_entitlements_from_proc."
     },
     {
-      "original": "0xfffffe000b153d00",
+      "original": "0xfffffe000b25ba98",
       "original_size": 152,
-      "original_sha256": "affb989a66fb91f9f01a121f5554984be1add298d6ab537b0ed71dd5e55bd34e",
+      "original_sha256": "631b6ef7fea1de0b3863e9cb29b5a76a01be115ed14c7e144302886f25dcbeae",
       "native_symbol": "_csblob_register_profile",
       "clients": {
         "com.apple.driver.AppleMobileFileIntegrity": 1
@@ -2201,7 +2201,7 @@
       "evidence": "56 B immediately after _pmap_claim_reserved_ppl_page; panic format for unsupported PPL page free."
     },
     {
-      "original": "0xfffffe000b12c0bc",
+      "original": "0xfffffe000b2339d8",
       "original_size": 16,
       "original_sha256": "93e2981462c2821d47fbfaff18e8793719c582e5b2f73601bf22ba9476eddf88",
       "native_symbol": "_mbuf_data",
@@ -2212,7 +2212,7 @@
       "evidence": "16 B (hint #34; ldrh w8, [x0, #30]; ldr x0, [x0, #16]; ret): returns mbuf->m_data at +0x10; byte-identical sha256 to J820AP 24A446 _mbuf_data."
     },
     {
-      "original": "0xfffffe000b12c15c",
+      "original": "0xfffffe000b233a78",
       "original_size": 48,
       "original_sha256": "5487a428059967eb73ab77fef42a7d891f13c33f388e803d39e313fe761c2ecb",
       "native_symbol": "_mbuf_datastart",
@@ -2223,7 +2223,7 @@
       "evidence": "48 B: returns M_EXT buffer start (+0x20) or inline packet data (+0xe0) with -fbounds-safety brk #0x5519; byte-identical sha256 to J820AP 24A446 _mbuf_datastart."
     },
     {
-      "original": "0xfffffe000b12c18c",
+      "original": "0xfffffe000b233aa8",
       "original_size": 104,
       "original_sha256": "285c9b9309942b3c4735e49887e8763b8621a032c6359ba78ac586e4dcb03b86",
       "native_symbol": "_mbuf_setdata",
@@ -2234,9 +2234,9 @@
       "evidence": "104 B: validates data/len within mbuf bounds (EINVAL=22) and stores m_data (+0x10) and m_len (+0x18) with brk #0x5519; byte-identical sha256 to J820AP 24A446 _mbuf_setdata."
     },
     {
-      "original": "0xfffffe000b12cc94",
+      "original": "0xfffffe000b2345b0",
       "original_size": 468,
-      "original_sha256": "b56a09ce2b74a68d9df83f2812c5cdc9c81ffa2b232fd9d758f45e98cd445700",
+      "original_sha256": "b93f17f8a6f0f0d82cddafe338b09710fc09f303a0aa92f6420ae4d365182d27",
       "native_symbol": "_mbuf_copydata",
       "clients": {
         "com.apple.driver.AppleUSBDeviceMux": 1
@@ -2245,7 +2245,7 @@
       "evidence": "468 B: checks off/len <= 0x7ffffffe (EINVAL=22), walks m_next (+0) by m_len (+0x18), copies m_data+off to out with -fbounds-safety brk #0x5519."
     },
     {
-      "original": "0xfffffe000abde888",
+      "original": "0xfffffe000acd8d4c",
       "original_size": 12,
       "original_sha256": "12c23b33c4362ab75b84ebe736e6e24be587c5759d006fe9431138d28464cc1b",
       "native_symbol": "_ml_io_read32",
@@ -2256,7 +2256,7 @@
       "evidence": "12 B (hint #34; ldr w0, [x0]; ret): 32-bit MMIO read directly preceding _ml_io_read64; native development build adds timing wrapper."
     },
     {
-      "original": "0xfffffe000abde894",
+      "original": "0xfffffe000acd8d58",
       "original_size": 12,
       "original_sha256": "b6097f63592b59ee64929c6a3d22c4fec17e20813d81e216b075edf8eb0280d1",
       "native_symbol": "_ml_io_read64",
@@ -2267,7 +2267,7 @@
       "evidence": "12 B (hint #34; ldr x0, [x0]; ret): 64-bit MMIO read directly following _ml_io_read32; native development build adds timing wrapper."
     },
     {
-      "original": "0xfffffe000abde9b4",
+      "original": "0xfffffe000acd8e78",
       "original_size": 12,
       "original_sha256": "1eb98ec0e377fb9ca5a0e566cecd65a83b20e3b9fd154b349a5cdbb4bf6d5644",
       "native_symbol": "_ml_io_write32",
@@ -2278,7 +2278,7 @@
       "evidence": "12 B (hint #34; str w1, [x0]; ret): 32-bit MMIO write directly preceding _ml_io_write64; native development build adds timing wrapper."
     },
     {
-      "original": "0xfffffe000abde9c0",
+      "original": "0xfffffe000acd8e84",
       "original_size": 12,
       "original_sha256": "098eaedc005e3035dc4889826d8ab47dce01fc29661fd810127429e385054925",
       "native_symbol": "_ml_io_write64",
@@ -2291,7 +2291,7 @@
   ],
   "data": [
     {
-      "original": "0xfffffe000b7b0fc0",
+      "original": "0xfffffe000b8bd450",
       "native_symbol": "_gIOParentMatchKey",
       "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b929680",
@@ -2302,7 +2302,7 @@
       }
     },
     {
-      "original": "0xfffffe000b7b3000",
+      "original": "0xfffffe000b8bf498",
       "native_symbol": "_gIOAllCPUInitializedKey",
       "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b92b6c0",
@@ -2312,7 +2312,7 @@
       }
     },
     {
-      "original": "0xfffffe0007ec7ed8",
+      "original": "0xfffffe0007ef4760",
       "native_symbol": "__ZN8OSObject9metaClassE",
       "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe0007ed80c8",
@@ -2322,7 +2322,7 @@
       }
     },
     {
-      "original": "0xfffffe0007ef54d8",
+      "original": "0xfffffe0007f21d80",
       "native_symbol": "__ZN18IOMemoryDescriptor9metaClassE",
       "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe0007f056c8",
@@ -2334,7 +2334,7 @@
       }
     },
     {
-      "original": "0xfffffe000b7190b0",
+      "original": "0xfffffe000b8250b0",
       "native_symbol": "_vnop_getnamedstream_desc",
       "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b8910b0",
@@ -2343,7 +2343,7 @@
       }
     },
     {
-      "original": "0xfffffe000b7190f0",
+      "original": "0xfffffe000b8250f0",
       "native_symbol": "_vnop_makenamedstream_desc",
       "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b8910f0",
@@ -2352,7 +2352,7 @@
       }
     },
     {
-      "original": "0xfffffe000b719130",
+      "original": "0xfffffe000b825130",
       "native_symbol": "_vnop_removenamedstream_desc",
       "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b891130",
@@ -2361,7 +2361,7 @@
       }
     },
     {
-      "original": "0xfffffe000b719228",
+      "original": "0xfffffe000b825228",
       "native_symbol": "_vnop_create_desc",
       "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b891228",
@@ -2370,7 +2370,7 @@
       }
     },
     {
-      "original": "0xfffffe000b7192a8",
+      "original": "0xfffffe000b8252a8",
       "native_symbol": "_vnop_mknod_desc",
       "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b8912a8",
@@ -2379,7 +2379,7 @@
       }
     },
     {
-      "original": "0xfffffe000b7192e8",
+      "original": "0xfffffe000b8252e8",
       "native_symbol": "_vnop_setattr_desc",
       "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b8912e8",
@@ -2388,7 +2388,7 @@
       }
     },
     {
-      "original": "0xfffffe000b719328",
+      "original": "0xfffffe000b825328",
       "native_symbol": "_vnop_write_desc",
       "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b891328",
@@ -2397,7 +2397,7 @@
       }
     },
     {
-      "original": "0xfffffe0007ef7278",
+      "original": "0xfffffe0007f23b20",
       "native_symbol": "__ZN9IOService9metaClassE",
       "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe0007f07468",
@@ -2414,7 +2414,7 @@
       }
     },
     {
-      "original": "0xfffffe0007ef7280",
+      "original": "0xfffffe0007f23b28",
       "native_symbol": "__ZN8OSString9metaClassE",
       "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe0007f07470",
@@ -2436,7 +2436,7 @@
       }
     },
     {
-      "original": "0xfffffe0007ef7298",
+      "original": "0xfffffe0007f23b40",
       "native_symbol": "__ZN7OSArray9metaClassE",
       "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe0007f07488",
@@ -2455,7 +2455,7 @@
       }
     },
     {
-      "original": "0xfffffe000b7b0cf8",
+      "original": "0xfffffe000b8bd188",
       "native_symbol": "_gIODTPHandleKey",
       "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
       "reference_original": "0xfffffe000b9293b8",
@@ -2466,7 +2466,7 @@
       }
     },
     {
-      "original": "0xfffffe000b7195a8",
+      "original": "0xfffffe000b8255a8",
       "native_symbol": "_vnop_strategy_desc",
       "reference_original": "0xfffffe000b8915a8",
       "clients": {
@@ -2480,7 +2480,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b719628",
+      "original": "0xfffffe000b825628",
       "native_symbol": "_vnop_bwrite_desc",
       "reference_original": "0xfffffe000b891628",
       "clients": {
@@ -2494,7 +2494,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720c90",
+      "original": "0xfffffe000b82cd50",
       "native_symbol": "_vnop_lookup_desc",
       "reference_original": "0xfffffe000b898c90",
       "clients": {
@@ -2510,7 +2510,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720b90",
+      "original": "0xfffffe000b82cc50",
       "native_symbol": "_vnop_open_desc",
       "reference_original": "0xfffffe000b898b90",
       "clients": {
@@ -2526,7 +2526,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718c30",
+      "original": "0xfffffe000b824c30",
       "native_symbol": "_vnop_compound_open_desc",
       "reference_original": "0xfffffe000b890c30",
       "clients": {
@@ -2542,7 +2542,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
     },
     {
-      "original": "0xfffffe000b720bd0",
+      "original": "0xfffffe000b82cc90",
       "native_symbol": "_vnop_close_desc",
       "reference_original": "0xfffffe000b898bd0",
       "clients": {
@@ -2558,7 +2558,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720b50",
+      "original": "0xfffffe000b82cc10",
       "native_symbol": "_vnop_getattr_desc",
       "reference_original": "0xfffffe000b898b50",
       "clients": {
@@ -2574,7 +2574,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720ed0",
+      "original": "0xfffffe000b82cf90",
       "native_symbol": "_vnop_read_desc",
       "reference_original": "0xfffffe000b898ed0",
       "clients": {
@@ -2590,7 +2590,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b719368",
+      "original": "0xfffffe000b825368",
       "native_symbol": "_vnop_ioctl_desc",
       "reference_original": "0xfffffe000b891368",
       "clients": {
@@ -2606,7 +2606,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b7193a8",
+      "original": "0xfffffe000b8253a8",
       "native_symbol": "_vnop_select_desc",
       "reference_original": "0xfffffe000b8913a8",
       "clients": {
@@ -2622,7 +2622,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718c70",
+      "original": "0xfffffe000b824c70",
       "native_symbol": "_vnop_exchange_desc",
       "reference_original": "0xfffffe000b890c70",
       "clients": {
@@ -2639,7 +2639,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b7193e8",
+      "original": "0xfffffe000b8253e8",
       "native_symbol": "_vnop_revoke_desc",
       "reference_original": "0xfffffe000b8913e8",
       "clients": {
@@ -2655,7 +2655,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718cb0",
+      "original": "0xfffffe000b824cb0",
       "native_symbol": "_vnop_mmap_check_desc",
       "reference_original": "0xfffffe000b890cb0",
       "clients": {
@@ -2671,7 +2671,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720dd0",
+      "original": "0xfffffe000b82ce90",
       "native_symbol": "_vnop_mmap_desc",
       "reference_original": "0xfffffe000b898dd0",
       "clients": {
@@ -2687,7 +2687,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720e10",
+      "original": "0xfffffe000b82ced0",
       "native_symbol": "_vnop_mnomap_desc",
       "reference_original": "0xfffffe000b898e10",
       "clients": {
@@ -2703,7 +2703,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720d90",
+      "original": "0xfffffe000b82ce50",
       "native_symbol": "_vnop_fsync_desc",
       "reference_original": "0xfffffe000b898d90",
       "clients": {
@@ -2719,7 +2719,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b719428",
+      "original": "0xfffffe000b825428",
       "native_symbol": "_vnop_remove_desc",
       "reference_original": "0xfffffe000b891428",
       "clients": {
@@ -2736,7 +2736,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718cf0",
+      "original": "0xfffffe000b824cf0",
       "native_symbol": "_vnop_compound_remove_desc",
       "reference_original": "0xfffffe000b890cf0",
       "clients": {
@@ -2753,7 +2753,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
     },
     {
-      "original": "0xfffffe000b719468",
+      "original": "0xfffffe000b825468",
       "native_symbol": "_vnop_link_desc",
       "reference_original": "0xfffffe000b891468",
       "clients": {
@@ -2770,7 +2770,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b7194a8",
+      "original": "0xfffffe000b8254a8",
       "native_symbol": "_vnop_rename_desc",
       "reference_original": "0xfffffe000b8914a8",
       "clients": {
@@ -2789,7 +2789,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718d30",
+      "original": "0xfffffe000b824d30",
       "native_symbol": "_vnop_renamex_desc",
       "reference_original": "0xfffffe000b890d30",
       "clients": {
@@ -2808,7 +2808,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718d70",
+      "original": "0xfffffe000b824d70",
       "native_symbol": "_vnop_compound_rename_desc",
       "reference_original": "0xfffffe000b890d70",
       "clients": {
@@ -2827,7 +2827,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
     },
     {
-      "original": "0xfffffe000b718db0",
+      "original": "0xfffffe000b824db0",
       "native_symbol": "_vnop_compound_mkdir_desc",
       "reference_original": "0xfffffe000b890db0",
       "clients": {
@@ -2843,7 +2843,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
     },
     {
-      "original": "0xfffffe000b719528",
+      "original": "0xfffffe000b825528",
       "native_symbol": "_vnop_rmdir_desc",
       "reference_original": "0xfffffe000b891528",
       "clients": {
@@ -2860,7 +2860,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718df0",
+      "original": "0xfffffe000b824df0",
       "native_symbol": "_vnop_compound_rmdir_desc",
       "reference_original": "0xfffffe000b890df0",
       "clients": {
@@ -2877,7 +2877,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
     },
     {
-      "original": "0xfffffe000b719568",
+      "original": "0xfffffe000b825568",
       "native_symbol": "_vnop_symlink_desc",
       "reference_original": "0xfffffe000b891568",
       "clients": {
@@ -2893,7 +2893,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720cd0",
+      "original": "0xfffffe000b82cd90",
       "native_symbol": "_vnop_readdir_desc",
       "reference_original": "0xfffffe000b898cd0",
       "clients": {
@@ -2909,7 +2909,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718e30",
+      "original": "0xfffffe000b824e30",
       "native_symbol": "_vnop_readdirattr_desc",
       "reference_original": "0xfffffe000b890e30",
       "clients": {
@@ -2925,7 +2925,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718e70",
+      "original": "0xfffffe000b824e70",
       "native_symbol": "_vnop_getattrlistbulk_desc",
       "reference_original": "0xfffffe000b890e70",
       "clients": {
@@ -2941,7 +2941,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720d10",
+      "original": "0xfffffe000b82cdd0",
       "native_symbol": "_vnop_readlink_desc",
       "reference_original": "0xfffffe000b898d10",
       "clients": {
@@ -2957,7 +2957,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720c10",
+      "original": "0xfffffe000b82ccd0",
       "native_symbol": "_vnop_inactive_desc",
       "reference_original": "0xfffffe000b898c10",
       "clients": {
@@ -2973,7 +2973,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720c50",
+      "original": "0xfffffe000b82cd10",
       "native_symbol": "_vnop_reclaim_desc",
       "reference_original": "0xfffffe000b898c50",
       "clients": {
@@ -2989,7 +2989,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720d50",
+      "original": "0xfffffe000b82ce10",
       "native_symbol": "_vnop_pathconf_desc",
       "reference_original": "0xfffffe000b898d50",
       "clients": {
@@ -3005,7 +3005,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b7195e8",
+      "original": "0xfffffe000b8255e8",
       "native_symbol": "_vnop_advlock_desc",
       "reference_original": "0xfffffe000b8915e8",
       "clients": {
@@ -3021,7 +3021,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718eb0",
+      "original": "0xfffffe000b824eb0",
       "native_symbol": "_vnop_allocate_desc",
       "reference_original": "0xfffffe000b890eb0",
       "clients": {
@@ -3037,7 +3037,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720e90",
+      "original": "0xfffffe000b82cf50",
       "native_symbol": "_vnop_pagein_desc",
       "reference_original": "0xfffffe000b898e90",
       "clients": {
@@ -3053,7 +3053,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b719668",
+      "original": "0xfffffe000b825668",
       "native_symbol": "_vnop_pageout_desc",
       "reference_original": "0xfffffe000b891668",
       "clients": {
@@ -3069,7 +3069,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718900",
+      "original": "0xfffffe000b824900",
       "native_symbol": "_vnop_searchfs_desc",
       "reference_original": "0xfffffe000b890900",
       "clients": {
@@ -3085,7 +3085,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b7196a8",
+      "original": "0xfffffe000b8256a8",
       "native_symbol": "_vnop_copyfile_desc",
       "reference_original": "0xfffffe000b8916a8",
       "clients": {
@@ -3103,7 +3103,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718ef0",
+      "original": "0xfffffe000b824ef0",
       "native_symbol": "_vnop_clonefile_desc",
       "reference_original": "0xfffffe000b890ef0",
       "clients": {
@@ -3120,7 +3120,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720e50",
+      "original": "0xfffffe000b82cf10",
       "native_symbol": "_vnop_getxattr_desc",
       "reference_original": "0xfffffe000b898e50",
       "clients": {
@@ -3136,7 +3136,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718f30",
+      "original": "0xfffffe000b824f30",
       "native_symbol": "_vnop_setxattr_desc",
       "reference_original": "0xfffffe000b890f30",
       "clients": {
@@ -3152,7 +3152,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718f70",
+      "original": "0xfffffe000b824f70",
       "native_symbol": "_vnop_removexattr_desc",
       "reference_original": "0xfffffe000b890f70",
       "clients": {
@@ -3168,7 +3168,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b720f10",
+      "original": "0xfffffe000b82cfd0",
       "native_symbol": "_vnop_listxattr_desc",
       "reference_original": "0xfffffe000b898f10",
       "clients": {
@@ -3184,7 +3184,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b7196e8",
+      "original": "0xfffffe000b8256e8",
       "native_symbol": "_vnop_blktooff_desc",
       "reference_original": "0xfffffe000b8916e8",
       "clients": {
@@ -3200,7 +3200,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b719728",
+      "original": "0xfffffe000b825728",
       "native_symbol": "_vnop_offtoblk_desc",
       "reference_original": "0xfffffe000b891728",
       "clients": {
@@ -3216,7 +3216,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b719768",
+      "original": "0xfffffe000b825768",
       "native_symbol": "_vnop_blockmap_desc",
       "reference_original": "0xfffffe000b891768",
       "clients": {
@@ -3232,7 +3232,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
     },
     {
-      "original": "0xfffffe000b718fb0",
+      "original": "0xfffffe000b824fb0",
       "native_symbol": "_vnop_verify_desc",
       "reference_original": "0xfffffe000b890fb0",
       "clients": {
@@ -3248,7 +3248,7 @@
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
     },
     {
-      "original": "0xfffffe0007ec0300",
+      "original": "0xfffffe0007eecb58",
       "native_symbol": "__ZN5IOCPU9metaClassE",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
@@ -3261,7 +3261,7 @@
       "evidence": "The slot points to __ZN5IOCPU10gMetaClassE in the current phone map. Corresponding UUID-identical client fixups lead to the reviewed iPad slot with the same pointer metadata. Recheck the named native pointee before matching."
     },
     {
-      "original": "0xfffffe0007ec7f60",
+      "original": "0xfffffe0007ef47e8",
       "native_symbol": "__ZN12IOUserClient9metaClassE",
       "clients": {
         "com.apple.driver.AppleARMPlatform": 1
@@ -3274,7 +3274,7 @@
       "evidence": "The slot points to __ZN12IOUserClient10gMetaClassE in the current phone map. Corresponding UUID-identical client fixups lead to the reviewed iPad slot with the same pointer metadata. Recheck the named native pointee before matching."
     },
     {
-      "original": "0xfffffe000b718680",
+      "original": "0xfffffe000b824680",
       "native_symbol": "__vfs_smr",
       "clients": {
         "com.apple.filesystems.apfs": 2
@@ -3287,7 +3287,7 @@
       }
     },
     {
-      "original": "0xfffffe0007ec7ed0",
+      "original": "0xfffffe0007ef4758",
       "native_symbol": "__ZN12OSCollection9metaClassE",
       "clients": {
         "com.apple.iokit.IOSurface": 1
@@ -3300,7 +3300,7 @@
       "evidence": "The slot points to __ZN12OSCollection10gMetaClassE in the current phone map. Corresponding UUID-identical client fixups lead to the reviewed iPad slot with the same pointer metadata. Recheck the named native pointee before matching."
     },
     {
-      "original": "0xfffffe000b745538",
+      "original": "0xfffffe000b851538",
       "native_symbol": "_audio_active",
       "clients": {
         "com.apple.security.sandbox": 1
@@ -3313,7 +3313,7 @@
       }
     },
     {
-      "original": "0xfffffe000b73bce8",
+      "original": "0xfffffe000b847ce8",
       "native_symbol": "_kext_assertions_enable",
       "clients": {
         "com.apple.iokit.IOHIDFamily": 1
@@ -3325,9 +3325,880 @@
   ],
   "sites": [
     {
-      "site": "0xfffffe000812db68",
+      "site": "0xfffffe00081616a0",
       "native_symbol": "_unixnu_kernel_stack_shift",
       "evidence": "V57AP 24A446 AppleMobileFileIntegrity's only GOT slot for PAGE_SHIFT_CONST (file offset 0x1129b68, raw 0x10000000decac8 -> 0xfffffe0007df0ac8). Its only reader in AMFI __text is the CoreEntitlements DER iterator stack check at 0xfffffe000923fcc0..0xfffffe000923fce4 (sp & ((1 << *slot) - 1) < 0x80 branches to error exit). With 4 KiB PAGE_SHIFT_CONST (12), AMFI panicked with \"AMFI: failed to create OSDictionary copy: 14\" @OSEntitlements.cpp:863 immediately after launchd Early boot complete on Xiaomi 13. Binding this slot to _unixnu_kernel_stack_shift (15, 32 KiB stack allocation alignment) resolved the panic on hardware and reached backboardd frame presentation."
     }
-  ]
+  ],
+  "_reanchor": {
+    "from": "349c4692a6a85df0d396681f28d2d48dc04b95c6d60df0f94d84501e3d0c57e3",
+    "to": "8a79fc2ab61b6e2fee5203feac7ece0fc0e8a6d853e025ac2d533fa47dade4aa",
+    "date": "2026-12-27",
+    "tool": "af-core-fixture.py v2 (seat AF, iOS 27.3.1 / 24C101 re-anchor)",
+    "migrated": [
+      "functions[].original",
+      "sites[].site",
+      "inputs.kernelcache_sha256",
+      "kernel_uuid",
+      "data[].original (kept records only)"
+    ],
+    "sha_updates": [
+      {
+        "native_symbol": "_lck_mtx_init",
+        "coord_A": "0xfffffe000abd321c",
+        "coord_B": "0xfffffe000accd6e0",
+        "sha_A": "8cd700ec6617a84ffa6a1e312aa36735a642a88a50a983e1de900daa9a0dc8d0",
+        "sha_B": "4556b51ecf3702f0974064c0f602da3337e9625ca34d311f99847227bf190567",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_lck_rw_init",
+        "coord_A": "0xfffffe000abd4944",
+        "coord_B": "0xfffffe000accee08",
+        "sha_A": "a9ea9b2da2b2201df57168062b611984ff5a0028cb2329e790b466ae7c7d40a9",
+        "sha_B": "6bf8afb4639598a50c790f3c7679d7edc84ee84d00e07bb30529ccb574b10a19",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_lck_rw_unlock_shared",
+        "coord_A": "0xfffffe000abd6130",
+        "coord_B": "0xfffffe000acd05f4",
+        "sha_A": "a31c2de49cb5be125d20e3846fceecdc14e5db5d2b7f4cbf8d7059c67f11524c",
+        "sha_B": "ec1fbbfb4195213697512e7363be0128a3b7be7bc9610e63b3d8d0fdc3de3c88",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_lck_rw_unlock_exclusive",
+        "coord_A": "0xfffffe000abd6184",
+        "coord_B": "0xfffffe000acd0648",
+        "sha_A": "cc6444b40ad3100f0ea412d03782effae0f437abfb8fec2c094ecdbe9d88cd09",
+        "sha_B": "51dd39136ff008337fd639f6c868868a003e68d9ae7d8508d95bf1b1d8a2110a",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_smr_leave",
+        "coord_A": "0xfffffe000ac04b74",
+        "coord_B": "0xfffffe000acff0d8",
+        "sha_A": "65ae181f5010879d65e445e658e53042197154e3b5ff16f70cf6a4dd6e8c5c24",
+        "sha_B": "f05745126be9f9e754da652d9931ea5f623de48b8bdbac9958807d82f1bf090d",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "___memcpy_chk",
+        "coord_A": "0xfffffe000ad1338c",
+        "coord_B": "0xfffffe000ae11be0",
+        "sha_A": "6a35e76a0170b2122f6161e4e6a0b6d651d4ba1b5105a710e4b7c3e468ce68d4",
+        "sha_B": "6bf76552bb4ccf0f216adb3f4bc7500d626edc3c7137f2f55a11f90934bf906f",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_cpu_to_processor",
+        "coord_A": "0xfffffe000ad4ed54",
+        "coord_B": "0xfffffe000ae4e414",
+        "sha_A": "9bd1ff2b22664f56f8df0893587bb2ca6bdf904408d46e789e0249bc3b1343d5",
+        "sha_B": "a55033fcf65a5686fd2ef755a58b8087d42d2304b210c273c4b0eaf73b6d2686",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_ml_get_cpu_number",
+        "coord_A": "0xfffffe000ad58d54",
+        "coord_B": "0xfffffe000ae5844c",
+        "sha_A": "6c29ebb64a26d102a035a16b2207f247e73ba7267ecef18741629facfc2464ec",
+        "sha_B": "184aac2d97cce98c066eb22bfb048176e30bc33531077ea0cb8f7cd3a7ce5668",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_ml_get_cluster_number",
+        "coord_A": "0xfffffe000ad58db0",
+        "coord_B": "0xfffffe000ae584a8",
+        "sha_A": "ed2a4cc35f82d891bf9c3459789bacb974d74cb30c4d132cff6cd03118b28937",
+        "sha_B": "231092c12aa55a273c185f26c610c51fb0e317cdf88bbbdbb95323d1f68cfe99",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_ml_get_cpu_number_local",
+        "coord_A": "0xfffffe000ad58e2c",
+        "coord_B": "0xfffffe000ae58524",
+        "sha_A": "6bdebe889167143cb4c5dadc7f4c5401259669ebc5bf47695887e65c4027cd11",
+        "sha_B": "becccef90cc8f42c25069d999d77feea2aa756356f7ef9396ccbd3f8b3d37908",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_ml_get_cluster_number_local",
+        "coord_A": "0xfffffe000ad58e88",
+        "coord_B": "0xfffffe000ae58580",
+        "sha_A": "ad2deb623b82a48f8b1c485e20d6646f61575c19c1f646d93f16b44e1e27b5f4",
+        "sha_B": "387e55f1112966c39753ee2add86c2f738e29442d969d4d028950f786b18b781",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_crc32",
+        "coord_A": "0xfffffe000ad84a74",
+        "coord_B": "0xfffffe000ae84144",
+        "sha_A": "3bdd1e632b792db1f759035be3c711e74da9e77825cbe31d6174c3fe2a011ad7",
+        "sha_B": "58e9cc5a5737c731fd85c43a43d61f18e794a505cfa19026c3b554a3c8cef18e",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_buf_bawrite",
+        "coord_A": "0xfffffe000ad92878",
+        "coord_B": "0xfffffe000ae91f48",
+        "sha_A": "52e1478f5e66cfc5fc4b775e40041bc632a6dfe909272b26305f5071d25a7df2",
+        "sha_B": "40f1541f2216a761731dc11681434dfa863b510a91473e8cf7beb45dd26b66d2",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_cluster_update_range",
+        "coord_A": "0xfffffe000ada2c28",
+        "coord_B": "0xfffffe000aea22e0",
+        "sha_A": "118587b5470952e2ba2c8a656c7961787047f99b1185c80bd7260608c44923d1",
+        "sha_B": "7c68a9691eef815b72b0b709ad671322c475a6390cf938445b4a447af1e65d2a",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_vfs_context_proc",
+        "coord_A": "0xfffffe000ade745c",
+        "coord_B": "0xfffffe000aee7080",
+        "sha_A": "9cf221553c88dc6f7f4791354ddf55d590e5060a2d6fdf60f73f1f4a396e5b6e",
+        "sha_B": "ead7720e423d100f5b396a69fecd186d8165d73ebe4a5ee66b96bf2d647598bb",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_vnode_setmountedon",
+        "coord_A": "0xfffffe000ade89dc",
+        "coord_B": "0xfffffe000aee8658",
+        "sha_A": "e09d897797b3dd241c733cf9380484f702487ce1065fe1137eeae3a86eee4320",
+        "sha_B": "fd8886e8321fc053f02539bea312e2530ff91d52c27b77fa390f0d1eed4f01f2",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_vnode_clearmountedon",
+        "coord_A": "0xfffffe000ade8aa0",
+        "coord_B": "0xfffffe000aee871c",
+        "sha_A": "60cf87f8931c5db1064434457c61ceba3ce1c9fe0b96702c97733b3fd6d176d4",
+        "sha_B": "958aa1c075f13fa13c46a95fba9d9c3e9066d818948d888b2583ca0505f29ab7",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_VNOP_FSYNC",
+        "coord_A": "0xfffffe000adea9d0",
+        "coord_B": "0xfffffe000aeea650",
+        "sha_A": "e4eb273384ce03152c45b2b4f4b76a1da47e774bf61b67e5e81d1d479c984371",
+        "sha_B": "b99bd1c6c7fb797496d25b938bf7404d292dc938124fb0cb3cbbe696deb5b983",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_VNOP_GETXATTR",
+        "coord_A": "0xfffffe000adec5a8",
+        "coord_B": "0xfffffe000aeec228",
+        "sha_A": "a4f6a375bbc054751fdcb087f38a02101807c67c62de9891ec16584e57cdf915",
+        "sha_B": "bf44b4a7b741a6848ec6875c21d941db0dcf86382fc7ab922a4ffcb52857ccb9",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_need_fsevent",
+        "coord_A": "0xfffffe000adecbb0",
+        "coord_B": "0xfffffe000aeec830",
+        "sha_A": "3f74b7977968530d6f521bd094739c3389f66c856b6a64538e6cf1677c05cab1",
+        "sha_B": "12c669a6ed4c2fd51a389e9c1d26dc7553b235b9906910e5d145c7cd403fe609",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_proc_parent",
+        "coord_A": "0xfffffe000b0f4370",
+        "coord_B": "0xfffffe000b1fb988",
+        "sha_A": "af1f810c5ff231410a83da95c621483c50541ddae7d2b8586bc1d14021d6bbc7",
+        "sha_B": "711e5b617d9438163db369e501b175d074a353ddaba2e583dd4fd98630b52747",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_proc_name",
+        "coord_A": "0xfffffe000b0f44e0",
+        "coord_B": "0xfffffe000b1fbaf8",
+        "sha_A": "0639fda98a827dc15ed1b89fba9f521fee27ace3b486a804553ed11e383c7a9b",
+        "sha_B": "0087ba03cad30d77d7e4aa26755a256b3c4e66b94964bb33e455e4ea8c95adfc",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_proc_getexecutablevnode",
+        "coord_A": "0xfffffe000b0f546c",
+        "coord_B": "0xfffffe000b1fcaac",
+        "sha_A": "fd19479130925557c8d6dd98f1a13c1e2b688973fb77f3f2718105b526b40045",
+        "sha_B": "b42faf35911a5490b47370b563cee3cc199107fb2ccb9c1add2bde9fa16de327",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_proc_getexecutablevnode_noblock",
+        "coord_A": "0xfffffe000b0f558c",
+        "coord_B": "0xfffffe000b1fcbcc",
+        "sha_A": "0cfde93c83df3e0d0fd27ff31ac9c9fe3ea741573bad2fc7fb0c95a1fb434125",
+        "sha_B": "da7877db1f01894544ae8041941e9a85c7cd124702b586b7ec8313372ff90b92",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_sock_getsockname",
+        "coord_A": "0xfffffe000b191b6c",
+        "coord_B": "0xfffffe000b299c70",
+        "sha_A": "39f7da063acc4048d7b0510d8210b4aa7ddc492ebf1ba53bd2e10349f288223f",
+        "sha_B": "e2ffbdda1fae139cba34b68dbe2b9b85292c4333ddbcd5c6b80a4e1faedebdd8",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_OSObject_typed_operator_new",
+        "coord_A": "0xfffffe000b268bbc",
+        "coord_B": "0xfffffe000b371a48",
+        "sha_A": "bb36eb7fb6e6812ab79c3ad823f524aec0b63c70615ecfe84948ae1a3e5db96f",
+        "sha_B": "7e26aaca00aa265c88af67c0d9d5cb63a115983df0105d59bc7806bc4a4dcb99",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_OSObject_typed_operator_delete",
+        "coord_A": "0xfffffe000b268c20",
+        "coord_B": "0xfffffe000b371aac",
+        "sha_A": "b7d2eec41d87b57fa7f17e5f4fafbb6f9a09f245ee27da509850a805c065e36c",
+        "sha_B": "dbd5f2a3d7f85bd43c74422989c82343ebb7e969264bb9e344d12d85c00be884",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN11OSSerialize10setIndexedEb",
+        "coord_A": "0xfffffe000b2a9d9c",
+        "coord_B": "0xfffffe000b3b2b44",
+        "sha_A": "e62f444c1df93e801906f99feeff1ae2e00c4491804c39336d3d1be97cff761f",
+        "sha_B": "df7d2003fc301655e455b0f40e39ebf1660420895854de072eadd0402c3385a7",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_IOMallocTypeImpl",
+        "coord_A": "0xfffffe000b2d3da0",
+        "coord_B": "0xfffffe000b3dd8d8",
+        "sha_A": "bf9ef62072e14b96f601f489e3a630d88be0aa50507994467e8223f8c3e6463b",
+        "sha_B": "6b9adfc4f340ec7868ba8634c215b5d7be76067ad4b2ed374a00f9281b439522",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_IOMallocTypeVarImpl",
+        "coord_A": "0xfffffe000b2d4458",
+        "coord_B": "0xfffffe000b3ddf90",
+        "sha_A": "075fedd486c9451ba8a97697c0e271e4d10466c66d3864de18610e2967207603",
+        "sha_B": "62019f42e031c6138ce60fba40d7a4091974293e8c2ad8c830857e9cb9ecfbca",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_IOLockFree",
+        "coord_A": "0xfffffe000b2d4d38",
+        "coord_B": "0xfffffe000b3de870",
+        "sha_A": "cf0a1bea17cbc9608095f9e6031c32a6236b92ef30b797b8fcbb973df3fde6fe",
+        "sha_B": "84bdc57d28bf82c2ea9817778368ce3751bf752a42bee3f9ac3d5ac6f2150f6f",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN9IOService15serviceMatchingEPKcP12OSDictionary",
+        "coord_A": "0xfffffe000b30518c",
+        "coord_B": "0xfffffe000b40eca8",
+        "sha_A": "f66baeda2fb159f05158bac24e65d9a5f2c8a3a05c7f23af4b3fa02d100b6132",
+        "sha_B": "a4e6fed027173cd6d79142b47332790a35a5f445352071838b022b071f12b72c",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN18IOMemoryDescriptor10setContextEP8OSObject",
+        "coord_A": "0xfffffe000b34e64c",
+        "coord_B": "0xfffffe000b4581dc",
+        "sha_A": "10b95cbdfc052306b24210bc033823da2bfa0aacd171b6d5de4cda5e35f5d1bd",
+        "sha_B": "9b8503cb7ff507094d0f4b3c4c786c5abfd77a5a2119f62c780af183df72d972",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN18IOMemoryDescriptor15getDescriptorIDEv",
+        "coord_A": "0xfffffe000b34e660",
+        "coord_B": "0xfffffe000b4581f0",
+        "sha_A": "2968da96271dcc4566b15bc1dc43f703bd6249d2ff0df56c38de631d6f948a7f",
+        "sha_B": "fb2adf23d8dbe0e7b4ae7541dc086d85b692956691afe90932d450019ff05777",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_IOCircularDataQueueEnqueue",
+        "coord_A": "0xfffffe000b3873b4",
+        "coord_B": "0xfffffe000b490f3c",
+        "sha_A": "c74728cb3ab83353e01a441e5b44b862dc20ed8039c4135a607b7971a1b6581c",
+        "sha_B": "d69e0f8fb452b39ab26370b58a2b4321c491b8787c62bd75dc50c662ebe4746c",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN10IOReporter16updateAllReportsEP5OSSetP19IOReportChannelListjPvS4_",
+        "coord_A": "0xfffffe000b38b148",
+        "coord_B": "0xfffffe000b494cd0",
+        "sha_A": "8e884f625c3f56f560c272b718f8a9108ed4530e85af4b587322dce37581b444",
+        "sha_B": "b71d204c6ee8d3380668ae6af6f48fd56d6dc3a808dc85b62835e71f39e27e46",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN10IOReporter12updateReportEP19IOReportChannelListjPvS2_",
+        "coord_A": "0xfffffe000b38b3dc",
+        "coord_B": "0xfffffe000b494f64",
+        "sha_A": "6db25a63e6e1533bbf4c4a1f9e7b24141df02bea751b26c9b53f37c81a837f60",
+        "sha_B": "83a0400d555a57de0d8d3855a3235f25de9a6b74535144ad6c889b84998de512",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_PE_parse_boot_argn",
+        "coord_A": "0xfffffe000b3ec5a8",
+        "coord_B": "0xfffffe000b4f69dc",
+        "sha_A": "2b2b59d4a3ff226ee9b70cf97489a3d66b4d97a9147c8a121f7faabb480ee347",
+        "sha_B": "cd1d406da2005bfbebd4714567fe30ff244a276d74bb1bda2801a7b1a101a738",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_PE_parse_boot_arg_str",
+        "coord_A": "0xfffffe000b3ecca4",
+        "coord_B": "0xfffffe000b4f70d8",
+        "sha_A": "55de1139dcc7f837a3c53a93abeb20235f3d439f6e0aada8bce3c8919a7fc580",
+        "sha_B": "8bef7d0205daa83ce5fbece0d01d2079430de61b17401d24d12bf10f0db13023",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_thread_call_enter_delayed",
+        "coord_A": "0xfffffe000ac2aab4",
+        "coord_B": "0xfffffe000ad250e0",
+        "sha_A": "fa5a922d0d2d9730b86eb825c4d916db989b8e14b008e555f78bf9e3140a23ea",
+        "sha_B": "ce30a39b285c9d18e1e8aa812b65983097f4179ff662ded0cf4a591b45acd61e",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_thread_call_enter1_delayed",
+        "coord_A": "0xfffffe000ac2ab10",
+        "coord_B": "0xfffffe000ad2513c",
+        "sha_A": "3c0144c2e177b2807702cd0da1ad56e7b371ad3a85f995d658175d525d118653",
+        "sha_B": "63e110a54d7a07cdcceb4c094113164e039a79d881af12e02b9d30cb86a2308e",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_lck_rw_gate_close",
+        "coord_A": "0xfffffe000abdbc04",
+        "coord_B": "0xfffffe000acd60c8",
+        "sha_A": "ce4cc6230d93630d9fe652a78880f84f65f6fb5fd43605017d9cf10a3e115028",
+        "sha_B": "f6435a062b264c5127ddce46ac338705d1ccc1be5ec8fded212916d397e120cc",
+        "pairing": "shape-window-rank cands=2 occ=1 rank=0"
+      },
+      {
+        "native_symbol": "_lck_rw_gate_destroy",
+        "coord_A": "0xfffffe000abdb83c",
+        "coord_B": "0xfffffe000acd5d00",
+        "sha_A": "fe95b7bb5593ba6024e9db31bb46e67fb8c346ade8618d8073b455960abdf5b3",
+        "sha_B": "5c76573d3981e01b7452270d2942ab16174bc93fcc550d612399f468da9d8d87",
+        "pairing": "shape-window-rank cands=2 occ=1 rank=0"
+      },
+      {
+        "native_symbol": "_vfs_vnodecovered",
+        "coord_A": "0xfffffe000ade69bc",
+        "coord_B": "0xfffffe000aee65e0",
+        "sha_A": "ea285e437e6afe8154548a66ea67d88f88055f5ee839d0117a417ec05ba17380",
+        "sha_B": "45c9fce6f73b7cc5d3c665aea525c6ea3b8d5588e10397e3f8ea0fcfd986842e",
+        "pairing": "shape-window-rank cands=2 occ=2 rank=0"
+      },
+      {
+        "native_symbol": "_lck_mtx_gate_close",
+        "coord_A": "0xfffffe000abdd020",
+        "coord_B": "0xfffffe000acd74e4",
+        "sha_A": "3056b577a497ffc5cb6020af683e8b41c3525404149df133cf86af3f1ce1cad6",
+        "sha_B": "e4be65d56674935d2a038ce57ce96d0f8f2050c81aa45608528e6df77f23d7c1",
+        "pairing": "shape-window-rank cands=2 occ=1 rank=0"
+      },
+      {
+        "native_symbol": "_lck_mtx_gate_try_close",
+        "coord_A": "0xfffffe000abdceec",
+        "coord_B": "0xfffffe000acd73b0",
+        "sha_A": "e4914b3de3c6dbe0c978cd6a3c0a2aa64ec00f21a72ecc03d51fdbce99f0e2b1",
+        "sha_B": "3566b8989b76ebb3ea436cd38c8b3525651304081c4b3bdae4ca6a239e710289",
+        "pairing": "shape-window-rank cands=2 occ=1 rank=0"
+      },
+      {
+        "native_symbol": "_vfs_vnodecovered_noblock",
+        "coord_A": "0xfffffe000ade6a14",
+        "coord_B": "0xfffffe000aee6638",
+        "sha_A": "20f1decdc584e0597153bce22c8f428f6b74ac6aa99d84e20828dd6f9cef9877",
+        "sha_B": "cbf1e0e3de5e38e95fdc35306d1b82736afa4bb97b8ec548d6dd5cdd40449269",
+        "pairing": "shape-window-rank cands=2 occ=2 rank=1"
+      },
+      {
+        "native_symbol": "_task_reference_external",
+        "coord_A": "0xfffffe000ac1f668",
+        "coord_B": "0xfffffe000ad19c28",
+        "sha_A": "60c66b3bc6b437ab789c78350faa2444d65885dd1e17951a0ff32425d26368b5",
+        "sha_B": "2b56ac4099f7c65800ba45ca2e8e1318d915b557b8b57626d0d4f1260023ab2a",
+        "pairing": "shape-window-rank cands=2 occ=2 rank=1"
+      },
+      {
+        "native_symbol": "_vnode_authorize",
+        "coord_A": "0xfffffe000adbd294",
+        "coord_B": "0xfffffe000aebcc50",
+        "sha_A": "da33098f668bcc33fdd33354ac8ba38e81186ed911abea3318a08699b64fd504",
+        "sha_B": "b39de92e7af48e98977a19f5a14abf698adbcabcfeeb0f147f5a8d3156fcf535",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_csproc_get_blob",
+        "coord_A": "0xfffffe000b0b7ed0",
+        "coord_B": "0xfffffe000b1bf380",
+        "sha_A": "bc1b64120da9878a935f1415d853efa5f4b75b3eb0f07d9f9e75ad9cf4fe96a4",
+        "sha_B": "4ee0233c566a0a21881f8243a4963370b254b19a1e67823b78e325b6bade7911",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_csproc_get_platform_binary",
+        "coord_A": "0xfffffe000b0b8544",
+        "coord_B": "0xfffffe000b1bf9f4",
+        "sha_A": "4306eb92eb0b6b340d78b83a81c93a7cd516bd6e62337f54ad1fb22455f95f58",
+        "sha_B": "cc256b1ef4cefad5b62e22cb120741ee3db7113528581c0e36e176cc97816f1d",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN21IOSubMemoryDescriptor8redirectEP4taskb",
+        "coord_A": "0xfffffe000b3522c4",
+        "coord_B": "0xfffffe000b45be54",
+        "sha_A": "b31d41aec7a3b67f9e5d7d6ce0b847a747f6fd3db710090592cfd894197cd387",
+        "sha_B": "925f3bad7cb8541ae999deecfd719f5bcf4bd3d351ff669d9fde8b2d8e2dc240",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN21IOSubMemoryDescriptor16getPreparationIDEv",
+        "coord_A": "0xfffffe000b35238c",
+        "coord_B": "0xfffffe000b45bf1c",
+        "sha_A": "5d9d98bc6f4807c36a3927888361a5e405b808e9a973f92bb7f5d228e9937388",
+        "sha_B": "927416ca70ba14846cf185542e41452f744e648020aefe50b37e091441e06ca1",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN17IOSharedDataQueue16initWithCapacityEj",
+        "coord_A": "0xfffffe000b386340",
+        "coord_B": "0xfffffe000b48fec8",
+        "sha_A": "c29a8875e6ee6ab540f949cd561ebf568845f0708f61e8f8a50cc6f36a814ca9",
+        "sha_B": "a3f8f9e1c3c989d48f40a04aafc4585de0aa69e3f8f77abaf6821eb79187b2d8",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_csfg_get_teamid",
+        "coord_A": "0xfffffe000b0b8bb4",
+        "coord_B": "0xfffffe000b1bffc0",
+        "sha_A": "114561705c473e70a9134a2bafa99568433a1dd174026a0ab2ec9ea0bf14b94e",
+        "sha_B": "267101b7325a711208ea74b05653463d071554c02694d33dfba80f0805d70aa1",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_csproc_get_platform_identifier",
+        "coord_A": "0xfffffe000b0b8fac",
+        "coord_B": "0xfffffe000b1c03b8",
+        "sha_A": "cb6155dff41c46bceb27dec0da829d6e53d619e10afdc92e4530719e2011ded5",
+        "sha_B": "c1ddec33d8d3aca5fbfbd5389acb4ac9929fde1090609fa5dd42aa0dc59cb951",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_proc_getcdhash_with_length",
+        "coord_A": "0xfffffe000b0f4da0",
+        "coord_B": "0xfffffe000b1fc3e0",
+        "sha_A": "54dbe64d2ba8469c17fc3a39354593c98dc6b3277ebcdad8d58489a41e947dfc",
+        "sha_B": "2f01398feb84ba6ed4e9f9249c4e30e5f78d0f0a52e486a2db7cd9767e611ac2",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_proc_get_syscall_filter_mask",
+        "coord_A": "0xfffffe000b0fb468",
+        "coord_B": "0xfffffe000b202b90",
+        "sha_A": "05e8dc3f757f57f5bad48f2f37c9a56c12dfbfbf4c531feb1274d7d721ead578",
+        "sha_B": "089d45b68c731f28b08880b97fef7383cd5c5296faa40cb901aa8fe75bb0c72c",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN7OSArray12removeObjectEj",
+        "coord_A": "0xfffffe000b268fe0",
+        "coord_B": "0xfffffe000b371e6c",
+        "sha_A": "18c46fd2591ba6f4fb3c4b6b5ed6780dded22e3ca7e0f63a7b40ae9e0b864ac8",
+        "sha_B": "638fac7a321e8a25c0d39cf35bebd19f334f0e206cc845ab94bc0238d3359a27",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZNK7OSArray9isEqualToEPK15OSMetaClassBase",
+        "coord_A": "0xfffffe000b26a064",
+        "coord_B": "0xfffffe000b372ef0",
+        "sha_A": "6062aeb1228d6b8878d15ed2dde28cb3b33e7e001c57cd2f9af7efcdf795e6fd",
+        "sha_B": "e5117064fabc0fff47857a855b299e8e6febf8f268aae90c92130738be5e309e",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN5OSSet15flushCollectionEv",
+        "coord_A": "0xfffffe000b2a0d9c",
+        "coord_B": "0xfffffe000b3a9b44",
+        "sha_A": "428ca9a41bfb94c4b82f6e209b82dbd8e10f3963aa51a5441545dfe85efe2281",
+        "sha_B": "e39a9f0e9b7f0497ccaa38b5f541f4afe87f8f0b1e7eb7203fd72a2f9fb9d2a1",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZNK5OSSet9isEqualToEPK15OSMetaClassBase",
+        "coord_A": "0xfffffe000b2a0f98",
+        "coord_B": "0xfffffe000b3a9d40",
+        "sha_A": "76aa1fb88721d5a5161318c22ac9527ae2b88df9e99096c1c0d4adc00efe5587",
+        "sha_B": "8cdebafa723003098f5a42610e7f59a425276953f751ccfb7074c9d25075f3cf",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZNK5OSSet9serializeEP11OSSerialize",
+        "coord_A": "0xfffffe000b2a1050",
+        "coord_B": "0xfffffe000b3a9df8",
+        "sha_A": "b094b78e88e9e0c49b5be94fb8283342d84969122e906888354c8eb7d001036c",
+        "sha_B": "6c98cb42084a3eac05dc8457acce7a8626bb7e8f7a8baa0ed986449318ce8604",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN21IOSubMemoryDescriptor4freeEv",
+        "coord_A": "0xfffffe000b3524dc",
+        "coord_B": "0xfffffe000b45c06c",
+        "sha_A": "af76d5e77df7a29ec91c6b16e7d8a2d02698203cba18dec8b6b226b175e42b21",
+        "sha_B": "3213b5addd458c73b7f9ee7098b9d0879dfc685fa8d49219ce43d6f85e6840e5",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZNK5IOCPU11getPropertyEPK8OSSymbol",
+        "coord_A": "0xfffffe000b35b2d4",
+        "coord_B": "0xfffffe000b464e64",
+        "sha_A": "0f4d332442f6e22a9155ef06ce9d916474709fc489c0cf7e496bb001aa939a20",
+        "sha_B": "98b38aedc87f9b86e57717a1da79d0ff689d805e9947e5ba0da1e4a0a4631ce2",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN5IOCPU11setPropertyEPK8OSSymbolP8OSObject",
+        "coord_A": "0xfffffe000b35b2e8",
+        "coord_B": "0xfffffe000b464e78",
+        "sha_A": "f4c1ff32d13c2f73696563065ae10083994210f9eabadfc1469f3345b323a9da",
+        "sha_B": "063535d55894246aca03d86c0d2ff2e02ffcf27acd1dc33d01636ad3b9915877",
+        "pairing": "shape-window-rank cands=2 occ=1 rank=0"
+      },
+      {
+        "native_symbol": "__ZN21IOInterruptController15enableInterruptEP9IOServicei",
+        "coord_A": "0xfffffe000b36e0f8",
+        "coord_B": "0xfffffe000b477cb4",
+        "sha_A": "ac864c76aa5d948d7ff18e0fa381c85640cab245582b1297ee6fc6db4b850846",
+        "sha_B": "5a7ad0d227780db8199d84d1184cdd36ae1c949a5644191a115639de346b1a0a",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_VNOP_STRATEGY",
+        "coord_A": "0xfffffe000adec6b0",
+        "coord_B": "0xfffffe000aeec330",
+        "sha_A": "733d2b2d55bcb24b492e54ca89a05108d40e69ebe107a0266fb9d10dce2af435",
+        "sha_B": "c47456cf59e08560461a66dfef68dd951849fcc31e7e12ea31a2779ce104d4a0",
+        "pairing": "shape-window-rank cands=2 occ=2 rank=0"
+      },
+      {
+        "native_symbol": "_kdp_register_callout",
+        "coord_A": "0xfffffe000ab8c41c",
+        "coord_B": "0xfffffe000ac84538",
+        "sha_A": "2896b78e66f45b5630a47fc10764ed02e4b041fd2d9c96ad7b25dcd7e924e483",
+        "sha_B": "df657a90d9f531555b16913eef8443ff297a3086220eeae685d4a5ef0c6835f6",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_ml_get_wake_timebase",
+        "coord_A": "0xfffffe000ad4edb8",
+        "coord_B": "0xfffffe000ae4e478",
+        "sha_A": "9c97f377a40b89c1e3d3ae10bb4f912c9957d14ce7a1b8a30dcf0d8796308b0d",
+        "sha_B": "5b223b2402a994cfe0517c70e048c0179b927758ec39ca2773df782c6ad311dc",
+        "pairing": "shape-window-rank cands=12 occ=1 rank=0"
+      },
+      {
+        "native_symbol": "_sched_enable_acc_rail",
+        "coord_A": "0xfffffe000abfdf74",
+        "coord_B": "0xfffffe000acf84d8",
+        "sha_A": "a5cbf6776f6d9fb965cf4375d3b6d5c4c6c99ea6968754b5201d419201663cbf",
+        "sha_B": "13f4c8803822d059b97e89c6ee8a5618d9356316b3f0998d0b7d896967d859be",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "__ZN18IOMemoryDescriptor26ktraceEmitPhysicalSegmentsEv",
+        "coord_A": "0xfffffe000b3490e8",
+        "coord_B": "0xfffffe000b452c60",
+        "sha_A": "02beac2ec510582b9f6ad4d7c6047340aed2a4e980218eff4230206a0873fd18",
+        "sha_B": "593a9c16016781b6e13f32b1a36f8d235b8aa911f79357ee7258b87ec78165ea",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_IOCPURunPlatformQuiesceActions",
+        "coord_A": "0xfffffe000b35cc34",
+        "coord_B": "0xfffffe000b4667c4",
+        "sha_A": "7ce51979cf7b6bfb386cb7bd64fec2135b407fa3991f1d799dfef7707f203ed9",
+        "sha_B": "0086faae224ac241a1f5c75513aae04d740da4182445e3c9ef852841da00ccd8",
+        "pairing": "shape-window-rank cands=2 occ=2 rank=0"
+      },
+      {
+        "native_symbol": "_IOCPURunPlatformActiveActions",
+        "coord_A": "0xfffffe000b35ccbc",
+        "coord_B": "0xfffffe000b46684c",
+        "sha_A": "954abd7b6a49c4f516a4bd42a4b664d80ac08533e68a5ae117c00c828b15771b",
+        "sha_B": "83bca05ece60786ee8f4b5a40e183e27525a5bcf2e34c3d23e0eb4a8c7ef51b8",
+        "pairing": "shape-window-rank cands=2 occ=2 rank=1"
+      },
+      {
+        "native_symbol": "__ZN24IOCPUInterruptControllerC1Ev",
+        "coord_A": "0xfffffe000b35cba4",
+        "coord_B": "0xfffffe000b466734",
+        "sha_A": "95e9257d78441a07eff881e5b92b07de00dea78245bf31a6bb57a0707ba95330",
+        "sha_B": "68dee962e27b240976a057ee378be2661d293d2616458d25af04819f9c7ec39e",
+        "pairing": "shape-window-rank cands=92 occ=2 rank=0"
+      },
+      {
+        "native_symbol": "_vm_kernel_addrhide",
+        "coord_A": "0xfffffe000ac914d8",
+        "coord_B": "0xfffffe000ad8cc48",
+        "sha_A": "1cf4a49bb7f326e8fe5674cc91cee8be5ca748776959478cdf981c611b6af1c3",
+        "sha_B": "eb9e2da4aa278d6f0b14a3f4986425ffd9a7c05c0b7450683a0144155bdafb8e",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_vfs_context_iopolicy_unassigned_0x8000",
+        "coord_A": "0xfffffe000ade775c",
+        "coord_B": "0xfffffe000aee7380",
+        "sha_A": "68dfedd112dd6a6adc310f308af5b8b11fa0ec6913391442550351ee3e5bf761",
+        "sha_B": "852198e1b4c451d3b91325452354a05bc99f48923d8c38661bdfae335bd10d3d",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_check_trust_cache_runtime_for_uuid",
+        "coord_A": "0xfffffe000b130598",
+        "coord_B": "0xfffffe000b237ecc",
+        "sha_A": "b8cff8e7ab9b98cdef4fdfcd04c0001ec93046a2e9f6205a9320c6dc44a80df4",
+        "sha_B": "75704db2ca74bdcf1ea29dd3d56d7540df028da61eb723c356176c604ebc4c93",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_query_trust_cache_with_length",
+        "coord_A": "0xfffffe000b130ca4",
+        "coord_B": "0xfffffe000b2385d8",
+        "sha_A": "709b3f0539a61459b8e7d8674b4fce043852d85b9524aa56dac0a9156700e68d",
+        "sha_B": "fdd546832e766735a67d44f9503f08505f7b5918f86c67ce04b5ecd1ec001172",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_query_trust_cache_for_rem_with_length",
+        "coord_A": "0xfffffe000b130e18",
+        "coord_B": "0xfffffe000b23874c",
+        "sha_A": "dd57c18cb54f461d4c8a69314d9c46ad0df91e0598b8d89ca913ed1488a8d188",
+        "sha_B": "3e055374d4262be8cead043a3283853d766fda2b70980050148b69e4f339ac00",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_research_mode_state",
+        "coord_A": "0xfffffe000b131744",
+        "coord_B": "0xfffffe000b23906c",
+        "sha_A": "8c9688ecf4f8932e7cfc64086e8a1827096bd3f62c57e3651c14e0511d17ae28",
+        "sha_B": "3b0bf11df27ec131b2ddbe3145523a0b65c45f59744f3d2889c400e46a050e22",
+        "pairing": "shape-window-rank cands=2 occ=2 rank=0"
+      },
+      {
+        "native_symbol": "_extended_research_mode_state",
+        "coord_A": "0xfffffe000b131788",
+        "coord_B": "0xfffffe000b2390b0",
+        "sha_A": "9fc04c87c5dd82ce33a5ac3e7b9a6f6621ca069d51604355a33e7528f904d41a",
+        "sha_B": "004a2aff608e1b726349a207ae28a0e202f7fa7306c815e61ae82f1e10bc6ba4",
+        "pairing": "shape-window-rank cands=2 occ=2 rank=1"
+      },
+      {
+        "native_symbol": "_restricted_execution_mode_state",
+        "coord_A": "0xfffffe000b13180c",
+        "coord_B": "0xfffffe000b239134",
+        "sha_A": "c13feca8d497f6791a7e342aab7e9a22e48052cd15fcf53c7877794a08106317",
+        "sha_B": "3d518f567e8c17abd05b55cc1f28158ab1d5bab4f84e99b5b96c1ac11f0ace24",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_complete_security_boot_mode",
+        "coord_A": "0xfffffe000b131880",
+        "coord_B": "0xfffffe000b2391a8",
+        "sha_A": "22156c2d69617308043e06a9303c8ea53c974bc64c090291fbe0069bc973f988",
+        "sha_B": "be3c3ebe0ca3fd40e17465544d88604ae2c1570296e0427919785fc4ca458b41",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_csm_resolve_os_entitlements_from_proc",
+        "coord_A": "0xfffffe000b132220",
+        "coord_B": "0xfffffe000b239b48",
+        "sha_A": "72b0cf90b21a5c41f986a70188729ab9ef9ddaa49ca252fa460b4fd03620902c",
+        "sha_B": "fceebd43c00eafad041db2b4dfaa2f83e40fde2d5ff35b2341b033f138be8297",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_csblob_register_profile",
+        "coord_A": "0xfffffe000b153d00",
+        "coord_B": "0xfffffe000b25ba98",
+        "sha_A": "affb989a66fb91f9f01a121f5554984be1add298d6ab537b0ed71dd5e55bd34e",
+        "sha_B": "631b6ef7fea1de0b3863e9cb29b5a76a01be115ed14c7e144302886f25dcbeae",
+        "pairing": "shape-unique"
+      },
+      {
+        "native_symbol": "_mbuf_copydata",
+        "coord_A": "0xfffffe000b12cc94",
+        "coord_B": "0xfffffe000b2345b0",
+        "sha_A": "b56a09ce2b74a68d9df83f2812c5cdc9c81ffa2b232fd9d758f45e98cd445700",
+        "sha_B": "b93f17f8a6f0f0d82cddafe338b09710fc09f303a0aa92f6420ae4d365182d27",
+        "pairing": "shape-unique"
+      }
+    ],
+    "kept_verbatim": [
+      "evidence",
+      "clients",
+      "reference_original",
+      "vtable_evidence",
+      "independent_client_uuids",
+      "vnode_layout",
+      "native_object_check",
+      "review_run",
+      "source",
+      "reference_kernelcache_sha256",
+      "original_size"
+    ],
+    "note": "reference_original / reference_kernelcache_sha256 point into the 24A446-era iPad reference cache (38e6d9fa...), not part of this fuel; vtable_evidence coordinates stay 24A446-era evidence (only the historical trace-release-vtables.py reads them; see its skip guard). Function identity for sha_updates records rests on the relocation-masked shape digest + identical length + anchor-window pairing against the previously reviewed A body; raw bytes legitimately differ in 24C101 because internal call/page targets moved. HELD functions keep A coordinates on purpose: anchor_reviewed will hard-fail the B build, forcing per-function re-review.",
+    "vtable_b_corroboration": [
+      {
+        "symbol": "__ZTV13IOCommandGate",
+        "vtab_A": "0xfffffe0007ebb068",
+        "vtab_B": "0xfffffe0007ee78c0",
+        "b_slots_match": "2/2"
+      },
+      {
+        "symbol": "__ZTV17IOSharedDataQueue",
+        "vtab_A": "0xfffffe0007ec62a0",
+        "vtab_B": "0xfffffe0007ef2b28",
+        "b_slots_match": "1/1"
+      },
+      {
+        "symbol": "__ZTV18IOTimerEventSource",
+        "vtab_A": "0xfffffe0007ebb908",
+        "vtab_B": "0xfffffe0007ee8160",
+        "b_slots_match": "3/3"
+      },
+      {
+        "symbol": "__ZTV21IOInterruptController",
+        "vtab_A": "0xfffffe0007ec49b8",
+        "vtab_B": "0xfffffe0007ef1240",
+        "b_slots_match": "1/1"
+      },
+      {
+        "symbol": "__ZTV21IOSubMemoryDescriptor",
+        "vtab_A": "0xfffffe0007ebd2a8",
+        "vtab_B": "0xfffffe0007ee9b00",
+        "b_slots_match": "3/3"
+      },
+      {
+        "symbol": "__ZTV5IOCPU",
+        "vtab_A": "0xfffffe0007ec0310",
+        "vtab_B": "0xfffffe0007eecb68",
+        "b_slots_match": "3/3"
+      },
+      {
+        "symbol": "__ZTV5OSSet",
+        "vtab_A": "0xfffffe0007eb4610",
+        "vtab_B": "0xfffffe0007ee0e68",
+        "b_slots_match": "3/3"
+      },
+      {
+        "symbol": "__ZTV7OSArray",
+        "vtab_A": "0xfffffe0007eb2b00",
+        "vtab_B": "0xfffffe0007edf358",
+        "b_slots_match": "2/2"
+      }
+    ],
+    "held": {
+      "functions": [
+        {
+          "native_symbol": "_mach_to_bsd_errno",
+          "original": "0xfffffe000ac4d0fc",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_copyinstr",
+          "original": "0xfffffe000ad4c9b4",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "__ZN9IOService15publishResourceEPK8OSSymbolP8OSObject",
+          "original": "0xfffffe000b3028e4",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_kprintf",
+          "original": "0xfffffe000b3eeea8",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "__ZN9IOService11Stop_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_E",
+          "original": "0xfffffe000b2c3438",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "__ZN9IOService12Start_InvokeE5IORPCP15OSMetaClassBasePFiS2_PS_E",
+          "original": "0xfffffe000b2c331c",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_vm_map_copy_discard",
+          "original": "0xfffffe000ac944cc",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_cp_os_version",
+          "original": "0xfffffe000adf25e0",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_ktriage_record",
+          "original": "0xfffffe000b0a7794",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_ml_arm_sleep",
+          "original": "0xfffffe000ad4daf8",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_sched_disable_acc_rail",
+          "original": "0xfffffe000abfe260",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_processor_info",
+          "original": "0xfffffe000abe3ffc",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_code_signing_configuration",
+          "original": "0xfffffe000b1314cc",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_pmap_claim_reserved_ppl_page",
+          "original": "0xfffffe000b4344e4",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        },
+        {
+          "native_symbol": "_pmap_free_reserved_ppl_page",
+          "original": "0xfffffe000b43451c",
+          "reason": "no-shape-twin",
+          "policy": "kept-old; anchor_reviewed hard-fails the B build"
+        }
+      ],
+      "data": [],
+      "sites": []
+    }
+  }
 }
