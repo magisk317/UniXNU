@@ -37,11 +37,9 @@ jobs:
             /.github/fuxi/fileset-fuxi-24C101-symbols.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - name: Check out the tested UniXNU revision
+      - name: Check out this fork at the triggering revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: UniXNU/UniXNU
-          ref: fdf81eaa832ce5c850d3c53c698407aa722a4653
           path: core
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
@@ -50,7 +48,7 @@ jobs:
       - name: Verify the input archive and select Xcode
         run: |
           set -eu
-          echo '21d684e8893aac500525c2e07f439d325307492268f9e2178ece5183c0b5286a  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
+          echo '331834bd0e7205bbb6e30b63bc082217824e1d599226960328245480e53eb8d4  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
           mkdir -p device "core/profiles/os/$PROFILE" results
           unzip -q inputs/fuxi-kernel-inputs.zip -d device
           cp -R "device/os-profiles/$PROFILE/." "core/profiles/os/$PROFILE/"
