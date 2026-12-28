@@ -209,13 +209,13 @@ def assemble_c(source, va, workdir, symbols):
         address = symbols.get(name)
         if address is None or address % width or not any(
                 base <= address and address + width <= base + size
-                for base, size, _, _ in SEGMENTS):
+                for base, size, _, _, _ in SEGMENTS):
             raise SystemExit(f'Missing or invalid diagnostic symbol {name}')
         definitions.append(f'-D{macro}={address:#x}UL')
     # Optional: the board's banner buffer for the panic message (kits/sheng/BootProgress.c); kernels without it get 0 (no copy).
     text = symbols.get('_boot_progress_panic_text')
     if text is not None:
-        if not any(base <= text and text + 256 <= base + size for base, size, _, _ in SEGMENTS):
+        if not any(base <= text and text + 256 <= base + size for base, size, _, _, _ in SEGMENTS):
             raise SystemExit('Invalid _boot_progress_panic_text')
         definitions.append(f'-DPANIC_TEXT={text:#x}UL')
     # Optional: the board's polled SBU uart writer (package/BootProcessProbe.c); kernels without it stay panel-only.
@@ -288,8 +288,9 @@ def load_segments(data):
         cmd, size = struct.unpack_from('<II', data, offset)
         if cmd == 0x19:
             _, vmaddr, vmsize, fileoff, filesize = struct.unpack_from('<16sQQQQ', data, offset + 8)
+            initprot = struct.unpack_from('<i', data, offset + 8 + 16 + 4 * 8 + 4)[0]
             if filesize:
-                SEGMENTS.append((vmaddr, vmsize, fileoff, filesize))
+                SEGMENTS.append((vmaddr, vmsize, fileoff, filesize, initprot))
         offset += size
 
 
@@ -350,7 +351,7 @@ def rebase(kernel, data):
 
 
 def file_offset(va):
-    for vmaddr, vmsize, fileoff, filesize in SEGMENTS:
+    for vmaddr, vmsize, fileoff, filesize, _ in SEGMENTS:
         if vmaddr <= va < vmaddr + min(vmsize, filesize):
             return fileoff + (va - vmaddr)
     raise SystemExit(f'{va:#x} is not in a file-backed segment of this kernel')
@@ -361,6 +362,39 @@ def branch(from_va, to_va):
     if (to_va - from_va) % 4 or not -(1 << 25) <= delta < (1 << 25):
         raise SystemExit('Branch out of range')
     return 0x14000000 | (delta & 0x3FFFFFF)
+
+
+def branch_fits(from_va, to_va):
+    delta = to_va - from_va
+    return delta % 4 == 0 and -(1 << 25) <= delta // 4 < (1 << 25)
+
+
+def exec_zero_runs(data, required):
+    """16-byte aligned starts of zero runs of at least `required` bytes inside the
+    file-backed part of executable segments, largest run first.
+
+    Panic screen relocation candidates for kernels whose probe padding is smaller
+    than the screen: the segments map 1:1 and stay RX, and nothing symbols or
+    bytes references a fully zero run, so code placed there runs in place."""
+    runs = []
+    for vmaddr, vmsize, fileoff, filesize, initprot in SEGMENTS:
+        if not initprot & 4:
+            continue
+        seg = data[fileoff:fileoff + min(vmsize, filesize)]
+        i = 0
+        while i < len(seg):
+            if seg[i]:
+                i += 1
+                continue
+            j = i
+            while j < len(seg) and not seg[j]:
+                j += 1
+            start = (i + 15) & ~15
+            if start + required <= j:
+                runs.append((vmaddr + start, j - start))
+            i = j
+    runs.sort(key=lambda run: (-run[1], run[0]))
+    return runs
 
 
 def assemble(source, va, symbols, workdir):
@@ -472,7 +506,7 @@ _start:
         # Right after the last probe cave in use, so the padding is shared as tightly as possible.
         PANIC_CAVE = max(CAVES[stage] for _, stage, _ in sites) + CAVE_SIZE
         cave_end = PANIC_CAVE_END
-        seg_end = next((base + min(vmsize, filesize) for base, vmsize, _, filesize in SEGMENTS
+        seg_end = next((base + min(vmsize, filesize) for base, vmsize, _, filesize, _ in SEGMENTS
                         if base <= PANIC_CAVE < base + min(vmsize, filesize)), PANIC_CAVE_END)
         next_sym = min((va for va in kernel_names.values() if va > PANIC_CAVE), default=seg_end)
         limit = min(seg_end, next_sym)
@@ -483,20 +517,57 @@ _start:
             cave_end = scan
         if word(PANIC_VA) in (0, 0xFFFFFFFF) or any(data[file_offset(PANIC_CAVE):file_offset(cave_end)]):
             raise SystemExit('panic() or the panic screen padding is not as expected')
+        common = kernel_names.get('_panic_trap_to_debugger')
+        if common is None or word(common) in (0, 0xFFFFFFFF):
+            raise SystemExit('Common panic funnel is missing; refuse a partially covered panic screen')
+
+        def build_screen(at, workdir):
+            code, load, entry = assemble_c(ROOT / 'scripts/xnu-panic-screen.c', at, workdir, kernel_names)
+            return code, load, entry, panic_common_entry(workdir, code, load)
+
+        def fits(at, run_len, code, load):
+            return at <= load and load + len(code) <= at + run_len
+
+        home = 'probe padding'
         with tempfile.TemporaryDirectory() as tmp:
-            code, load, entry = assemble_c(ROOT / 'scripts/xnu-panic-screen.c', PANIC_CAVE, Path(tmp), kernel_names)
-            common_entry = panic_common_entry(Path(tmp), code, load)
-        if load + len(code) > cave_end:
-            raise SystemExit(f'panic screen is {len(code):#x} bytes at {load:#x}, the padding ends at {cave_end:#x}')
+            code, load, entry, common_entry = build_screen(PANIC_CAVE, Path(tmp))
+            if load + len(code) > cave_end:
+                # The screen outgrew the probe padding (board observers add code, e.g. the
+                # uart mirror). Relocate to a zero run inside an executable segment: the
+                # code is linked per VA, so every candidate gets its own build, largest
+                # run first, and only one that stays zero, symbol-free and branch-reachable
+                # from both patched panic entries is written.
+                tried = []
+                found = None
+                for at, run_len in exec_zero_runs(data, len(code)):
+                    try:
+                        cand = build_screen(at, Path(tmp))
+                    except (SystemExit, subprocess.CalledProcessError) as error:
+                        tried.append(f'{at:#x}: {error}')
+                        continue
+                    cand_code, cand_load, cand_entry, cand_common_entry = cand
+                    if not fits(at, run_len, cand_code, cand_load):
+                        continue
+                    if any(data[file_offset(cand_load):file_offset(cand_load) + len(cand_code)]):
+                        continue
+                    if any(cand_load <= va < cand_load + len(cand_code) for va in kernel_names.values()):
+                        continue
+                    if not branch_fits(PANIC_VA, cand_entry) or not branch_fits(common, cand_common_entry):
+                        continue
+                    found = cand
+                    break
+                if found is None:
+                    raise SystemExit(f'panic screen is {len(code):#x} bytes at {load:#x}, the padding ends at '
+                                     f'{cave_end:#x}, and no executable-segment zero run fits '
+                                     f'({" | ".join(tried) if tried else "no candidate passed the checks"})')
+                code, load, entry, common_entry = found
+                home = f'relocated to {load:#x}'
         if any(data[file_offset(load):file_offset(load) + len(code)]):
             raise SystemExit(f'Padding at {load:#x} is not empty')
         data[file_offset(load):file_offset(load) + len(code)] = code
         struct.pack_into('<I', data, file_offset(PANIC_VA), branch(PANIC_VA, entry))
-        common = kernel_names.get('_panic_trap_to_debugger')
-        if common is None or word(common) in (0, 0xFFFFFFFF):
-            raise SystemExit('Common panic funnel is missing; refuse a partially covered panic screen')
         struct.pack_into('<I', data, file_offset(common), branch(common, common_entry))
-        description += f', panic screen ({len(code):#x} bytes at {entry:#x}; common funnel at {common:#x})'
+        description += f', panic screen ({len(code):#x} bytes at {entry:#x}; common funnel at {common:#x}; {home})'
     args.kernel.write_bytes(data)
     print(f'patched {args.kernel.name}: stage 1 blue bar, stage 2 magenta bar, {description}')
 
