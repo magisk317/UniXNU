@@ -2287,6 +2287,91 @@
       },
       "review_run": "fuxi-v57ap-usb-device",
       "evidence": "12 B (hint #34; str x1, [x0]; ret): 64-bit MMIO write directly following _ml_io_write32; native development build adds timing wrapper."
+    },
+    {
+      "original": "0xfffffe000b1bf7a8",
+      "original_size": 160,
+      "original_sha256": "f60399feae5ea52b8617ed7941f7c1785e8ac546ea91272acf372a6398549bea",
+      "native_symbol": "_csproc_get_teamid",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "wsl-24C101-prelink-alignment",
+      "reference_original": "0xfffffe0008161248",
+      "evidence": "The donor leaf, enclosed by LC_FUNCTION_STARTS, is byte-identical to the named function in our built kernel (sha256 pinned). Exactly one client fixup set in the 24C101 cache targets this address and the client kext identity matches the function's role; nm on the unstripped DEVELOPMENT image shows the name exactly once."
+    },
+    {
+      "original": "0xfffffe000b1c07f4",
+      "original_size": 16,
+      "original_sha256": "6f37a810e8613d372d9568353d5d8d99bca1b7ebd0c6fd64bf2a3a558ad5c9aa",
+      "native_symbol": "_launch_constraint_data_get_is_exec",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "wsl-24C101-prelink-alignment",
+      "reference_original": "0xfffffe0008161360",
+      "evidence": "One of three contiguous 16-byte leaf getters immediately after the reviewed _launch_constraint_data_get_launch_type (donor 0xfffffe000b1c07e8, size 12): each is [bti j; ldrb w8,[x0,#N]; and w0,w8,#1; ret] reading launch_constraint_data byte N and returning bit 0 as bool. The C101 AMFI __DATA_CONST slots reference exactly these three sibling targets. Our tree's darwin26-launch-constraint-kpi.patch (already registered on the ipados-27.0.1-24A446 and macos-27.3-26C5035r OS series) declares the private Darwin 26 struct as [launch_type, is_exec, caller_is_platform_binary, caller_is_xpc_launcher] at offsets 0,1,2,3, so byte 1 is is_exec, byte 2 caller_is_platform_binary, byte 3 caller_is_xpc_launcher; the C field order fixes the byte offsets mechanically. The named accessors return those fields and are exported in config/Private.exports by the same patch. This target reads byte 1 (word 0x39400408)."
+    },
+    {
+      "original": "0xfffffe000b1c0804",
+      "original_size": 16,
+      "original_sha256": "47f2973b79bcf02af9ef8e18df796c6415c9e062ad6fd45c283008ce6a2376ba",
+      "native_symbol": "_launch_constraint_data_get_caller_is_platform_binary",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "wsl-24C101-prelink-alignment",
+      "reference_original": "0xfffffe0008161350",
+      "evidence": "One of three contiguous 16-byte leaf getters immediately after the reviewed _launch_constraint_data_get_launch_type (donor 0xfffffe000b1c07e8, size 12): each is [bti j; ldrb w8,[x0,#N]; and w0,w8,#1; ret] reading launch_constraint_data byte N and returning bit 0 as bool. The C101 AMFI __DATA_CONST slots reference exactly these three sibling targets. Our tree's darwin26-launch-constraint-kpi.patch (already registered on the ipados-27.0.1-24A446 and macos-27.3-26C5035r OS series) declares the private Darwin 26 struct as [launch_type, is_exec, caller_is_platform_binary, caller_is_xpc_launcher] at offsets 0,1,2,3, so byte 1 is is_exec, byte 2 caller_is_platform_binary, byte 3 caller_is_xpc_launcher; the C field order fixes the byte offsets mechanically. The named accessors return those fields and are exported in config/Private.exports by the same patch. This target reads byte 2 (word 0x39400808)."
+    },
+    {
+      "original": "0xfffffe000b1c0814",
+      "original_size": 16,
+      "original_sha256": "52b0d0ef33f8094b29d4f8b6695d203ac0ab4d0b2c4c1949971dc23c189c472f",
+      "native_symbol": "_launch_constraint_data_get_caller_is_xpc_launcher",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "wsl-24C101-prelink-alignment",
+      "reference_original": "0xfffffe0008161358",
+      "evidence": "One of three contiguous 16-byte leaf getters immediately after the reviewed _launch_constraint_data_get_launch_type (donor 0xfffffe000b1c07e8, size 12): each is [bti j; ldrb w8,[x0,#N]; and w0,w8,#1; ret] reading launch_constraint_data byte N and returning bit 0 as bool. The C101 AMFI __DATA_CONST slots reference exactly these three sibling targets. Our tree's darwin26-launch-constraint-kpi.patch (already registered on the ipados-27.0.1-24A446 and macos-27.3-26C5035r OS series) declares the private Darwin 26 struct as [launch_type, is_exec, caller_is_platform_binary, caller_is_xpc_launcher] at offsets 0,1,2,3, so byte 1 is is_exec, byte 2 caller_is_platform_binary, byte 3 caller_is_xpc_launcher; the C field order fixes the byte offsets mechanically. The named accessors return those fields and are exported in config/Private.exports by the same patch. This target reads byte 3 (word 0x39400c08)."
+    },
+    {
+      "original": "0xfffffe000b25d4e0",
+      "original_size": 132,
+      "original_sha256": "d2fe1103fc31f753a8242d70c55b094c5e62ffee67071e62ec848a22087430e5",
+      "native_symbol": "_ubc_upl_commit_range",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "review_run": "wsl-24C101-prelink-alignment",
+      "reference_original": "0xfffffe0008481c78",
+      "evidence": "The donor leaf, enclosed by LC_FUNCTION_STARTS, is byte-identical to the named function in our built kernel (sha256 pinned). Exactly one client fixup set in the 24C101 cache targets this address and the client kext identity matches the function's role; nm on the unstripped DEVELOPMENT image shows the name exactly once."
+    },
+    {
+      "original": "0xfffffe000ae01618",
+      "original_size": 32,
+      "original_sha256": "92e1cc77de44cad655edafa57372f869506bbad79e9dcd1a1ae50c28efc1f2e2",
+      "native_symbol": "_mach_vm_region",
+      "clients": {
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOSurface": 1
+      },
+      "review_run": "wsl-24C101-prelink-alignment",
+      "reference_original": "0xfffffe0008347b70",
+      "evidence": "The donor leaf, enclosed by LC_FUNCTION_STARTS, is byte-identical to the named function in our built kernel (sha256 pinned). Exactly one client fixup set in the 24C101 cache targets this address and the client kext identity matches the function's role; nm on the unstripped DEVELOPMENT image shows the name exactly once."
+    },
+    {
+      "original": "0xfffffe000b3cd4d4",
+      "original_size": 276,
+      "original_sha256": "6f30991c3fc939f1479428eeaab2d6ee2d4a2dffc4324a1f2b83bafb0b3ad29f",
+      "native_symbol": "__ZN9IOService20SetProperties_InvokeE5IORPCP15OSMetaClassBasePFiS2_P12OSDictionaryE",
+      "clients": {
+        "com.apple.iokit.IOHIDFamily": 1
+      },
+      "review_run": "wsl-24C101-prelink-alignment",
+      "reference_original": "0xfffffe000836c720",
+      "evidence": "The donor leaf, enclosed by LC_FUNCTION_STARTS, is byte-identical to the named function in our built kernel (sha256 pinned). Exactly one client fixup set in the 24C101 cache targets this address and the client kext identity matches the function's role; nm on the unstripped DEVELOPMENT image shows the name exactly once."
     }
   ],
   "data": [
@@ -3321,6 +3406,60 @@
       "review_run": "wsl-24A446-hid-assert",
       "reference_original": "0xfffffe000b8b3ce8",
       "evidence": "IOHIDDevice::mapElementsToInterfaces loads this 32-bit global through its GOT. A nonzero flag and null container take the branch to a trap with a __DATA_CONST,__assert record naming IOHIDDevice.cpp and the expression container. This matches assert(container) and the XNU KEXT mach_assert_enabled() definition. The object is debugger_current_op + 0x34 in the donor and the named RELEASE build. DEVELOPMENT has a unique named definition in its own layout."
+    },
+    {
+      "original": "0xfffffe000b8bddd0",
+      "native_symbol": "_gIOPlatformSleepActionKey",
+      "reference_original": "0xfffffe0007faa968",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.ApplePMGR": 1
+      },
+      "evidence": "The reviewed 24C101 action-key block at 0xfffffe000b8bddd0..ddf0 matches the era 24A446 build map (kernel.map.json /data): the same five keys contiguous in the order Sleep, Quiesce, Active, HaltRestart, Panic with Wake separate at +0x78, referenced by the same client mix. nm on the unstripped DEVELOPMENT image shows each key name exactly once. All reported client references agree at matching section offsets and fixup metadata."
+    },
+    {
+      "original": "0xfffffe000b8bddd8",
+      "native_symbol": "_gIOPlatformQuiesceActionKey",
+      "reference_original": "0xfffffe0007faa960",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.ApplePMGR": 1
+      },
+      "evidence": "The reviewed 24C101 action-key block at 0xfffffe000b8bddd0..ddf0 matches the era 24A446 build map (kernel.map.json /data): the same five keys contiguous in the order Sleep, Quiesce, Active, HaltRestart, Panic with Wake separate at +0x78, referenced by the same client mix. nm on the unstripped DEVELOPMENT image shows each key name exactly once. All reported client references agree at matching section offsets and fixup metadata."
+    },
+    {
+      "original": "0xfffffe000b8bdde0",
+      "native_symbol": "_gIOPlatformActiveActionKey",
+      "reference_original": "0xfffffe0007faa958",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.driver.IODARTFamily": 1
+      },
+      "evidence": "The reviewed 24C101 action-key block at 0xfffffe000b8bddd0..ddf0 matches the era 24A446 build map (kernel.map.json /data): the same five keys contiguous in the order Sleep, Quiesce, Active, HaltRestart, Panic with Wake separate at +0x78, referenced by the same client mix. nm on the unstripped DEVELOPMENT image shows each key name exactly once. All reported client references agree at matching section offsets and fixup metadata."
+    },
+    {
+      "original": "0xfffffe000b8bdde8",
+      "native_symbol": "_gIOPlatformHaltRestartActionKey",
+      "reference_original": "0xfffffe0008025b90",
+      "clients": {
+        "com.apple.driver.ApplePMGR": 1
+      },
+      "evidence": "The reviewed 24C101 action-key block at 0xfffffe000b8bddd0..ddf0 matches the era 24A446 build map (kernel.map.json /data): the same five keys contiguous in the order Sleep, Quiesce, Active, HaltRestart, Panic with Wake separate at +0x78, referenced by the same client mix. nm on the unstripped DEVELOPMENT image shows each key name exactly once. All reported client references agree at matching section offsets and fixup metadata."
+    },
+    {
+      "original": "0xfffffe000b8bddf0",
+      "native_symbol": "_gIOPlatformPanicActionKey",
+      "reference_original": "0xfffffe0007f8dac0",
+      "clients": {
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.iokit.IOUSBDeviceFamily": 1
+      },
+      "evidence": "The reviewed 24C101 action-key block at 0xfffffe000b8bddd0..ddf0 matches the era 24A446 build map (kernel.map.json /data): the same five keys contiguous in the order Sleep, Quiesce, Active, HaltRestart, Panic with Wake separate at +0x78, referenced by the same client mix. nm on the unstripped DEVELOPMENT image shows each key name exactly once. All reported client references agree at matching section offsets and fixup metadata."
     }
   ],
   "sites": [
