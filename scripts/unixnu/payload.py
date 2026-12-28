@@ -269,6 +269,42 @@ def build(ctx, kernel=None):
     payloads = stage / 'EFI/UniXNU/Payloads'
     payloads.mkdir(parents=True)
     shutil.copyfile(kernel, payloads / 'kernel.macho')
+    # fuxi(a54): word fixups into the staged kernel, listed in board.toml [payload]
+    # kernel_word_fixups. C101 binaries added escalation gates that turn chronic geometry
+    # rejects into fatal panics (a53 ride: "IOMFB: swap rejected
+    # @IOMobileFramebufferLegacy.cpp:2792" at t=90s; era/A446 binaries returned the reject
+    # softly and the desktop stayed reachable). Each entry is "<context-hex>:<new-word-hex>"
+    # where both hexes are FILE (little-endian) byte sequences - NOP (encoding 0xd503201f)
+    # is spelled 1f2003d5;
+    # the context's FINAL word is the expected old instruction. The pattern must occur
+    # exactly once in the staged kernel or the build stops for a re-anchor. Applied before
+    # the entry-probe patch and the source-corecrypto seal, so both see the patched bytes.
+    # (attempt-2: every local kwf_-prefixed - attempt-1's bare `data` shadowed the
+    # outer data-ramdisk Path read below at the scratch-data.img copy and killed the
+    # payload build with a TypeError.)
+    kwf_path = payloads / "kernel.macho"
+    for kwf_entry in spec.get("kernel_word_fixups", []):
+        kwf_ctx_hex, sep, kwf_new_hex = kwf_entry.partition(":")
+        kwf_context = bytes.fromhex(kwf_ctx_hex)
+        kwf_word = bytes.fromhex(kwf_new_hex)  # FILE (little-endian) bytes of the new instruction
+        if not sep or len(kwf_word) != 4 or len(kwf_context) < 8 or len(kwf_context) % 4 or kwf_context[-4:] == kwf_word:
+            raise Error(f"malformed kernel_word_fixups entry: {kwf_entry}")
+        kwf_bytes = bytearray(kwf_path.read_bytes())
+        kwf_hits, kwf_start = [], 0
+        while True:
+            hit = kwf_bytes.find(kwf_context, kwf_start)
+            if hit < 0:
+                break
+            kwf_hits.append(hit)
+            kwf_start = hit + 1
+        if len(kwf_hits) != 1:
+            raise Error(f"kernel_word_fixups {kwf_ctx_hex[:24]}... matched {len(kwf_hits)} times "
+                        "in the staged kernel, not exactly 1: the gate moved and needs re-anchoring")
+        kwf_site = kwf_hits[0] + len(kwf_context) - 4
+        kwf_bytes[kwf_site:kwf_site + 4] = kwf_word
+        kwf_path.write_bytes(bytes(kwf_bytes))
+        print(f"KERNEL-WORD-FIXUP file {kwf_site:#x}: "
+              f"{kwf_context[-4:].hex()} -> {kwf_word.hex()}")
     # The entry probe (stage bars, optional reset) is wanted with either setting; the panic screen is only one part of it.
     if spec.get('panic_screen') or spec.get('entry_probe_reset_delay'):
         probe = (['--reset-delay', str(int(spec['entry_probe_reset_delay']))]
