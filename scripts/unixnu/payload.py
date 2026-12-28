@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import tempfile
 from pathlib import Path
 
@@ -114,6 +115,75 @@ def write_volume(stage, image, label, size_mib):
         except Error as error:
             raise Error(f'cannot populate the {size_mib} MiB payload FAT volume; previous image retained: {error}') from error
         candidate.replace(image)
+
+
+def panic_funnel_report(kernel_path, required):
+    """Decode, from the staged kernel's bytes, what a panic() actually does.
+
+    With the panic screen on, both panic entry points must begin with a branch
+    into the drawn-screen cave; anything else means panics take the untouched
+    funnel, whose output no build-time log would ever notice is missing.
+    Returns the per-entry branch targets, or None when the screen is off.
+    """
+    if not required:
+        return None
+    data = kernel_path.read_bytes()
+    segments = []
+    offset = 32
+    for _ in range(int.from_bytes(data[16:20], 'little')):
+        cmd, cmdsize = struct.unpack_from('<II', data, offset)
+        if cmd == 0x19:   # LC_SEGMENT_64
+            vmaddr, vmsize, fileoff, filesize = struct.unpack_from('<QQQQ', data, offset + 24)
+            if filesize:
+                segments.append((vmaddr, min(vmsize, filesize), fileoff))
+        offset += cmdsize
+
+    def file_offset(va):
+        for vmaddr, span, fileoff in segments:
+            if vmaddr <= va < vmaddr + span:
+                return fileoff + (va - vmaddr)
+        raise Error(f'{va:#x} is not file-backed in the payload kernel')
+
+    report = {}
+    for line in run([tool('llvm-nm'), str(kernel_path)], capture=True).splitlines():
+        parts = line.split()
+        if len(parts) != 3 or parts[2] not in ('_panic', '_panic_trap_to_debugger'):
+            continue
+        va = int(parts[0], 16)
+        word = struct.unpack_from('<I', data, file_offset(va))[0]
+        if word >> 26 != 0b000101:   # unconditional b
+            raise Error(f'the board asks for the panic screen but {parts[2]} at {va:#x} starts with {word:#010x}, not a branch: '
+                        'panics would run the unpatched funnel and never reach the screen')
+        delta = word & 0x3FFFFFF
+        delta -= 1 << 26 if delta & (1 << 25) else 0
+        report[parts[2]] = {'entry': hex(va), 'redirect': hex(va + delta * 4)}
+    if set(report) != {'_panic', '_panic_trap_to_debugger'}:
+        raise Error('panic funnel symbols missing from the payload kernel: ' + ', '.join(sorted(report)) + ' (need _panic and _panic_trap_to_debugger)')
+    return report
+
+
+def verify_shipped_kernel(image, staged, panic_screen):
+    """The gate that reads back what the loader will load.
+
+    The payload kernel is a patched COPY; the prelink-stage file never rides, so
+    only bytes extracted from the published FAT volume can prove what the device
+    will run: it must equal the staged patched kernel, and with the panic screen
+    on, its panic entry points must carry the cave redirects. Until 2026-12-28
+    nothing read the volume back, and every 24C101 build shipped a panic funnel
+    that had never been checked against any log."""
+    want = staged.read_bytes()
+    env = dict(os.environ, MTOOLS_SKIP_CHECK='1', TZ='UTC')
+    with tempfile.TemporaryDirectory(prefix='.verify-', dir=image.parent) as scratch:
+        got = Path(scratch) / 'kernel.macho'
+        run(['mcopy', '-Q', '-D', 'o', '-i', str(image), '::EFI/UniXNU/Payloads/kernel.macho', str(got)], env=env, capture=True)
+        shipped = got.read_bytes()
+    if hashlib.sha256(shipped).digest() != hashlib.sha256(want).digest():
+        raise Error(f'the kernel inside {image.name} is not the staged patched kernel '
+                    f'({len(shipped)} vs {len(want)} bytes); the loader would run other bytes')
+    report = panic_funnel_report(staged, panic_screen)
+    log(f'payload: shipped kernel verified byte-for-byte inside the volume'
+        + (f'; panic funnel redirects {report["_panic"]["redirect"]} and {report["_panic_trap_to_debugger"]["redirect"]}' if report else ''))
+    return report
 
 
 def skip_setup_seed(ctx, base, tool_path, tool_args=()):
@@ -306,10 +376,12 @@ def build(ctx, kernel=None):
     if content > size * 1024 * 1024:
         raise Error(f'the payload files take {content >> 20} MiB; raise size_mib (now {size}) in board.toml [payload]')
     write_volume(stage, image, spec.get('volume', 'UNIXNU')[:11], size)
+    panic_redirects = verify_shipped_kernel(image, payloads / 'kernel.macho', bool(spec.get('panic_screen')))
     data_report = {'kernel_sha256': sha256_file(kernel), 'payload_kernel_sha256': sha256_file(payloads / 'kernel.macho'),
                    'adt_sha256': sha256_file(payloads / 'kernel.macho.adt'), 'kernel_args': line,
                    'trust_cache_sha256': sha256_file(trust) if trust else None, 'gpu_addon_sha256': sha256_file(addon) if addon else None,
                    'data_ramdisk_sha256': sha256_file(data) if data else None, 'skip_setup': bool(getattr(args, 'skip_setup', False)), 'panic_screen': bool(spec.get('panic_screen')),
+                   'panic_redirects': panic_redirects,
                    'payload_sha256': sha256_file(image), 'payload_bytes': image.stat().st_size, 'hardware_tested': False}
     report.write_text(json.dumps(data_report, indent=2) + '\n')
     shutil.rmtree(stage)

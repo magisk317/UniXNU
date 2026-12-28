@@ -155,7 +155,7 @@ def main():
     require_link_phase(output / f'{mode}-obj/RELEASE_ARM64_BCM2837', options.lto,
                        result.returncode, build_log, output / f'{mode}-build.log')
     stub_names = sorted(set(re.findall(
-        r'^\s+"(_(?:native_[a-z0-9_]+|sheng_[a-z0-9_]+|boot_log_[a-z0-9_]+|boot_progress_[a-z0-9_]+|boot_cache_input_capture|cs_native4k_[a-z0-9_]+|arm64_platform_idle_[a-z0-9_]+))"',
+        r'^\s+"(_(?:native_[a-z0-9_]+|sheng_[a-z0-9_]+|boot_log_[a-z0-9_]+|boot_progress_[a-z0-9_]+|boot_cache_input_capture|cs_native4k_[a-z0-9_]+|arm64_platform_idle_[a-z0-9_]+|gFuxiPanicEnter|gFuxiFireEnter))"',
         build_log, re.M)))
     if stub_names:
         (output / 'native-stubs.c').write_text(''.join(f'long {name[1:]};\n' for name in stub_names))   # the linker names carry the leading underscore

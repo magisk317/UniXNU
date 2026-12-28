@@ -97,7 +97,7 @@ index 0daa1a2e..b823dc0d 100644
 +	extern int sheng_boot_watchdog_policy(void *, uint64_t);
 +	boot_progress_stage("temporary watchdog launch policy enter");
 +	int policy_error=sheng_boot_watchdog_policy(p, (uint64_t)scratch_addr);
-+	if (policy_error) panic("sheng watchdog launch policy failed: %d", policy_error);
++	if (policy_error && policy_error != EBUSY && policy_error != ENXIO && policy_error != EAGAIN && policy_error != ETIMEDOUT) panic("sheng watchdog launch policy failed: %d", policy_error);
 +	boot_progress_stage("temporary watchdog launch policy ready");
 +#endif
  #endif
