@@ -209,6 +209,7 @@ typedef enum {
 typedef struct {
   CHAR8            *Id;
   CHAR16           *Title;
+  CHAR16           *Tag;         ///< NULL, or the short badge text shown instead of the type label.
   UNIXNU_ENTRY_TYPE    Type;
   UNIXNU_ACTION        Action;
   EFI_HANDLE       Volume;      ///< Volume for Path/Dtb/Initrd.
@@ -266,6 +267,8 @@ typedef struct {
   UINTN          DefaultIndex;
   UINTN          RotateSeconds;    ///< Idle highlight rotation step, 0 = off.
   UINTN          FallbackTimeout;  ///< Used when Timeout < 0 and no input exists.
+  BOOLEAN        HasTimeoutAction; ///< Countdown expiry boots TimeoutActionIndex, not DefaultIndex.
+  UINTN          TimeoutActionIndex; ///< Resolved [boot] timeout_action entry id.
   BOOLEAN        ConnectAll;       ///< ConnectController all handles after drivers.
   //
   // [ui]

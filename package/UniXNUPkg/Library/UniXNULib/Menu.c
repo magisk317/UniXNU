@@ -73,7 +73,7 @@ DrawCountdown (
       Line,
       sizeof (Line),
       L"Booting %s in %u s",
-      Config->Entries[Config->DefaultIndex].Title,
+      Config->Entries[Config->HasTimeoutAction ? Config->TimeoutActionIndex : Config->DefaultIndex].Title,
       (UINT32)((RemainingMs + 999) / 1000)
       );
   } else {
@@ -107,8 +107,12 @@ UniXNUMenuRun (
   INTN           LastShownSecond;
   UINTN          Count;
 
+  //
+  // The highlight and the countdown name what the timer will actually boot:
+  // the timeout action when configured, the default entry otherwise.
+  //
   Count    = Config->EntryCount;
-  Selected = Config->DefaultIndex;
+  Selected = Config->HasTimeoutAction ? Config->TimeoutActionIndex : Config->DefaultIndex;
   HasInput = (CountInputDevices () > 0);
 
   if (!Countdown) {
@@ -150,13 +154,17 @@ UniXNUMenuRun (
     );
 
   if (RemainingMs == 0) {
-    UniXNULog ("menu: timeout 0, booting default");
-    return Config->DefaultIndex;
+    Selected = Config->HasTimeoutAction ? Config->TimeoutActionIndex : Config->DefaultIndex;
+    UniXNULog ("menu: timeout 0, booting %u", (UINT32)Selected);
+    return Selected;
   }
 
   Status = gBS->CreateEvent (EVT_TIMER, TPL_CALLBACK, NULL, NULL, &Timer);
   if (EFI_ERROR (Status)) {
-    return Config->DefaultIndex;
+    //
+    // No timer: an unattended device must still reach the safe posture.
+    //
+    return Config->HasTimeoutAction ? Config->TimeoutActionIndex : Config->DefaultIndex;
   }
 
   gBS->SetTimer (Timer, TimerPeriodic, EFI_TIMER_PERIOD_MILLISECONDS (TICK_MS));
@@ -188,8 +196,8 @@ UniXNUMenuRun (
       if (RemainingMs > 0) {
         RemainingMs -= TICK_MS;
         if (RemainingMs <= 0) {
-          UniXNULog ("menu: timeout, booting default %u", (UINT32)Config->DefaultIndex);
-          Selected = Config->DefaultIndex;
+          Selected = Config->HasTimeoutAction ? Config->TimeoutActionIndex : Config->DefaultIndex;
+          UniXNULog ("menu: timeout, booting %u", (UINT32)Selected);
           break;
         }
       }
@@ -359,6 +367,11 @@ UniXNUMenuRunTools (
   Tools.EntryCount   = PluginCount + 1;
   Tools.DefaultIndex = 0;
   Tools.Timeout      = -1;
+  //
+  // The timeout action indexes boot entries, which the tools menu does not
+  // own: a countdown there must never jump to one.
+  //
+  Tools.HasTimeoutAction = FALSE;
   Tools.Error[0]     = '\0';
   Tools.Notice[0]    = '\0';
 

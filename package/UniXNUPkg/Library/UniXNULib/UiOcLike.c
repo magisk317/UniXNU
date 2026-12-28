@@ -1010,6 +1010,10 @@ TypeTag (
   IN CONST UNIXNU_ENTRY  *Entry
   )
 {
+  if (Entry->Tag != NULL) {
+    return Entry->Tag;
+  }
+
   switch (Entry->Type) {
     case UniXNUEntryEfi:    return L"EFI";
     case UniXNUEntryXnu:    return L"XNU";

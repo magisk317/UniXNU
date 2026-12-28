@@ -226,6 +226,10 @@ def build(ctx, kernel=None):
         shutil.copyfile(policies, payloads / 'kernel.macho.vroot')
     if data:
         shutil.copyfile(data, payloads / 'scratch-data.img')
+    for extra in spec.get('extra_files', []):
+        destination = payloads / extra['dst']
+        log(f"payload: extra file {extra['dst']}")
+        shutil.copyfile((ctx.device / extra['src']).resolve(), destination)
     if ctx.schema_version == 2:
         from .devicetree import compile_hardware, generate
         dtb = compile_hardware(ctx)
@@ -262,8 +266,11 @@ def build(ctx, kernel=None):
     ui_block = f'[ui]\ntheme = "{theme}"\n' if theme != 'default' else ''
     initrd = 'initrd = "Payloads/scratch-data.img"\n' if data else ''
     loader = '' if spec.get('loader', 'firmware') == 'firmware' else '[[driver]]\npath = "Payloads/DarwinBoot.efi"\n'
-    config = (f'version = 1\n[boot]\ntimeout = {spec.get("timeout", 3)}\ndefault = "xnu"\n{ui_block}[kits]\nautoload = false\n{loader}'
-              f'[[entry]]\nid = "xnu"\ntitle = "{spec.get("title", "UniXNU")}"\ntype = "xnu"\npath = "Payloads/kernel.macho"\n{initrd}'
+    tag = f'tag = {json.dumps(spec.get("tag", "iOS"))}\n' if spec.get('tag') else ''
+    action = spec.get('timeout_action')
+    action_line = f'timeout_action = {json.dumps(str(action))}\n' if action else ''
+    config = (f'version = 1\n[boot]\ntimeout = {spec.get("timeout", 3)}\ndefault = "xnu"\n{action_line}{ui_block}[kits]\nautoload = false\n{loader}'
+              f'[[entry]]\nid = "xnu"\ntitle = "{spec.get("title", "UniXNU")}"\ntype = "xnu"\npath = "Payloads/kernel.macho"\n{tag}{initrd}'
               f'args = "{line}"\n')
     install = spec.get('install')
     if install:
@@ -280,6 +287,15 @@ def build(ctx, kernel=None):
     # A loaded configuration replaces the built-in menu (UniXNULib Config.c) and with it that menu's Restart and Power off.
     config += ('[[entry]]\nid = "reset"\ntitle = "Restart"\ntype = "action"\naction = "reset"\n'
                '[[entry]]\nid = "shutdown"\ntitle = "Power off"\ntype = "action"\naction = "shutdown"\n')
+    for extra in spec.get('extra_entries', []):
+        config += (f'[[entry]]\nid = {json.dumps(extra["id"])}\n'
+                   f'type = {json.dumps(extra["type"])}\npath = {json.dumps(extra["path"])}\n')
+        for key in ('title', 'tag', 'confirm'):
+            if extra.get(key):
+                config += f'{key} = {json.dumps(extra[key])}\n'
+        if isinstance(extra.get('args'), str):
+            config += f'args = {json.dumps(extra["args"])}\n'
+
     if spec.get('tools'):
         config += ('[[entry]]\nid = "tools"\ntitle = "Tools"\ntype = "action"\naction = "tools"\n')
     (stage / 'EFI/UniXNU/unixnu.toml').write_text(config)

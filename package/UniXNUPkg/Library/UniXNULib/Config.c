@@ -1164,6 +1164,7 @@ AddEntry (
 
   Entry->Path   = MakePath (UNIXNU_CONFIG_DIR, Path);
   Entry->Args   = UniXNUAsciiToUnicode (TomlGetString (Table, "args", NULL));
+  Entry->Tag    = UniXNUAsciiToUnicode (TomlGetString (Table, "tag", NULL));
   Entry->Confirm = UniXNUAsciiToUnicode (TomlGetString (Table, "confirm", NULL));
   {
     TOML_NODE  *Titles = TomlGet (Table, "confirm_titles");
@@ -1379,6 +1380,7 @@ ApplyRoot (
   CONST CHAR8  *Console;
   CONST CHAR8  *Layout;
   CONST CHAR8  *Theme;
+  CONST CHAR8  *Action;
   UINTN        Index;
 
   if (TomlGetInteger (Root, "version", 0) != UNIXNU_SCHEMA_VERSION) {
@@ -1387,6 +1389,8 @@ ApplyRoot (
 
   Boot                    = TomlGet (Root, "boot");
   Config->Timeout         = (INTN)TomlGetInteger (Boot, "timeout", 5);
+  Config->HasTimeoutAction   = FALSE;
+  Config->TimeoutActionIndex = 0;
   Config->RotateSeconds   = (UINTN)MAX (0, TomlGetInteger (Boot, "rotate", 0));
   Config->FallbackTimeout = (UINTN)MAX (1, TomlGetInteger (Boot, "fallback_timeout", 10));
   Config->ConnectAll      = TomlGetBoolean (Boot, "connect_all", TRUE);
@@ -1501,6 +1505,26 @@ ApplyRoot (
     }
   } else if ((Default != NULL) && (Default->Type == TomlInteger) && ((UINTN)Default->Integer < Config->EntryCount)) {
     Config->DefaultIndex = (UINTN)Default->Integer;
+  }
+
+  //
+  // [boot] timeout_action: an entry id that the countdown boots when it
+  // expires unattended, so a forgotten device lands in a recoverable posture
+  // (for example a fastboot entry) instead of silently booting the default.
+  //
+  Action = TomlGetString (Boot, "timeout_action", NULL);
+  if (Action != NULL) {
+    for (Index = 0; Index < Config->EntryCount; Index++) {
+      if ((Config->Entries[Index].Id != NULL) && (AsciiStrCmp (Config->Entries[Index].Id, Action) == 0)) {
+        Config->HasTimeoutAction   = TRUE;
+        Config->TimeoutActionIndex = Index;
+        break;
+      }
+    }
+
+    if (!Config->HasTimeoutAction) {
+      ConfigError (Config, "timeout_action entry '%a' not found", Action);
+    }
   }
 }
 
