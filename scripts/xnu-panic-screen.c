@@ -12,6 +12,14 @@
  * 0-flag, width, precision and l/ll/z). Kernel strings are checked with an
  * active hardware translation query before reading each byte;
  * unmapped/device/user pointers print as pointers. VINFO names that mapping prefix.
+ *
+ * Each rendered line is also mirrored to the board's polled SBU uart writer
+ * (the kernel's _fuxi_sbu_log, resolved by the patcher), so the panic text
+ * survives on uart as well as on the panel; kernels without that symbol keep
+ * drawing on the panel only. A call before the first heartbeat can reach the
+ * writer's lazy init (an ml_io_map) with IRQs masked: acceptable here, the
+ * system is already in its panic terminal state and the writer only ever
+ * polls registers.
  */
 typedef unsigned long u64;
 typedef unsigned int u32;
@@ -33,6 +41,8 @@ struct ctx {
   u32 rb, w, h, x, y;
   u8  *log;   /* kernel buffer that also receives the formatted message (PANIC_TEXT), 0 = none */
   u32 logn;
+  u8  line[200];  /* uart mirror: the rendered line accumulated since its last '\n' */
+  u32 linen;
 };
 
 #ifndef PANIC_TEXT
@@ -40,10 +50,47 @@ struct ctx {
 #endif
 #define PANIC_TEXT_BYTES 2048   /* boot_progress_panic_text: a data abort's message with every register, then the frames */
 
+/* The board's polled SBU uart writer (_fuxi_sbu_log), resolved from the kernel's
+ * symbols by the patcher; 0 on kernels without it, which stay panel-only. */
+#ifndef SBU_LOG
+#define SBU_LOG 0UL
+#endif
+
 __attribute__((noreturn)) static void park (void)
 {
   for (;;) {
     __asm__ volatile ("wfe");
+  }
+}
+
+static void sbu_line (const char *s)
+{
+  if (SBU_LOG) {
+    ((void (*)(const char *))SBU_LOG)(s);
+  }
+}
+
+static void sbu_hex (u64 v)
+{
+  u8 d[17];
+  u32 i;
+  for (i = 0; i < 16; i++) {
+    u32 x = (u32)((v >> (60 - i * 4)) & 0xf);
+    d[i] = (u8)(x < 10 ? '0' + x : 'a' + x - 10);
+  }
+  d[16] = 0;
+  sbu_line ((const char *)d);
+}
+
+/* Send the accumulated line to the uart writer, newline-terminated (the
+ * writer emits raw bytes and appends nothing). */
+static void flush (struct ctx *g)
+{
+  if (SBU_LOG && g->linen) {
+    g->line[g->linen] = '\n';
+    g->line[g->linen + 1] = 0;
+    ((void (*)(const char *))SBU_LOG)((const char *)g->line);
+    g->linen = 0;
   }
 }
 
@@ -57,7 +104,15 @@ static void put (struct ctx *g, u8 c)
     g->log[g->logn] = 0;
   }
 
+  if (SBU_LOG && c >= 32 && c <= 126) {
+    if (g->linen >= (u32)sizeof (g->line) - 2) {
+      flush (g);
+    }
+    g->line[g->linen++] = c;
+  }
+
   if (c == '\n') {
+    flush (g);
     g->x = 0;
     g->y += line;
     return;
@@ -218,11 +273,16 @@ __attribute__((noreturn, used, section(".text.b_main"))) void panic_screen_main 
   u32 row, col;
 
   __asm__ volatile ("msr daifset, #15");
+  /* Announce on uart before any framebuffer write: if the panel path faults,
+   * the reader already has the entry and the format-string pointer. */
+  sbu_line ("fuxi-panic-screen enter fmt=");
+  sbu_hex ((u64)fmt);
   g.base = (u8 *)v->v_baseaddr;
   g.rb   = v->v_rowbytes;
   g.w    = v->v_width;
   g.h    = v->v_height;
   if (g.base == 0 || v->v_depth != 32 || fmt == 0) {
+    sbu_line ("fuxi-panic-screen park: no 32bpp framebuffer or no format");
     park ();
   }
 
@@ -230,12 +290,14 @@ __attribute__((noreturn, used, section(".text.b_main"))) void panic_screen_main 
    * the screen; a later panic (another thread or exception) must not overwrite it. */
   volatile u32 *mark = (volatile u32 *)(g.base + (u64)(g.h - 1) * g.rb);
   if (mark[0] == 0xC0FFEE11u && mark[1] == 0x5CEEDA7Au) {
+    sbu_line ("fuxi-panic-screen park: second panic, first drawing kept");
     park ();
   }
   g.x = 0;
   g.y = g.h / 8;
   g.log = 0;
   g.logn = 0;
+  g.linen = 0;
   for (row = g.y; row < g.h; row++) {
     for (col = 0; col < g.w; col++) {
       *(volatile u32 *)(g.base + (u64)row * g.rb + (u64)col * 4) = 0;
@@ -248,6 +310,7 @@ __attribute__((noreturn, used, section(".text.b_main"))) void panic_screen_main 
     g.log = (u8 *)PANIC_TEXT;
   }
   format (&g, fmt, args);
+  flush (&g);
   /* The return addresses up the frame pointer chain: the exception entry links the panic's frames to the code that faulted, so this
    * names the callers the message leaves out. Stops at a pointer outside the kernel's range, a misaligned one or one that does not
    * move up the stack. */
@@ -275,6 +338,7 @@ __attribute__((noreturn, used, section(".text.b_main"))) void panic_screen_main 
   mark[0] = 0xC0FFEE11u;
   mark[1] = 0x5CEEDA7Au;
   __asm__ volatile ("dsb sy");
+  flush (&g);
   park ();
 }
 

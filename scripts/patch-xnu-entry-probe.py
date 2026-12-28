@@ -218,6 +218,12 @@ def assemble_c(source, va, workdir, symbols):
         if not any(base <= text and text + 256 <= base + size for base, size, _, _ in SEGMENTS):
             raise SystemExit('Invalid _boot_progress_panic_text')
         definitions.append(f'-DPANIC_TEXT={text:#x}UL')
+    # Optional: the board's polled SBU uart writer (package/BootProcessProbe.c); kernels without it stay panel-only.
+    sbu = symbols.get('_fuxi_sbu_log')
+    if sbu is not None:
+        if sbu % 4:
+            raise SystemExit('Invalid _fuxi_sbu_log')
+        definitions.append(f'-DSBU_LOG={sbu:#x}UL')
     subprocess.run([clang, '--target=aarch64-none-elf', '-ffreestanding', '-fno-builtin', '-fno-stack-protector',
                     '-mgeneral-regs-only', '-fno-pic', '-mcmodel=tiny', '-Oz', f'-DVINFO={VINFO_VA:#x}UL',
                     *definitions, f'-I{font_dir}', '-c', source, '-o', obj], check=True)
