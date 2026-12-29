@@ -93,7 +93,7 @@ PHY、复位、时钟和电源序列。
 - 修改链路前用 DME_GET 读取链路状态（`PA_TxGear`、`PA_RxGear`、`PA_HSSeries`、
   `PA_PWRMode`）。参考固件留下的是双通道 HS-G5 Rate A FAST 模式。
 
-[参考存储记录](/zh/devices/sheng#storage)提供板级参数、实现引用和当前范围。
+[参考存储记录](https://unixnu.com/zh/devices/sheng#storage)提供板级参数、实现引用和当前范围。
 
 ## 配置
 

@@ -3,9 +3,7 @@
 /Build/
 /Conf/
 /out/
-/.cache/
 /refer/
-/.local*/
 /Mu_Basecore/
 
 # Documentation site
@@ -20,33 +18,23 @@
 *.swp
 *.swo
 *~
-.DS_Store
-.vscode/
-.idea/
 __pycache__/
-*.pyc
 *.dSYM/
 
-# Inputs, images and products that never belong in Git
-*.ipsw
-*.dmg
-*.im4p
-*.img
-*.dbr
-*.macho
-*.o
-*.a
-*.dylib
-*.efi
-*.dtb
-*.bc
-*.spv
-*.metallib
-*.bin
-*.mbn
-*.fw
+# Private keys: content-shaped guard, no directory rule covers these
 *.pem
 *.key
-.env
+
+# Local configuration
 local.toml
 unixnu.local.toml
+
+# Dot entries: ignored by default, whitelist what the repository tracks.
+# Keeps local session dirs (.build-logs and friends) out of accidental adds.
+.*
+!.gitignore
+!.gitattributes
+!.gitmodules
+!.github/
+!.vitepress/
+!.gitkeep

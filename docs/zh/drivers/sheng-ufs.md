@@ -10,7 +10,7 @@ ShengUfs 提供 SM8550 UFS 存储路径，管理主机控制器、SMMU 映射、
 | 仓库 | [UniXNU/ShengUfs](https://github.com/UniXNU/ShengUfs) |
 | 硬件 | SM8550 UFS 主机、PHY、时钟和 SMMU 资源 |
 | 板级依赖 | 板级电源策略和存储布局 |
-| 已验证设备 | [参考原生 UFS 根卷](/zh/devices/sheng#storage) |
+| 已验证设备 | [参考原生 UFS 根卷](https://unixnu.com/zh/devices/sheng#storage) |
 | 运行时类 | `NativeUfs` |
 
 组件目录提供内核 archive 构建命令。设备配置启用 `CONFIG_XNU_NATIVE_UFS` 并提供板级输入。
@@ -25,7 +25,7 @@ ShengUfs 提供 SM8550 UFS 存储路径，管理主机控制器、SMMU 映射、
 ## 移植与记录
 
 ShengUfs 由设备仓库作为子模块提供。阅读 [UFS 移植指南](/zh/porting/ufs)，
-按[设备存储记录](/zh/devices/sheng#storage)维护控制器、时钟、PHY、SMMU、DMA、
+按[设备存储记录](https://unixnu.com/zh/devices/sheng#storage)维护控制器、时钟、PHY、SMMU、DMA、
 分区和完成条件。
 
 arm64e 的公开源码构建方法及当前链接、运行时限制见[公开源码驱动构建](/zh/porting/migration#source-drivers)。历史 iOS 17 真机结果不代表该路径已通过验证。

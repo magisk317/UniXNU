@@ -115,7 +115,7 @@ implemented and recorded.
 - **Non-quarantining QSEE RPMB**: Avoid triggering QSEE RPMB quarantine during UFS takeover and command submission; keep RPMB LUN access clean and isolated from normal LUN 0/4 I/O.
 - **4 MiB pipelined `RamBlock`**: Pair `ShengUfs` with [RamBlock](/drivers/ram-block) using 4 MiB pipelined persistent Data transfers so large APFS reads and writes saturate UFS queue depth without blocking single-page transfers.
 
-The [reference storage record](/devices/sheng#storage) supplies board values,
+The [reference storage record](https://unixnu.com/devices/sheng#storage) supplies board values,
 implementation references and current limits.
 
 ## Configuration

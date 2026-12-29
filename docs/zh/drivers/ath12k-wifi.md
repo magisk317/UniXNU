@@ -93,4 +93,4 @@ python3 tools/check-mainline-link.py --build-report FILE --kernel FILE
 
 设备已验证 Wi-Fi 开关、SSID 扫描、WPA2 关联、DHCP、网络流量和
 连接结果通知。当前待实测：取消和超时收尾、信号显示、Data 固件
-启动，以及吞吐、抖动和发热。详见[sheng 网络记录](/zh/devices/sheng#network)。
+启动，以及吞吐、抖动和发热。详见[sheng 网络记录](https://unixnu.com/zh/devices/sheng#network)。

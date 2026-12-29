@@ -147,4 +147,4 @@ They can be compared with display flips in `kernel.rings.txt`.
 
 - [XNU drivers](/drivers/xnu-drivers)
 - [Device tree matching](/drivers/device-tree-matching)
-- [Reference device record](/devices/sheng)
+- [Reference device record](https://unixnu.com/devices/sheng)

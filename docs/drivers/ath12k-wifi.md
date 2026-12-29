@@ -103,4 +103,4 @@ The kernel, payload, signatures, firmware files and packed boot image pass check
 Device verification covers Wi-Fi toggling, SSID scanning, WPA2 association,
 DHCP, traffic and join-result delivery. Current device checks pending:
 cancellation/timeout completion, signal display, Data firmware startup,
-throughput, jitter and heat. See the [sheng network record](/devices/sheng#network).
+throughput, jitter and heat. See the [sheng network record](https://unixnu.com/devices/sheng#network).

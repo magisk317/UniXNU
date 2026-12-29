@@ -13,7 +13,7 @@ also gives the display bank (`dpu-scanout`) and the WiFi endpoint
 | Repository | [UniXNU/ShengUfs](https://github.com/UniXNU/ShengUfs) |
 | Hardware | SM8550 UFS host, PHY, clocks and SMMU resources |
 | Board dependencies | Board power policy and storage layout |
-| Verified device | [Reference native UFS root](/devices/sheng#storage) |
+| Verified device | [Reference native UFS root](https://unixnu.com/devices/sheng#storage) |
 | Runtime class | `NativeUfs` |
 
 The component catalog supplies its kernel archive recipe. The selected device
@@ -31,7 +31,7 @@ including the App cryptex at `/System/Volumes/Preboot/Cryptexes/App`.
 
 The device repository supplies ShengUfs as a submodule. Follow the
 [UFS porting guide](/porting/ufs) and maintain controller, clock, PHY, SMMU,
-DMA, partition and completion details in the [storage record](/devices/sheng#storage).
+DMA, partition and completion details in the [storage record](https://unixnu.com/devices/sheng#storage).
 
 For the arm64e public-source build path and its current linking/runtime limits, see [public-source driver builds](/porting/migration#source-drivers). Historical iOS 17 device results do not qualify this path.
 

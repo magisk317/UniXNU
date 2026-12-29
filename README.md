@@ -33,6 +33,11 @@ cd fuxiOS
 厂商固件（Adreno zap、传感器校装包等）不入仓，CI 经 Secrets 注入，本地构建按脚本提示自备。
 构建产物（boot.img 等）含 Apple 代码派生内容，**请勿上传到 Release 或任何公开渠道**——法律与账号风险由上传者承担。
 
+## 交流群
+
+- [Telegram Group](https://t.me/+NR2QaQ4dlEgxYmNl)
+- [QQ 频道](https://pd.qq.com/s/bmleyy1mj)
+
 ## 许可证
 
 BSD-2-Clause-Patent（见 [LICENSE](LICENSE)，与板仓一致）。macOS/iOS profile 的内核与 Data seed 思路参考 [macOS-DroidVM](https://github.com/Droid-VM/macOS-DroidVM)（上游声明）。

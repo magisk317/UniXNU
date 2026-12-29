@@ -1,54 +1,47 @@
-# Contributing to UniXNU
+# Contributing to fuxiCore
 
-Read the [documentation](https://unixnu.com) before changing the build driver, the kernel patches or a device port. The source is in `docs/`. The [repository layout](https://unixnu.com/contributing/repository) page describes the module system.
+fuxiCore is the core half of the **fuxiOS** project: the build driver and packaging
+chain, the XNU patch pipeline with the iPhone 17 (V57AP, 24C101) prelink fixtures and
+re-anchoring tooling, the UEFI firmware integration surface, the component catalog, and
+this documentation site. The board half — Xiaomi 13 (fuxi) board wiring, patch series,
+glue and debug tooling — lives in [magisk317/fuxiOS](https://github.com/magisk317/fuxiOS).
 
-## Repository scope
+Read the documentation in `docs/` (also published at <https://unixnu.com> for
+project-wide guides) before changing the build driver, the kernel patches or a device
+port.
+
+## Repository split
 
 | Repository | Responsibility |
 | --- | --- |
-| `UniXNU` | Build tools, component catalog, ARM64 support, OS profiles, template, UEFI package, documentation site |
-| `UniXNU-<soc>-common` | Shared SoC configuration, DTSI, platform operations, patch series |
-| `UniXNU-<device>` | Board DTS, peripherals, selected components, partitions, packaging |
-| Component repositories | Drivers, libraries, loaders, tools |
-| `uefi-<device>` | UEFI platform integration |
-| [`UniXNU/LLM-Docs`](https://github.com/UniXNU/LLM-Docs) | GPU and display progress tracker, guides, boot arguments, test reports, known limits, and native-metal architecture docs |
+| `fuxiCore` | Build driver, component catalog, OS profiles, kernel patch series and prelink fixtures, documentation site |
+| [`magisk317/fuxiOS`](https://github.com/magisk317/fuxiOS) | fuxi board: `board.toml`, firmware inputs, board patch series, package sources, packaging, debug and recovery tooling |
+| Component repositories (UniXNU org) | Shared drivers and libraries, pinned as submodules of this repository; send shared driver changes upstream |
+| `uefi-<device>` | UEFI platform integration (kept outside these repositories) |
 
-Board policy belongs in the device repository. Shared SoC operations belong in the SoC repository. Reusable drivers and libraries belong in component repositories. The site source, navigation, translations, assets, configuration and deployment workflow belong in `UniXNU`.
+Board policy belongs in the device repository. Shared SoC operations belong in the SoC
+repository. Reusable drivers and libraries belong in their component repositories.
 
-## Component work
+## Branch model
 
-1. Search `components.toml` and inspect existing interfaces.
-2. Put shared controller or protocol code in its component repository.
-3. Put SoC operations and resources in the SoC repository and board policy in the device repository.
-4. Record source identity, revision, dependencies, build command, outputs and runtime identifiers.
-5. Update consumers, README and the English and Chinese site pages together.
-6. For GPU or display work, read [UniXNU/LLM-Docs](https://github.com/UniXNU/LLM-Docs) first, update its progress per [CONTRIBUTING.md](https://github.com/UniXNU/LLM-Docs/blob/main/CONTRIBUTING.md), and cross-link the code and documentation pull requests.
-7. Run the affected build commands and record host and hardware results separately.
-
-Canonical names use hardware scope, protocol or function. Repository renames preserve history and pinned revisions. Compatibility aliases use official source identity; community sources keep their own identity.
-
-## Repository topics
-
-Every maintained driver repository and every published device repository carries the `unixnu` GitHub topic. See [driver repositories](https://unixnu.com/drivers/repositories) and [device repository](https://unixnu.com/porting/device-repository).
-
-## Private blobs
-
-Do not commit Apple IPSW files, kernelcaches, disk images, trust caches, Data seeds, vendor firmware or other proprietary binaries. The device repository lists its inputs in `proprietary-files.txt`; the files stay in `.cache/firmware`.
+One `main` branch per repository. Work on topic branches, open a pull request against
+`main`.
 
 ## Development
 
+Builds run locally through the device repository's packaging script; no CI service is
+required or provided for private forks:
+
 ```sh
-git clone https://github.com/UniXNU/UniXNU
-cd UniXNU
-./unixnu defconfig <name> -D ../UniXNU-<device>
-./unixnu fetch
-./unixnu status --json
-./unixnu build kernel
-./unixnu build payload
-./unixnu bootimg --uefi ../uefi-<device> --dtb <board>.dtb
+git clone --recursive https://github.com/magisk317/fuxiCore.git
+git clone --recursive https://github.com/magisk317/fuxiOS.git   # next to fuxiCore
+cd fuxiOS
+./scripts/package.sh --check    # deps, preflight, patches; stops before building
+./scripts/package.sh            # full build; outputs land in out/
 ```
 
-Use `--local-module` or `--local` to test a module from a working directory without committing it.
+Use `--local-module` or `--local` to test a module from a working directory without
+committing it.
 
 ## Kernel patches
 
@@ -60,6 +53,25 @@ Follow [source and patches](https://unixnu.com/xnu/source-and-patches#procedure)
 4. Add the patch to the owning series (ARM64, SoC, OS, device or component) in dependency order.
 5. Check the order with `./unixnu status --json` and rebuild the kernel.
 
+Fuxi board patches are registered in the device repository. Changing a patch that a
+prelink fixture anchors on may require re-anchoring the fixture for the current
+generation; the fixtures and their reviewers' records live in this repository under
+`.github/fuxi/` and `.github/scripts/`.
+
+## Device records
+
+The device repository maintains `porting.toml`. Update the affected areas' findings or
+evidence with each code change (`python3 scripts/pre-push-check.py` in the device
+repository runs the structural checks, including
+`scripts/porting-record.py check` from this repository).
+
+## Private blobs
+
+Do not commit Apple IPSW files, kernelcaches, disk images, trust caches, Data seeds,
+vendor firmware or other proprietary binaries, and do not publish build outputs that
+embed them. The device repository lists its inputs; the files stay out of the
+repositories.
+
 ## Commit messages
 
 | Prefix | Subject |
@@ -70,11 +82,11 @@ Follow [source and patches](https://unixnu.com/xnu/source-and-patches#procedure)
 | `build(<area>)` | Build system |
 | `chore` | Maintenance |
 
-Commit messages describe changes. Documentation describes current behavior. Keep one subject per commit.
+Commit messages describe changes and are ASCII-only English. Keep one subject per commit.
 
 ## Documentation
 
-The site is a bilingual VitePress project in `docs/`, published to https://unixnu.com.
+The site is a bilingual VitePress project in `docs/`.
 
 | Locale | Path |
 | --- | --- |
@@ -88,16 +100,15 @@ npm run dev
 npm run build
 ```
 
-Follow the [documentation procedure](https://unixnu.com/contributing/documentation#procedure). A page change updates both locales in the same pull request. Add a new page to both sidebars in `docs/.vitepress/config.mts` and link it from a page reachable from [Port a device](https://unixnu.com/porting/). `npm run build` fails on a broken internal link.
+A page change updates both locales in the same pull request. Add a new page to both
+sidebars in `docs/.vitepress/config.mts`. `npm run build` fails on a broken internal
+link.
 
-## Device records
+## Community
 
-Official devices maintain `porting.toml`. Update the affected areas' findings or evidence with each code change. The site renders the revision pinned in `devices.toml`. See the [record guide](https://unixnu.com/porting/records).
-
-## Security
-
-Report a security issue privately to the maintainers. Do not open a public issue for a trust cache, code signing or boot policy defect.
+- [Telegram Group](https://t.me/+NR2QaQ4dlEgxYmNl)
 
 ## License
 
-Contributions are licensed under BSD-2-Clause-Patent. The `LICENSE` file in each directory applies to that directory.
+Contributions are licensed under BSD-2-Clause-Patent. The `LICENSE` file in each
+directory applies to that directory.
