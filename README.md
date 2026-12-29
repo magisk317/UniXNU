@@ -1,44 +1,49 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
-    <img alt="UniXNU" src="assets/logo-light.svg" width="200">
-  </picture>
-</p>
+# fuxiCore
 
-<p align="center">
-  <a href="https://unixnu.com"><img alt="Documentation" src="https://img.shields.io/badge/docs-unixnu.com-2A5BD7?logo=readthedocs&logoColor=white"></a>
-  <a href="https://t.me/unixnu"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-@unixnu-26A5E4?logo=telegram&logoColor=white"></a>
-  <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=Pubz23DOCY76nxjlGuSms2zesk4jRvas4zrXJRYk7omf7CprXbGQigLEI%2BCoYR8D&busi_data=eyJncm91cENvZGUiOiIxMTI2MTE2NzU5IiwidG9rZW4iOiJwSHJsUDN1UnN2Vi8yM210TjJRbzBIcERmcUpyOS9lb0hHVVpadWdvVFdScVpSYUFLT1YzTk5TWC9mN2xWYmtIIiwidWluIjoiMzE1MTEwOTc0MSJ9&data=_cJgr-jX9yJ2-GXwVjRN5FOhDyk5B-HAfIk5LSunbW_XkkmKqNXbpH33wzP93J0p9DI1fbjgBUrUfTVhwDcxjg&svctype=4&tempid=h5_group_info"><img alt="QQ Group" src="https://img.shields.io/badge/QQ%20Group-join-12B7F5?logo=qq&logoColor=white"></a>
-  <a href="https://discord.gg/n6qdhfYPnP"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
-  <a href="https://x.com/UniXNU_new"><img alt="X" src="https://img.shields.io/badge/X-@UniXNU__new-000000?logo=x&logoColor=white"></a>
-</p>
+**fuxiOS = fuxi & iOS**：在小米 13（fuxi，SM8550）上运行 iPhone 17（V57AP）iOS 27.3.1（24C101）的完整工程。
 
-<p align="center">
-  English | <a href="README.zh-CN.md">简体中文</a>
-</p>
+fuxiOS 由两仓组成：
 
-# UniXNU
+| 仓 | 内容 |
+|---|---|
+| 核仓 [magisk317/fuxiCore](https://github.com/magisk317/fuxiCore) | UniXNU core：构建入口、XNU 补丁流水线、prelink fixtures 与重锚、移植文档 |
+| 板仓 [magisk317/fuxiOS](https://github.com/magisk317/fuxiOS) | 设备侧：board.toml / 固件配置 / 补丁 / fixtures / 板侧胶合与观察工具 |
 
-Run iOS and macOS on non-Apple ARM64 hardware through UEFI. UniXNU provides the shared build system, OS profiles, XNU patches, UEFI loader, and reusable driver components across SoCs and devices.
+## 核仓内容
 
-- **GPU mainline**: [`Adreno740`](https://github.com/UniXNU/Adreno740) + [`NativeMetal`](https://github.com/UniXNU/NativeMetal) (direct AIR -> NIR -> IR3 -> PM4). Legacy `AdrenoMetal` / `metal2vulkan` is deprecated (`--gpu-backend m2v`).
-- **Page tables**: Hybrid **16 KiB CPU + 4 KiB GPU** (`CONFIG_XNU_ARM64_16K_PAGES=y`, default for `sheng`), with optional **4 KiB CPU** support (`CONFIG_XNU_ARM64_16K_PAGES=n`).
-- **Documentation**: [unixnu.com](https://unixnu.com) ([Port a device](https://unixnu.com/porting/), [Build and boot](https://unixnu.com/building)).
+- **构建入口与打包链**：`unixnu` 命令编排 deps → patches → build → pack → verify；组件经 `components.toml` 声明管理。
+- **XNU 补丁流水线**：内核源码补丁系列按世代注册；prelink fixtures 与重锚工具链（27.3.1/24C101 坐标与实测证据）。
+- **UEFI 固件构建**：mu_basecore / Silicium / DarwinBoot 固件基座集成。
+- **移植文档**：`docs/porting/`（arm64e、display、audio、bring-up 等）；通用移植与构建指南另见 [unixnu.com](https://unixnu.com)。
 
-## Key Repositories
+## 编译指南
 
-| Repository | Contents |
-| --- | --- |
-| [UniXNU](https://github.com/UniXNU/UniXNU) | Build tools, component catalog, ARM64 support, OS profiles, documentation |
-| [NativeMetal](https://github.com/UniXNU/NativeMetal) | Mainline native Metal to Adreno 740/750 GPU driver |
-| [UniXNU-sm8550-common](https://github.com/UniXNU/UniXNU-sm8550-common) | Shared SM8550 platform, DPU 9.0, and IPC/AudioReach kits |
-| [UniXNU-sheng](https://github.com/UniXNU/UniXNU-sheng) | Xiaomi Pad 6S Pro (`sheng`) board repository |
-| [uefi-sheng](https://github.com/UniXNU/uefi-sheng) | UEFI firmware for Xiaomi Pad 6S Pro |
-| [LLM-Docs](https://github.com/UniXNU/LLM-Docs) | Architecture notes, benchmarks, and engineering reports |
+前置：macOS（Apple Silicon）或 Linux + LLVM ≥19 主机（本地未验证），Python ≥3.12，可用磁盘 ≥150 GiB（含 IPSW 物料缓存），可直连 Apple CDN。
 
-Clone with `--recurse-submodules`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+```bash
+git clone --recursive https://github.com/magisk317/fuxiCore.git   # 核仓
+git clone --recursive https://github.com/magisk317/fuxiOS.git     # 板仓（与核仓同级）
+cd fuxiOS
+./scripts/package.sh            # 打包入口在板仓；参数与 Actions 用法见板仓 README
+```
 
-## License
+## 物料与分发边界
 
-BSD-2-Clause-Patent. See [LICENSE](LICENSE). The macOS 27 profile builds on kernel and Data seed ideas from [macOS-DroidVM](https://github.com/Droid-VM/macOS-DroidVM).
+两仓**不分发任何第三方二进制**：Apple 系统物料（IPSW 内容）构建时从 Apple 官方 CDN 自取；
+厂商固件（Adreno zap、传感器校装包等）不入仓，CI 经 Secrets 注入，本地构建按脚本提示自备。
+构建产物（boot.img 等）含 Apple 代码派生内容，**请勿上传到 Release 或任何公开渠道**——法律与账号风险由上传者承担。
+
+## 许可证
+
+BSD-2-Clause-Patent（见 [LICENSE](LICENSE)，与板仓一致）。macOS/iOS profile 的内核与 Data seed 思路参考 [macOS-DroidVM](https://github.com/Droid-VM/macOS-DroidVM)（上游声明）。
+
+## 致谢
+
+- [UniXNU](https://github.com/UniXNU/UniXNU) —— 本工程的基础框架，感谢
+- [Mrioosts/UniXNU](https://github.com/Mrioosts/UniXNU) 与 [Mrioosts/UniXNU-fuxi](https://github.com/Mrioosts/UniXNU-fuxi) —— fuxi 线的主要参考，感谢
+
+完整致谢名单见[板仓 README](https://github.com/magisk317/fuxiOS#致谢)。
+
+## 免责声明
+
+本项目非消费级成品：设备经历过解锁、分区与数据擦除操作，设备损坏与数据丢失风险自负。
